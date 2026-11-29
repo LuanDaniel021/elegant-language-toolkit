@@ -1,5 +1,7 @@
 package f0xms.elt.swing;
 
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,56 +14,63 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 final class Engine {
-	
-	private static final Map<Prototype, Supplier<JComponent>> map = new HashMap<Prototype, Supplier<JComponent>>();
+    private static final Map<Prototype, Supplier<JComponent>> COMPONENTS = new HashMap<>();
 
-	static {
-		map.put(Factory.PANEL,  JPanel::new);
-		map.put(Factory.LABEL,  JLabel::new);
-		map.put(Factory.BUTTON, JButton::new);
-	}
+    static {
+        COMPONENTS.put(Factory.PANEL, JPanel::new);
+        COMPONENTS.put(Factory.LABEL, JLabel::new);
+        COMPONENTS.put(Factory.BUTTON, JButton::new);
+        COMPONENTS.put(Factory.INPUT, Input.PlaceholderField::new);
+    }
 
-	public static JComponent make(Element element) {
-		
-		Prototype prototype = element.getPrototype();
-		
-		Supplier<JComponent> supplier = map.get( prototype );
+    private Engine() {
+    }
 
-		JComponent component = supplier.get();
+    static JComponent make(Element element) {
+        if (element == null) throw new IllegalArgumentException("Cannot render a null element.");
 
-		List<Element> children = element._get("children");
-		
-		if ( children != null ) {
-			
-			int size = children.size();
+        Prototype prototype = element.getPrototype();
+        Supplier<JComponent> supplier = COMPONENTS.get(prototype);
+        if (supplier == null) {
+            throw new IllegalArgumentException("No Swing renderer registered for prototype: "
+                    + prototype.getClass().getSimpleName());
+        }
 
-			JComponent[] list = new JComponent[size];
+        JComponent component = supplier.get();
+        if (component instanceof JPanel) configurePanel((JPanel) component, element);
 
-			for (int i = 0; i < size; i++) {
+        List<Element> children = element._get("children");
+        if (children != null) {
+            for (Element child : children) component.add(make(child));
+        }
 
-				list[i] = make(children.get(i));
+        applyHandlers(component, element, prototype);
+        return component;
+    }
 
-				component.add(list[i]);
-			}
+    private static void configurePanel(JPanel panel, Element element) {
+        Object columns = element.get(Layout.GRID_COLUMNS);
+        Object gap = element.get(Layout.GAP);
+        Object spacing = element.get(Layout.SPACING);
 
-		}
+        if (columns != null) {
+            int count = Integer.parseInt(columns.toString());
+            if (count < 1) throw new IllegalArgumentException("Grid columns must be positive.");
+            int g = gap == null ? 0 : Integer.parseInt(gap.toString());
+            if (g < 0) throw new IllegalArgumentException("Layout gap cannot be negative.");
+            panel.setLayout(new GridLayout(0, count, g, g));
+        } else {
+            int s = spacing == null ? 5 : Integer.parseInt(spacing.toString());
+            int g = gap == null ? s : Integer.parseInt(gap.toString());
+            if (s < 0 || g < 0) throw new IllegalArgumentException("Layout spacing cannot be negative.");
+            panel.setLayout(new FlowLayout(FlowLayout.LEADING, g, s));
+        }
+    }
 
-		for (String key : Content.KEYS) {
-			BiConsumer<Object, Object> h = prototype.getHandlers().get(key);
-			if (h != null) {
-				h.accept( component,  element._get(key) );
-			}
-		}
-
-		for (String key : Style.KEYS) {
-			BiConsumer<Object, Object> h = prototype.getHandlers().get(key);
-			if (h != null) {
-				h.accept( component,  element._get(key) );
-			}
-		}
-
-		return component;
-	}
-
+    private static void applyHandlers(JComponent component, Element element, Prototype prototype) {
+        for (Map.Entry<Object, BiConsumer<Object, Object>> entry : prototype.getHandlers().entrySet()) {
+            Object value = element.get(entry.getKey());
+            if (value != null) entry.getValue().accept(component, value);
+        }
+    }
 }
-

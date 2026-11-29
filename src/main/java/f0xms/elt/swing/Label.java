@@ -6,17 +6,12 @@ import java.util.function.BiConsumer;
 import javax.swing.JLabel;
 
 final class Label extends Prototype {
+    {
+        Map<Object, BiConsumer<Object, Object>> map = getHandlers();
+        map.put("text", Label::setText);
+    }
 
-	{
-		Map<Object,BiConsumer<Object,Object>> map = getHandlers();
-		
-		map.put("text", Label::setText);
-	}
-
-	private static void setText( Object com, Object val ) {
-		JLabel jlabel = (JLabel) com;
-		String text = (String) val;
-		jlabel.setText(text);
-	}
-
+    private static void setText(Object component, Object value) {
+        ((JLabel) component).setText(value == null ? "" : value.toString());
+    }
 }

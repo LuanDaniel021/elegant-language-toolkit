@@ -1,28 +1,30 @@
 package f0xms.elt.swing;
 
-import javax.swing.JComponent;
+import java.awt.EventQueue;
+
 import javax.swing.JFrame;
+import javax.swing.WindowConstants;
 
 public interface Application {
+    void start(Element frame);
 
-	public void start( Element frame );
-	
-	public static void invoke(Window window) {
-		JFrame f = new JFrame();
-		
-		f.setTitle( window.getTitle() );
+    static void invoke(Window window) {
+        if (window == null) {
+            throw new IllegalArgumentException("Window cannot be null.");
+        }
 
-		Object obj = window.getFrame().get( "root" );
-		
-		JComponent root = Engine.make( (Element) obj );
+        EventQueue.invokeLater(() -> {
+            JFrame frame = new JFrame(window.getTitle());
+            frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
-		if ( root != null )
-		{
-			f.add( root );
-		}
+            Element root = window.getFrame()._get("root");
+            if (root != null) {
+                frame.setContentPane(Engine.make(root));
+            }
 
-		f.setVisible( window.isVisible() );
-
-	}
-
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(window.isVisible());
+        });
+    }
 }
