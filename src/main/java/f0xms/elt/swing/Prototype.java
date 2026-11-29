@@ -32,14 +32,14 @@ abstract class Prototype implements f0xms.elt.core.Prototype {
 
     private static void fontSize(Object component, Object value) {
         if (value == null) return;
+        float size = Float.parseFloat(value.toString());
+        if (size <= 0) throw new IllegalArgumentException("Font size must be positive.");
         JComponent c = (JComponent) component;
-        Font f = c.getFont();
-        c.setFont(f.deriveFont(Float.parseFloat(value.toString())));
+        c.setFont(c.getFont().deriveFont(size));
     }
 
     private static void fontColor(Object component, Object value) {
-        if (value == null) return;
-        ((JComponent) component).setForeground(parseColor(value));
+        if (value != null) ((JComponent) component).setForeground(parseColor(value));
     }
 
     private static void fontStyle(Object component, Object value) {
@@ -68,7 +68,13 @@ abstract class Prototype implements f0xms.elt.core.Prototype {
 
     private static Color parseColor(Object value) {
         String color = value.toString().trim();
-        if (color.startsWith("#")) return Color.decode(color);
+        if (color.matches("#[0-9a-fA-F]{3}")) {
+            String r = color.substring(1, 2);
+            String g = color.substring(2, 3);
+            String b = color.substring(3, 4);
+            color = "#" + r + r + g + g + b + b;
+        }
+        if (color.matches("#[0-9a-fA-F]{6}")) return Color.decode(color);
         switch (color.toLowerCase()) {
             case "black": return Color.BLACK;
             case "white": return Color.WHITE;
