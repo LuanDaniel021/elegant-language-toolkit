@@ -93,15 +93,27 @@ public final class Factory {
 		return Button( value, root -> {} );
 	}
 	
-	public static Element Panel( Element...elements )
+	public static Element Panel( Consumer<Element> setup, Element...elements )
 	{
 		return Element(
 			PANEL,
 			root -> {
-				root.put("children", new ArrayList<Element>());
+				root.put(
+					"children", 
+					new ArrayList<Element>()
+				);
+				setup.accept( root );
 			},
 			elements
 		);
+	}
+	
+	public static Element Panel( Consumer<Element> setup ) {
+		return Panel( setup, new Element[0] );
+	}
+	
+	public static Element Panel( Element...elements ) {
+		return Panel( root -> {}, elements );
 	}
 
 }
