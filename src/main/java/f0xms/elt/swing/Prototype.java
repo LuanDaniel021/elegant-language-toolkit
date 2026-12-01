@@ -73,6 +73,8 @@ abstract class Prototype<T> implements f0xms.elt.core.Prototype
 				: SwingConstants.CENTER;
 			if (component instanceof JLabel) {
 				((JLabel) component).setHorizontalAlignment(constant);
+			} else if (component instanceof JTextField) {
+				((JTextField) component).setHorizontalAlignment(constant);
 			} else if (component instanceof AbstractButton) {
 				((AbstractButton) component).setHorizontalAlignment(constant);
 			}
@@ -86,7 +88,14 @@ abstract class Prototype<T> implements f0xms.elt.core.Prototype
 
 	private static Color color(Object value) {
 		if (value instanceof Color) return (Color) value;
-		return Color.decode(String.valueOf(value));
+
+		String hex = String.valueOf(value).trim();
+		if (hex.matches("#[0-9a-fA-F]{3}")) {
+			hex = "#" + hex.charAt(1) + hex.charAt(1)
+				+ hex.charAt(2) + hex.charAt(2)
+				+ hex.charAt(3) + hex.charAt(3);
+		}
+		return Color.decode(hex);
 	}
 
 	public boolean isAccept(Object key) {
