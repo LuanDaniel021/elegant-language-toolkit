@@ -1,14 +1,11 @@
 
 package f0xms.elt.swing;
 
-import f0xms.elt.core.Domain;
-import f0xms.elt.core.Element;
-
 public class Style extends Domain {
 
 	public static final String
 		TEXT_ALIGN       = "text-align",
-		font_name        = "font-name",
+		FONT_NAME        = "font-name",
 		FONT_SIZE        = "font-size",
 		FONT_COLOR       = "text-color",
 		FONT_STYLE       = "font-style",
@@ -58,7 +55,7 @@ public class Style extends Domain {
 
 	public Style foreground(String string) {
 		// TODO Auto-generated method stub
-		return null;
+		return this;
 	}
 
 	public Style font_name(String string) {

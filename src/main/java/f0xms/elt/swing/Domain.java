@@ -1,5 +1,5 @@
 
-package f0xms.elt.core;
+package f0xms.elt.swing;
 
 public abstract class Domain {
 
@@ -12,7 +12,7 @@ public abstract class Domain {
 	@SuppressWarnings("unchecked")
 	protected <T> T handler(Object key, Object value) {
 		
-		element.put(key, value);
+		element.set(key, value);
 		
 		return (T) this;
 	}

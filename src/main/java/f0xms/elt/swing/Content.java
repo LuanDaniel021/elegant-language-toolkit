@@ -1,16 +1,16 @@
 
 package f0xms.elt.swing;
 
-import f0xms.elt.core.Domain;
-import f0xms.elt.core.Element;
-
 public class Content extends Domain {
 
 	public static final String
+		ROOT        = "root",
 		VALUE       = "value",
 		TEXT        = "text",
 		SRC         = "src",
-		PLACEHOLDER = "placeholder";
+		PLACEHOLDER = "placeholder",
+		CHILD       = "child",
+		CHILDREN    = "children";
 
 	public static final String[] KEYS = {
 		TEXT,

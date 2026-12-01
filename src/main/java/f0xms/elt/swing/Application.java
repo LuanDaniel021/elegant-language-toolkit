@@ -3,7 +3,6 @@ package f0xms.elt.swing;
 import java.awt.Cursor;
 import java.awt.Dimension;
 
-import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
@@ -19,12 +18,14 @@ public interface Application {
 
 		}
 
-		Object obj = window.getFrame().get( "root" );
+		Element frm = window.getFrame();
 
-		Element root = (Element) obj;
+		Target target = frm.getTarget();
 
-		JFrame frame = new JFrame();
+		Object object = target.getRoot(); 
 
+		JFrame frame = (JFrame) object;
+		
 		SwingUtilities.invokeLater(
 			() -> {
 
@@ -33,6 +34,8 @@ public interface Application {
 	            frame.setTitle( window.getTitle() );
 
 	            frame.setName( window.getName() );
+	            
+	            frame.setIconImage(window.getIcon());
 	
 	            // Dimensões
 
@@ -96,14 +99,6 @@ public interface Application {
 
 	            frame.setCursor(Cursor.getDefaultCursor());
 	
-	            JComponent content = Engine.make( root );
-	
-	    		if ( content != null ) {
-
-	    			frame.setContentPane(content);
-
-	    		}
-	
 	            // Renderização e exibição
 	
 	            frame.pack();
@@ -111,7 +106,7 @@ public interface Application {
 	            frame.setLocationRelativeTo(
 	        		window.getLocationRelativeTo()
 	        	);
-	
+
 	            frame.setVisible( window.isVisible() );
         	}
 		);

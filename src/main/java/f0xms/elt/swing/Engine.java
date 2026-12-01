@@ -1,12 +1,12 @@
 package f0xms.elt.swing;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -20,37 +20,35 @@ final class Engine {
 		map.put(Factory.BUTTON, JButton::new);
 	}
 
-	public static JComponent make(Element element) {
-		
+	@SuppressWarnings("unchecked")
+	static <T> T make(Element element) {
+
+		Target target = element.getTarget();
+
 		Prototype<?> prototype = element.getPrototype();
+
+		if ( prototype.equals( Factory.FRAME ) ) {
+
+			JFrame frame = new JFrame();
+
+			target.set( frame );
+			
+			return (T) frame;
+		}
 		
-		Supplier<JComponent> supplier = map.get( prototype );
+		Supplier<JComponent> supplier = map.get(prototype);
+
+		if ( supplier == null ) {
+			
+			throw new Error("Component unsuported");
+			
+		}
 
 		JComponent component = supplier.get();
 
-		List<Element> children = element._get("children");
-		
-		if ( children != null ) {
-			
-			int size = children.size();
+		target.set(component);
 
-			JComponent[] list = new JComponent[size];
-
-			for (int i = 0; i < size; i++) {
-
-				list[i] = make(children.get(i));
-
-				component.add(list[i]);
-			}
-
-		}
-
-		prototype.handler(
-			component,
-			element
-		);
-
-		return component;
+		return (T) component;
 	}
 
 }

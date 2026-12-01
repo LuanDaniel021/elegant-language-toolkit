@@ -1,11 +1,13 @@
 
 package f0xms.elt.swing;
 
-import f0xms.elt.core.Domain;
-import f0xms.elt.core.Element;
-
 public class Layout extends Domain {
 
+	public static final String
+		BORDER = "layout",
+		GRID   = "layout",
+		FLOW   = "layout";
+	
 	public static final String
 		SPACING       = "spacing",
 		BORDER_TOP    = "border-top",

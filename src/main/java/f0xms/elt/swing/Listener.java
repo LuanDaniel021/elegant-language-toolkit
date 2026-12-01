@@ -1,9 +1,5 @@
 package f0xms.elt.swing;
 
-import f0xms.elt.core.Domain;
-import f0xms.elt.core.Element;
-import f0xms.elt.core.Event;
-
 public class Listener extends Domain {
 
 	public Listener(Element element) {

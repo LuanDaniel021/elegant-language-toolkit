@@ -2,8 +2,6 @@ package f0xms.elt.swing;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.util.Map;
-import java.util.function.BiConsumer;
 
 import javax.swing.JTextField;
 import javax.swing.UIManager;
@@ -11,10 +9,9 @@ import javax.swing.text.JTextComponent;
 
 final class Input extends Prototype<JTextComponent> {
 	
-	{
-        Map<Object, BiConsumer<JTextComponent, Object>> map = getHandlers();
-        map.put(Content.VALUE, Input::setValue);
-        map.put(Content.PLACEHOLDER, Input::setPlaceholder);
+	public Input() {
+        put(Content.VALUE, Input::setValue);
+        put(Content.PLACEHOLDER, Input::setPlaceholder);
     }
 
 	private static void setValue(Object component, Object value) {

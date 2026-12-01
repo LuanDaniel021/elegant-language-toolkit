@@ -26,8 +26,10 @@ public final class Factory {
 			throw new IllegalArgumentException("Prototype cannot be null.");
 		}
 
-		Element element = new Element( prototype );
+		Element element = new Element( new Target(), prototype );
 
+        Engine.make( element );
+        
         if (setup != null) {
         	setup.accept(element);
         }
@@ -39,9 +41,7 @@ public final class Factory {
 	{
 		return Element (
 			FRAME,
-			root -> {
-				root.put("root", null);
-			}
+			root -> {}
 		);
 	}
 
@@ -50,10 +50,7 @@ public final class Factory {
 		return Element(
 			LABEL,
 			root -> {
-				root.put(
-					"text",
-					value 
-				);
+				root.set( Content.TEXT, value );
 				if (setup != null) {
 					setup.accept(root);
 				}
@@ -78,14 +75,8 @@ public final class Factory {
 		return Element(
 			INPUT,
 			root -> {
-				root.put(
-					"value",
-					value
-				);
-				root.put(
-					"placeholder",
-					null
-				);
+				root.set( Content.TEXT, value );
+				root.set( Content.PLACEHOLDER, null );
 				if (setup != null) {
 					setup.accept(root);
 				}
@@ -109,10 +100,7 @@ public final class Factory {
 		return Element(
 			BUTTON,
 			root -> {
-				root.put(
-					"text",
-					value 
-				);
+				root.set( Content.TEXT, value );
 				if (setup != null) {
 					setup.accept(root);
 				}
@@ -135,20 +123,16 @@ public final class Factory {
 			root -> {
 				List<Element> children = new ArrayList<Element>();
 
-				root.put(
-					"children", 
-					children
-				);
+				for (Element child : elements) {
+	                if (child == null) {
+	                	throw new IllegalArgumentException("Child elements cannot be null.");
+	                }
+	                
+	                children.add(child);
+	            }
 
-				if (elements.length > 0) {
-		            for (Element child : elements) {
-		                if (child == null) {
-		                	throw new IllegalArgumentException("Child elements cannot be null.");
-		                }
-		                children.add(child);
-		            }
-		        }
-
+				root.set( Content.CHILDREN, children );
+				
 				if (setup != null) {
 					setup.accept(root);
 				}
