@@ -20,6 +20,25 @@ public final class Factory {
 	private Factory() {
 	}
 
+	public static void handler(javax.swing.JComponent component, Object key, Object value) {
+		Prototype<?> prototype;
+
+		if (component instanceof javax.swing.text.JTextComponent) {
+			prototype = INPUT;
+		} else if (component instanceof javax.swing.JLabel) {
+			prototype = LABEL;
+		} else if (component instanceof javax.swing.AbstractButton) {
+			prototype = BUTTON;
+		} else if (component instanceof javax.swing.JPanel) {
+			prototype = PANEL;
+		} else {
+			throw new IllegalArgumentException(
+				"Unsupported Swing component: " + component.getClass().getName());
+		}
+
+		prototype.handler(component, key, value);
+	}
+
 	public static Element Element( Prototype<?> prototype, Consumer<Element> setup, Element...elements  )
 	{
 		if (prototype == null) {
