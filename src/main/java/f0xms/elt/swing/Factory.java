@@ -32,8 +32,7 @@ public final class Factory {
 		} else if (component instanceof javax.swing.JPanel) {
 			prototype = PANEL;
 		} else {
-			throw new IllegalArgumentException(
-				"Unsupported Swing component: " + component.getClass().getName());
+			prototype = COMPONENT;
 		}
 
 		prototype.handler(component, key, value);
