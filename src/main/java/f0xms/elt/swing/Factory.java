@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public final class Factory {
-	private static final Prototype<javax.swing.JComponent> COMPONENT = new Prototype<javax.swing.JComponent>() {};
 	
 	public static final Prototype<?>
 		SEPARATOR = null,
@@ -19,24 +18,6 @@ public final class Factory {
 		MENU_ITEM = null;
 	
 	private Factory() {
-	}
-
-	public static void handler(javax.swing.JComponent component, Object key, Object value) {
-		Prototype<?> prototype;
-
-		if (component instanceof javax.swing.text.JTextComponent) {
-			prototype = INPUT;
-		} else if (component instanceof javax.swing.JLabel) {
-			prototype = LABEL;
-		} else if (component instanceof javax.swing.AbstractButton) {
-			prototype = BUTTON;
-		} else if (component instanceof javax.swing.JPanel) {
-			prototype = PANEL;
-		} else {
-			prototype = COMPONENT;
-		}
-
-		prototype.handler(component, key, value);
 	}
 
 	public static Element Element( Prototype<?> prototype, Consumer<Element> setup, Element...elements  )
