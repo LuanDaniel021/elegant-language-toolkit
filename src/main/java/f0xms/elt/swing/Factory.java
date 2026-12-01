@@ -1,3 +1,4 @@
+
 package f0xms.elt.swing;
 
 import java.util.ArrayList;
@@ -6,27 +7,31 @@ import java.util.function.Consumer;
 
 public final class Factory {
 	
-	public static final Prototype 
-		FRAME  = new Frame(),
-		PANEL  = new Panel(),
-		LABEL  = new Label(),
-		INPUT  = new Input(),
-		BUTTON = new Button();
+	public static final Prototype<?>
+		SEPARATOR = null,
+		FRAME     = new Frame(),
+		PANEL     = new Panel(),
+		LABEL     = new Label(),
+		INPUT     = new Input(),
+		BUTTON    = new Button(),
+		MENU      = null,
+		MENU_ITEM = null;
 	
 	private Factory() {
 	}
 
-	public static Element Element( Prototype prototype, Consumer<Element> setup, Element...elements  ) {
+	public static Element Element( Prototype<?> prototype, Consumer<Element> setup, Element...elements  )
+	{
+		if (prototype == null) {
+			throw new IllegalArgumentException("Prototype cannot be null.");
+		}
+
 		Element element = new Element( prototype );
 
-		setup.accept( element );
+        if (setup != null) {
+        	setup.accept(element);
+        }
 
-		List<Element> children = element._get("children");
-		
-		if ( children != null ) {
-			for (Element e : elements) children.add( e );	
-		}
-		
 		return element;
 	}
 
@@ -49,7 +54,9 @@ public final class Factory {
 					"text",
 					value 
 				);
-				setup.accept(root);
+				if (setup != null) {
+					setup.accept(root);
+				}
 			}
 		);
 	}
@@ -66,9 +73,35 @@ public final class Factory {
 		return Label("");
 	}
 
-	public static Element Input()
+	public static Element Input( String value, Consumer<Element> setup )
 	{
-		return new Element( INPUT );
+		return Element(
+			INPUT,
+			root -> {
+				root.put(
+					"value",
+					value
+				);
+				root.put(
+					"placeholder",
+					null
+				);
+				if (setup != null) {
+					setup.accept(root);
+				}
+			}
+		);
+	}
+	
+	public static Element Input( Consumer<Element> setup ) {
+		return Input( "", setup );
+	}
+	
+	public static Element Input( String value ) {
+		return Input( value, root -> { } );
+	}
+	public static Element Input() {
+		return Input("");
 	}
 
 	public static Element Button( String value, Consumer<Element> setup )
@@ -80,7 +113,9 @@ public final class Factory {
 					"text",
 					value 
 				);
-				setup.accept(root);
+				if (setup != null) {
+					setup.accept(root);
+				}
 			}
 		);
 	}
@@ -98,11 +133,25 @@ public final class Factory {
 		return Element(
 			PANEL,
 			root -> {
+				List<Element> children = new ArrayList<Element>();
+
 				root.put(
 					"children", 
-					new ArrayList<Element>()
+					children
 				);
-				setup.accept( root );
+
+				if (elements.length > 0) {
+		            for (Element child : elements) {
+		                if (child == null) {
+		                	throw new IllegalArgumentException("Child elements cannot be null.");
+		                }
+		                children.add(child);
+		            }
+		        }
+
+				if (setup != null) {
+					setup.accept(root);
+				}
 			},
 			elements
 		);
@@ -115,5 +164,17 @@ public final class Factory {
 	public static Element Panel( Element...elements ) {
 		return Panel( root -> {}, elements );
 	}
+	
+	public static Element Menu(String string, Object... label) {
+		return Element( MENU, root-> {} );
+    }
+    
+	public static Element MenuItem(String string) {
+		return Element( MENU_ITEM, root-> {} );
+    }
+    
+	public static Element Separator() {
+    	return Element( SEPARATOR, root-> {} );
+    }
 
 }

@@ -8,10 +8,12 @@ public abstract class Domain {
 	public Domain(Element element) {
 		this.element = element;
 	}
-
+	
 	@SuppressWarnings("unchecked")
-	protected <T> T handler(String p, String v) {
-		element.set(p, v);
+	protected <T> T handler(Object key, Object value) {
+		
+		element.put(key, value);
+		
 		return (T) this;
 	}
 	

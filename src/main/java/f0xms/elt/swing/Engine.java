@@ -3,7 +3,6 @@ package f0xms.elt.swing;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 import javax.swing.JButton;
@@ -13,7 +12,7 @@ import javax.swing.JPanel;
 
 final class Engine {
 	
-	private static final Map<Prototype, Supplier<JComponent>> map = new HashMap<Prototype, Supplier<JComponent>>();
+	private static final Map<Prototype<?>, Supplier<JComponent>> map = new HashMap<Prototype<?>, Supplier<JComponent>>();
 
 	static {
 		map.put(Factory.PANEL,  JPanel::new);
@@ -23,7 +22,7 @@ final class Engine {
 
 	public static JComponent make(Element element) {
 		
-		Prototype prototype = element.getPrototype();
+		Prototype<?> prototype = element.getPrototype();
 		
 		Supplier<JComponent> supplier = map.get( prototype );
 
@@ -46,19 +45,10 @@ final class Engine {
 
 		}
 
-		for (String key : Content.KEYS) {
-			BiConsumer<Object, Object> h = prototype.getHandlers().get(key);
-			if (h != null) {
-				h.accept( component,  element._get(key) );
-			}
-		}
-
-		for (String key : Style.KEYS) {
-			BiConsumer<Object, Object> h = prototype.getHandlers().get(key);
-			if (h != null) {
-				h.accept( component,  element._get(key) );
-			}
-		}
+		prototype.handler(
+			component,
+			element
+		);
 
 		return component;
 	}

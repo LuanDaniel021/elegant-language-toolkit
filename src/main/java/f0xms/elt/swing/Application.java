@@ -13,6 +13,12 @@ public interface Application {
 	
 	public static JFrame invoke(Window window)
 	{
+		if (window == null) {
+
+			throw new IllegalArgumentException("Window cannot be null.");
+
+		}
+
 		Object obj = window.getFrame().get( "root" );
 
 		Element root = (Element) obj;

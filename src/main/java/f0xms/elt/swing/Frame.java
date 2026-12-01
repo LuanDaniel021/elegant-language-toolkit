@@ -1,4 +1,6 @@
 package f0xms.elt.swing;
 
-class Frame extends Prototype {
+import javax.swing.JFrame;
+
+class Frame extends Prototype<JFrame> {
 }

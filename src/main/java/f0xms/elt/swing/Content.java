@@ -6,12 +6,18 @@ import f0xms.elt.core.Element;
 
 public class Content extends Domain {
 
+	public static final String
+		VALUE       = "value",
+		TEXT        = "text",
+		SRC         = "src",
+		PLACEHOLDER = "placeholder";
+
 	public static final String[] KEYS = {
-		"text",
-		"src",
-		"placeholder"
+		TEXT,
+		SRC,
+		PLACEHOLDER 
 	};
-	
+
 	private Content(Element element) {
 		super(element);
 	}
@@ -21,15 +27,15 @@ public class Content extends Domain {
 	}
 
 	public Content src(String value) {
-		return handler("src", value);
+		return handler(SRC, value);
 	}
 
 	public Content text(String value) {
-		return handler("text", value);
+		return handler(TEXT, value);
 	}
 
-	public void placeholder(String string) {
-		// TODO Auto-generated method stub
+	public Content placeholder(String value) {
+		return handler(PLACEHOLDER, value);
 	}
 
 }

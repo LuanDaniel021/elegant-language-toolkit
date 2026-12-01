@@ -58,15 +58,21 @@ public class Window {
 
 	public static Window to( Supplier<Application> supplier )
 	{
-		Window window = new Window( Frame() );
-
-		Application app = supplier.get();
-
-		Element frame = window.getFrame(); 
-
-		app.start( frame );
-
-		return window;
+		 if (supplier == null) {
+			 throw new IllegalArgumentException("Application supplier cannot be null.");
+		 }
+	        
+	 	Window window = new Window(Frame());
+        
+        Application app = supplier.get();
+        
+        if (app == null) {
+        	throw new IllegalStateException("Application supplier returned null.");
+        }
+        
+        app.start(window.getFrame());
+        
+        return window;
 	}
 
 	public Window title( String value ) {

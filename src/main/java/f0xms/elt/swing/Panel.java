@@ -1,4 +1,6 @@
 package f0xms.elt.swing;
 
-final class Panel extends Prototype {
+import javax.swing.JPanel;
+
+final class Panel extends Prototype<JPanel> {
 }
