@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-public final class Factory {\n\tprivate static final Prototype<javax.swing.JComponent> COMPONENT = new Prototype<javax.swing.JComponent>() {};
+public final class Factory {
+	private static final Prototype<javax.swing.JComponent> COMPONENT = new Prototype<javax.swing.JComponent>() {};
 	
 	public static final Prototype<?>
 		SEPARATOR = null,
