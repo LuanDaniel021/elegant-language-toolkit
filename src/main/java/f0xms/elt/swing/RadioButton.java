@@ -7,9 +7,9 @@ final class RadioButton {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.TEXT, (component, value) ->
+        PROTOTYPE.put(Key.TEXT, (component, value) ->
                 component.setText(value == null ? "" : value.toString()));
-        PROTOTYPE.put(Content.SELECTED, (component, value) ->
+        PROTOTYPE.put(Key.SELECTED, (component, value) ->
                 component.setSelected(Boolean.TRUE.equals(value)));
     }
 }
