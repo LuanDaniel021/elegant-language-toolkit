@@ -7,7 +7,6 @@ final class Slider {
     static final Prototype<JSlider> PROTOTYPE = new Prototype<JSlider>();
 
     static {
-        Toolset.registerComponentStyles(PROTOTYPE);
         PROTOTYPE.put(Content.MINIMUM, (component, value) ->
                 component.setMinimum(number(value, "minimum")));
         PROTOTYPE.put(Content.MAXIMUM, (component, value) ->

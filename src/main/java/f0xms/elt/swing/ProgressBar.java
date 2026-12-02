@@ -7,7 +7,6 @@ final class ProgressBar {
     static final Prototype<JProgressBar> PROTOTYPE = new Prototype<JProgressBar>();
 
     static {
-        Toolset.registerComponentStyles(PROTOTYPE);
         PROTOTYPE.put(Content.MINIMUM, (component, value) ->
                 component.setMinimum(number(value, "minimum")));
         PROTOTYPE.put(Content.MAXIMUM, (component, value) ->

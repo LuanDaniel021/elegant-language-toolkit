@@ -8,7 +8,6 @@ final class Spinner {
     static final Prototype<JSpinner> PROTOTYPE = new Prototype<JSpinner>();
 
     static {
-        Toolset.registerComponentStyles(PROTOTYPE);
         PROTOTYPE.put(Content.VALUE, Spinner::setValue);
     }
 

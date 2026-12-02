@@ -12,7 +12,6 @@ final class Input {
     public static final Prototype<PlaceholderField> PROTOTYPE = new Prototype<PlaceholderField>();
 
     static {
-        Toolset.registerComponentStyles(PROTOTYPE);
         PROTOTYPE.put(Content.VALUE, Input::setValue);
         PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
     }

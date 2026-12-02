@@ -17,14 +17,15 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JProgressBar;
 import javax.swing.JRadioButton;
 import javax.swing.JSlider;
 import javax.swing.JTextArea;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.border.AbstractBorder;
 import javax.swing.border.EmptyBorder;
 
 final class Toolset {
@@ -34,25 +35,11 @@ final class Toolset {
 	private Toolset() {
 	}
 
-	static <T extends JComponent> void registerComponentStyles(Prototype<T> prototype) {
-		prototype.put(Style.FONT_NAME, (component, value) -> jComponentSetFontName(component, asString(value)));
-		prototype.put(Style.FONT_SIZE, (component, value) -> jComponentSetFontSize(component, asString(value)));
-		prototype.put(Style.FONT_STYLE, (component, value) -> jComponentSetFontStyle(component, asString(value)));
-		prototype.put(Style.FONT_COLOR, (component, value) -> jComponentSetFontColor(component, asString(value)));
-		prototype.put(Style.FOREGROUND, (component, value) -> jComponentSetFontColor(component, asString(value)));
-		prototype.put(Style.BACKGROUND, (component, value) -> backgroundColor(component, value));
-		prototype.put(Style.PADDING, (component, value) -> padding(component, value));
-		prototype.put(Style.TEXT_ALIGN, (component, value) -> textAlign(component, asString(value)));
-	}
-
 	private static String asString(Object value) {
 		return value == null ? null : value.toString();
 	}
 
-	private static void registerComponents() {
-		if (!COMPONENTS.isEmpty()) {
-			return;
-		}
+	static {
 		COMPONENTS.put(Factory.PANEL, JPanel::new);
 		COMPONENTS.put(Factory.LABEL, JLabel::new);
 		COMPONENTS.put(Factory.BUTTON, JButton::new);
@@ -82,8 +69,8 @@ final class Toolset {
 			return (T) frame;
 		}
 
-		registerComponents();
 		Supplier<JComponent> supplier = COMPONENTS.get(prototype);
+
 		if (supplier == null) {
 			throw new IllegalArgumentException(
 					"No Swing renderer registered for prototype: " + prototype.getClass().getSimpleName());
@@ -94,6 +81,9 @@ final class Toolset {
 		return (T) component;
 	}
 
+	static void componentSetEmpty(Component component, Object value) {
+	}
+	
 	static void jButtonSetText(JButton button, String text) {
 		if (text != null) {
 			button.setText(text);
@@ -152,61 +142,121 @@ final class Toolset {
 		}
 	}
 
-	static void backgroundColor(Object component, Object value) {
-		if (value == null) {
-			return;
-		}
-		JComponent target = (JComponent) component;
-		target.setBackground(parseColor(value.toString()));
-		target.setOpaque(true);
+	static void jComponentSetBorder(JComponent jComponent, Object value) {
+		jComponentSetBorder(jComponent, asString(value));
+	}
+	
+	static void jComponentSetBorder(JComponent jComponent, String value) {
+		jComponentSetBorder(jComponent, Integer.parseInt(value));
 	}
 
-	static void padding(JComponent component, Object value) {
-		if (value == null) {
-			return;
-		}
-		jComponentSetBorder(component, value.toString());
-	}
-
-	static void jComponentSetBorder(JComponent component, String value) {
-		jComponentSetBorder(component, Integer.parseInt(value));
-	}
-
-	static void jComponentSetBorder(JComponent component, int value) {
+	static void jComponentSetBorder(JComponent jComponent, int value) {
 		if (value < 0) {
 			throw new IllegalArgumentException("Padding cannot be negative.");
 		}
-		component.setBorder(new EmptyBorder(value, value, value, value));
+		jComponentSetBorder(jComponent,new EmptyBorder(value, value, value, value));
 	}
 
-	static void jComponentSetFont(JComponent component, Font font) {
-		if (font != null) {
-			component.setFont(font);
+	static void jComponentSetBorder(JComponent component, AbstractBorder value) {
+		component.setBorder(value);
+	}
+
+	static void componentSetBackgroundColor(Component component, Object value) {
+		componentSetBackgroundColor( component, asString(value) );
+	}
+	
+	static void componentSetBackgroundColor(Component component, String value) {
+		componentSetBackgroundColor( component, parseColor(value) );
+	}
+	
+	static void componentSetBackgroundColor(Component component, Color value) {
+		if (value != null) {
+			component.setBackground( value );
 		}
+	}
+	
+	
+	static void jComponentSetBackgroundColor(JComponent jComponent, Object value) {
+		componentSetBackgroundColor( jComponent, value );
+		jComponent.setOpaque( true );
+	}
+	
+	static void componentSetFont(Component component, Font value) {
+		if (value != null) {
+			component.setFont(value);
+		}
+	}
+
+	
+	static void jComponentSetFont(JComponent jComponent, Font value) {
+		componentSetFont(jComponent, value);
+	}
+
+	static void componentSetFontSize(Component component, String value) {
+		componentSetFontSize(component, Float.parseFloat(value));
 	}
 
 	static void jComponentSetFontSize(JComponent component, String value) {
-		if (value != null) {
-			jComponentSetFontSize(component, Float.parseFloat(value));
-		}
+		componentSetFontSize(component, value);
 	}
 
-	static void jComponentSetFontSize(JComponent component, float size) {
+	static void componentSetFontSize(Component component, float size) {
 		if (size <= 0) {
 			throw new IllegalArgumentException("Font size must be positive.");
 		}
-		jComponentSetFont(component, component.getFont().deriveFont(size));
+		componentSetFont(component, component.getFont().deriveFont(size));
 	}
 
-	static void jComponentSetFontName(JComponent component, String value) {
-		if (value == null) {
-			return;
+	
+	static void jComponentSetFontSize(JComponent jComponent, float value) {
+		componentSetFontSize(jComponent, value);
+	}
+
+
+	static void componentSetFontName(Component component, Object value) {
+		componentSetFontName(component, asString(value));
+	}
+
+	static void jComponentSetFontName(JComponent component, Object value) {
+		componentSetFontName(component, value);
+	}
+	
+	static void componentSetFontName(Component component, String value) {
+		if (value != null) {
+			Font current = component.getFont();
+			if (current != null) {
+				componentSetFont(component, new Font(value, current.getStyle(), current.getSize()));	
+			}
+			else {
+				componentSetFont(component, new Font(value, Font.PLAIN, 14));
+			}
 		}
-		Font current = component.getFont();
-		component.setFont(new Font(value, current.getStyle(), current.getSize()));
 	}
 
-	static void jComponentSetFontStyle(JComponent component, String value) {
+	static void jComponentSetFontName(JComponent jComponent, String value) {
+		if (value != null) {
+			Font current = jComponent.getFont();
+			jComponentSetFont(jComponent, new Font(value, current.getStyle(), current.getSize()));
+		}
+	}
+
+	static void componentSetFontSize(Component component, Object value) {
+		componentSetFontSize(component, asString(value));
+	}
+	
+	static void jComponentSetFontSize(JComponent component, Object value) {
+		componentSetFontSize(component, value);
+	}
+	
+	static void componentSetFontStyle(Component component, Object value) {
+		componentSetFontStyle(component, asString(value));
+	}
+	
+	static void jComponentSetFontStyle(JComponent component, Object value) {
+		componentSetFontStyle(component, value);
+	}
+	
+	static void componentSetFontStyle(Component component, String value) {
 		if (value == null) {
 			return;
 		}
@@ -219,16 +269,50 @@ final class Toolset {
 		if (style.contains("italic")) {
 			flags |= Font.ITALIC;
 		}
-		jComponentSetFont(component, component.getFont().deriveFont(flags));
+		componentSetFont(component, component.getFont().deriveFont(flags));
+	}
+	
+	static void jComponentSetFontStyle(JComponent component, String value) {
+		componentSetFontStyle(component, value);
+	}
+	
+	static void componentSetFontColor(Component component, Object value) {
+		componentSetFontColor(component, asString(value));
+	}
+	
+	
+	static void jComponentSetFontColor(JComponent component, Object value) {
+		componentSetFontColor(component, value);
+	}
+	
+	static void componentSetFontColor(Component component, String value) {
+		componentSetFontColor(component, parseColor(value));
+	}
+	
+	
+	static void jComponentSetFontColor(JComponent jComponent, String value) {
+		componentSetFontColor(jComponent, value);
 	}
 
-	static void jComponentSetFontColor(JComponent component, String value) {
+	static void componentSetFontColor(Component component, Color value) {
 		if (value != null) {
-			component.setForeground(parseColor(value));
+			component.setForeground( value );
 		}
 	}
+	static void jComponentSetFontColor(JComponent jComponent, Color value) {
+		componentSetFontColor(jComponent, value);
+	}
+	
+	static void componentSetTextAlign(Component component, Object value) {
+		componentSetTextAlign(component, asString(value) );
+	}
+	
 
-	private static void textAlign(JComponent component, String value) {
+	static void jComponentSetTextAlign(Component component, Object value) {
+		componentSetTextAlign(component, value );
+	}
+	
+	public static void componentSetTextAlign(Component component, String value) {
 		if (value == null) {
 			return;
 		}
@@ -255,6 +339,12 @@ final class Toolset {
 			throw new IllegalArgumentException("Text alignment is not supported by this component.");
 		}
 	}
+	
+
+	public static void jComponentSetTextAlign(JComponent jComponent, String value) {
+		componentSetTextAlign(jComponent, value);
+	}
+	
 
 	static Color parseColor(String value) {
 		if (value == null) {
@@ -274,29 +364,18 @@ final class Toolset {
 		}
 
 		switch (color.toLowerCase()) {
-		case "black":
-			return Color.BLACK;
-		case "white":
-			return Color.WHITE;
-		case "red":
-			return Color.RED;
-		case "green":
-			return Color.GREEN;
-		case "blue":
-			return Color.BLUE;
-		case "gray":
-		case "grey":
-			return Color.GRAY;
-		case "yellow":
-			return Color.YELLOW;
-		case "orange":
-			return Color.ORANGE;
-		case "cyan":
-			return Color.CYAN;
-		case "magenta":
-			return Color.MAGENTA;
-		default:
-			throw new IllegalArgumentException("Unsupported color: " + color);
+			case "black"   : return Color.BLACK;
+			case "white"   : return Color.WHITE;
+			case "red"     : return Color.RED;
+			case "green"   : return Color.GREEN;
+			case "blue"    : return Color.BLUE;
+			case "gray"    :
+			case "grey"    : return Color.GRAY;
+			case "yellow"  : return Color.YELLOW;
+			case "orange"  : return Color.ORANGE;
+			case "cyan"    : return Color.CYAN;
+			case "magenta" : return Color.MAGENTA;
+			default: throw new IllegalArgumentException("Unsupported color: " + color);
 		}
 	}
 }

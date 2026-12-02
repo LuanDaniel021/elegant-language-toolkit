@@ -10,7 +10,6 @@ final class Panel {
 	public static final Prototype<JPanel> PROTOTYPE = new Prototype<JPanel>();
 
 	static {
-		Toolset.registerComponentStyles(PROTOTYPE);
 		PROTOTYPE.put(Content.CHILDREN, Panel::addChildren);
 	}
 

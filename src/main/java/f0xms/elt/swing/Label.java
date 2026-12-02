@@ -9,7 +9,6 @@ final class Label {
 	public static final Prototype<JLabel> PROTOTYPE = new Prototype<JLabel>();
 
 	static {
-		Toolset.registerComponentStyles(PROTOTYPE);
         PROTOTYPE.put(Content.TEXT, Label::setText);
         PROTOTYPE.put(Content.SRC, Label::setIcon);
 	}
