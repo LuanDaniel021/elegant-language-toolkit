@@ -8,7 +8,7 @@ final class Spinner {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.VALUE, Spinner::setValue);
+        PROTOTYPE.put(Key.VALUE, Spinner::setValue);
     }
 
     private static void setValue(JSpinner spinner, Object value) {
