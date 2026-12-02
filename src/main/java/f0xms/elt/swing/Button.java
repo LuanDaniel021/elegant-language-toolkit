@@ -8,7 +8,7 @@ final class Button {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.TEXT, Button::setText);
+        PROTOTYPE.put(Key.TEXT, Button::setText);
     }
 
     private static void setText(JButton button, Object value) {
