@@ -2,9 +2,9 @@ name: Maven tests
 
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, test]
   pull_request:
-    branches: [main]
+    branches: [main, test]
 
 jobs:
   test:
