@@ -1,76 +1,23 @@
-
 package f0xms.elt.swing;
 
 public class Layout extends Domain {
 
-	
-	
-	public static final String
-		SET    = "layout",
-		BORDER = "border",
-		GRID   = "grid",
-		FLOW   = "flow";
-	
-	public static final String
-		SPACING       = "spacing",
-		BORDER_TOP    = "border-top",
-		BORDER_LEFT   = "border-left",
-		BORDER_CENTER = "border-center",
-		BORDER_RIGHT  = "border-right",
-		BORDER_BOTTOM = "border-bottom",
-		GRID_COLUMNS  = "grid-columns",
-		GAP           = "gap";
-	
-	public static final String[]
-		KEYS = {
-			SPACING,
-			BORDER_TOP,
-			BORDER_LEFT,
-			BORDER_CENTER,
-			BORDER_RIGHT,
-			BORDER_BOTTOM,
-			GRID_COLUMNS,
-			GAP,
-		};
+    public static final Key[] KEYS = {
+        Key.SET, Key.GRID, Key.FLOW, Key.SPACING, Key.BORDER_TOP,
+        Key.BORDER_LEFT, Key.BORDER_CENTER, Key.BORDER_RIGHT,
+        Key.BORDER_BOTTOM, Key.GRID_COLUMNS, Key.GAP
+    };
 
-	private Layout(Element element) {
-		super(element);
-	}
+    private Layout(Element element) { super(element); }
 
-	public static Layout to(Element element) {
-		return new Layout(element);
-	}
+    public static Layout to(Element element) { return new Layout(element); }
 
-	public Layout spacing(int value) {
-		return handler(SPACING, Integer.toString(value));
-	}
-
-	public Layout border_top(int value) {
-		return handler(BORDER_TOP, Integer.toString(value));
-	}
-
-	public Layout border_left(int value) {
-		return handler(BORDER_LEFT, Integer.toString(value));
-	}
-
-	public Layout border_center(int value) {
-		return handler(BORDER_CENTER, Integer.toString(value));
-	}
-
-	public Layout border_right(int value) {
-		return handler(BORDER_RIGHT, Integer.toString(value));
-	}
-
-	public Layout border_bottom(int value) {
-		return handler(BORDER_BOTTOM, Integer.toString(value));
-	}
-
-	public Layout grid_columns(int value) {
-		return handler(GRID_COLUMNS, Integer.toString(value));
-	}
-
-	public Layout gap(int value) {
-		return handler(GAP, Integer.toString(value));
-	}
-
+    public Layout spacing(int value) { return handler(Key.SPACING, Integer.toString(value)); }
+    public Layout border_top(int value) { return handler(Key.BORDER_TOP, Integer.toString(value)); }
+    public Layout border_left(int value) { return handler(Key.BORDER_LEFT, Integer.toString(value)); }
+    public Layout border_center(int value) { return handler(Key.BORDER_CENTER, Integer.toString(value)); }
+    public Layout border_right(int value) { return handler(Key.BORDER_RIGHT, Integer.toString(value)); }
+    public Layout border_bottom(int value) { return handler(Key.BORDER_BOTTOM, Integer.toString(value)); }
+    public Layout grid_columns(int value) { return handler(Key.GRID_COLUMNS, Integer.toString(value)); }
+    public Layout gap(int value) { return handler(Key.GAP, Integer.toString(value)); }
 }
