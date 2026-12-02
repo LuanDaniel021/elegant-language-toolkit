@@ -9,8 +9,8 @@ final class Label {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.TEXT, Label::setText);
-        PROTOTYPE.put(Content.SRC, Label::setIcon);
+        PROTOTYPE.put(Key.TEXT, Label::setText);
+        PROTOTYPE.put(Key.SRC, Label::setIcon);
     }
 
     private static void setText(JLabel label, Object value) {
