@@ -1,7 +1,7 @@
 
 package f0xms.elt.swing;
 
-public abstract class Domain {
+public class Domain {
 
 	private final Element element;
 

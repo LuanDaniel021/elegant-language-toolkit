@@ -9,11 +9,11 @@ public final class Factory {
 	
 	public static final Prototype<?>
 		SEPARATOR = null,
-		FRAME     = new Frame(),
-		PANEL     = new Panel(),
-		LABEL     = new Label(),
-		INPUT     = new Input(),
-		BUTTON    = new Button(),
+		FRAME     = Frame.PROTOTYPE,
+		PANEL     = Panel.PROTOTYPE,
+		LABEL     = Label.PROTOTYPE,
+		INPUT     = Input.PROTOTYPE,
+		BUTTON    = Button.PROTOTYPE,
 		MENU      = null,
 		MENU_ITEM = null;
 	
@@ -26,10 +26,10 @@ public final class Factory {
 			throw new IllegalArgumentException("Prototype cannot be null.");
 		}
 
-		Element element = new Element( new Target(), prototype );
+		Element element = new Element( prototype );
 
-        Engine.make( element );
-        
+        Toolset.make( element );
+
         if (setup != null) {
         	setup.accept(element);
         }

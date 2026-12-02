@@ -8,8 +8,8 @@ public final class Element
 	
 	private final Prototype<?> prototype;
 	
-	public Element(Target target, Prototype<?> prototype) {
-		this.target = target;
+	public Element(Prototype<?> prototype) {
+		this.target = new Target();
 		this.prototype = prototype;
 	}
 
@@ -23,7 +23,7 @@ public final class Element
 			Object root = target.getRoot();
 
 			handler.accept(root, value);
-			
+
 		}
 
 	}

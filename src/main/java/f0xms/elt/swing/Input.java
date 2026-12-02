@@ -3,16 +3,23 @@ package f0xms.elt.swing;
 import java.awt.Color;
 import java.awt.Graphics;
 
+import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
-import javax.swing.text.JTextComponent;
 
-final class Input extends Prototype<JTextComponent> {
+final class Input {
 	
-	public Input() {
-        put(Content.VALUE, Input::setValue);
-        put(Content.PLACEHOLDER, Input::setPlaceholder);
-    }
+	public static final Prototype<JButton> PROTOTYPE = new Prototype<JButton>();
+
+	static {
+		PROTOTYPE.put(Content.VALUE, Input::setValue);
+		PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
+//		PROTOTYPE.put(Content.SRC,      Toolset::jButtonSetIcon);
+//		PROTOTYPE.put(Style.FONT_NAME,  Toolset::jButtonSetFontName);
+//		PROTOTYPE.put(Style.FONT_SIZE,  Toolset::jButtonSetFontSize);
+//		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jButtonSetFontStyle);
+//		PROTOTYPE.put(Style.FONT_COLOR, Toolset::jButtonSetFontColor);
+	}
 
 	private static void setValue(Object component, Object value) {
         ((PlaceholderField) component).setText(value == null ? "" : value.toString());

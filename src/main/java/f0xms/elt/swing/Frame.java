@@ -4,10 +4,12 @@ import java.awt.Container;
 
 import javax.swing.JFrame;
 
-class Frame extends Prototype<JFrame> {
+class Frame {
 
-	public Frame() {
-		put(Content.ROOT, Frame::setRoot);
+	public static final Prototype<JFrame> PROTOTYPE = new Prototype<JFrame>();
+
+	static {
+		PROTOTYPE.put(Content.ROOT, Frame::setRoot);
 	}
 
 	public static void setRoot( JFrame jframe, Object obj )

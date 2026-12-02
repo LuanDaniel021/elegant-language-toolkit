@@ -3,10 +3,13 @@ package f0xms.elt.swing;
 
 public class Layout extends Domain {
 
+	
+	
 	public static final String
-		BORDER = "layout",
-		GRID   = "layout",
-		FLOW   = "layout";
+		SET    = "layout",
+		BORDER = "border",
+		GRID   = "grid",
+		FLOW   = "flow";
 	
 	public static final String
 		SPACING       = "spacing",

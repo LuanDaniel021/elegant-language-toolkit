@@ -4,7 +4,10 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Font;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -12,71 +15,93 @@ import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 final class Toolset {
+    
+	private static final Map<Prototype<?>, Supplier<JComponent>> COMPONENTS = new HashMap<Prototype<?>, Supplier<JComponent>>();
 
-	public static void jButtonSetText( JButton jbutton, String text ) {
-		jbutton.setText(text);
+	static {
+		COMPONENTS.put(Factory.PANEL,  JPanel::new);
+		COMPONENTS.put(Factory.LABEL,  JLabel::new);
+		COMPONENTS.put(Factory.BUTTON, JButton::new);
+		COMPONENTS.put(Factory.INPUT,  Input.PlaceholderField::new);
 	}
 
-	public static void jLabelSetText(JLabel jlabel, Object value) {
-		if ( value != null ) {
-			jLabelSetText( jlabel, (String) value );
+	@SuppressWarnings("unchecked")
+	public static <T> T make(Element element)
+	{
+		if (element == null) {
+			throw new IllegalArgumentException("Cannot render a null element.");
+		}
+
+		Target target = element.getTarget();
+
+		Prototype<?> prototype = element.getPrototype();
+
+		if ( prototype.equals( Factory.FRAME ) ) {
+
+			JFrame frame = new JFrame();
+
+			target.set( frame );
+
+			return (T) frame;
+		}
+		
+		Supplier<JComponent> supplier = COMPONENTS.get(prototype);
+
+		if (supplier == null) {
+            throw new IllegalArgumentException(
+            	"No Swing renderer registered for prototype: " + prototype.getClass().getSimpleName()
+            );
+        }
+
+		JComponent component = supplier.get();
+
+		target.set(component);
+
+		return (T) component;
+	}
+	
+	public static void jButtonSetText( JButton jbutton, String text ) {
+		if ( text != null ) {
+			jbutton.setText(text);
+		}
+	}
+
+	public static void jLabelSetText(JLabel jlabel, String text) {
+		if ( text != null ) {
+			jlabel.setText(text);
 		}
 	}
 	
-	private static void jLabelSetText(JLabel jlabel, String text) {
-		jlabel.setText(text);
+	public static void jTextFieldSetText(JTextField jtextfield, String text) {
+		if ( text != null ) {
+			jtextfield.setText(text);
+		}
 	}
 
-	public static void jLabelSetIcon(JLabel jlabel, Object value) {
-		if ( value != null )
-		{
-			if ( value instanceof ImageIcon ) {
-				Toolset.jLabelSetIcon( jlabel, (ImageIcon) value );
-			}
-
-			else if ( value instanceof String ) {
-				Toolset.jLabelSetIcon( jlabel, (String) value );
-			}
-
-			else {
-				throw new IllegalArgumentException( "JLabel.icon cannot be accept type: " + value.getClass() );
-			}
+	public static void jPasswordFieldSetText(JPasswordField passwordfield, String text) {
+		if ( text != null ) {
+			passwordfield.setText(text);
 		}
 	}
 
 	public static void jLabelSetIcon(JLabel jlabel, ImageIcon value) {
-		jlabel.setIcon( value );
+		if ( value != null ) {
+			jlabel.setIcon( value );
+		}
 	}
 
 	public static void jLabelSetIcon(JLabel jlabel, String value) {
-		jlabel.setIcon(
-			new ImageIcon( value )
-		);
+		if ( value != null ) {
+			jlabel.setIcon(
+				new ImageIcon( value )
+			);
+		}
 	}
-
-	public static void jLabelSetFontName(JLabel jlabel, Object value) {
-    	jComponentSetFontName(jlabel, (String) value);
-    }
-
-    public static void jLabelSetFontSize(JLabel jlabel, Object value) {
-    	jLabelSetFontSize( jlabel, (String) value  );
-    }
-    
-    public static void jLabelSetFontSize(JLabel jlabel, String value) {
-    	jComponentSetFontSize( jlabel, Float.parseFloat( value)  );
-    }
-
-	public static void jLabelSetFontColor(JLabel jlabel, Object value) {
-        jComponentSetFontColor(jlabel, (String) value );
-    }
-
-    public static void jLabelSetFontStyle(JLabel jlabel, Object value) {
-        jComponentSetFontStyle(jlabel, (String) value);
-    }
 
 	public static void jFextFieldSetText(JTextField jtextfield, String text) {
 		jtextfield.setText(text);
@@ -114,13 +139,28 @@ final class Toolset {
         c.setOpaque(true);
     }
 
-    public static void padding(Object component, Object value) {
-        if (value == null) return;
-        int p = Integer.parseInt(value.toString());
-        if (p < 0) throw new IllegalArgumentException("Padding cannot be negative.");
-        ((JComponent) component).setBorder(new EmptyBorder(p, p, p, p));
+    public static void padding(JComponent jComponent, Object value) {
+        if (value == null) {
+        	return;
+        }
+        jComponentSetBorder( jComponent, value.toString() );
     }
 
+    public static void jComponentSetBorder(JComponent jComponent,  String value) {
+    	jComponentSetBorder( jComponent,  Integer.parseInt( value ) );
+	}
+    
+    public static void jComponentSetBorder(JComponent jComponent,  int value) {
+    	if (value < 0) {
+        	throw new IllegalArgumentException("Padding cannot be negative.");
+        }
+    	jComponentSetBorder( jComponent, new EmptyBorder(value, value, value, value) );
+	}
+    
+    public static void jComponentSetBorder(JComponent jComponent,  EmptyBorder border) {
+		jComponent.setBorder(border);
+	}
+    
 	public static void jComponentSetFont(JComponent jComponent,  Font font) {
 		if (font == null) {
 			return;
@@ -128,6 +168,12 @@ final class Toolset {
 		jComponent.setFont(font);
 	}
 
+	public static void jComponentSetFontSize(JComponent jComponent, String value) {
+		if (value != null ) {
+			jComponentSetFontSize(jComponent, Float.parseFloat( value ));
+        }
+	}
+	
 	public static void jComponentSetFontSize(JComponent jComponent, float size) {
 		if (size <= 0) {
         	throw new IllegalArgumentException("Font size must be positive.");
@@ -163,7 +209,9 @@ final class Toolset {
         jComponentSetFont(jComponent, jComponent.getFont().deriveFont(flags));
 	}
 	public static void jComponentSetFontColor(JComponent jComponent, String value) {
-		jComponentSetForeground( jComponent, parseColor( value ) );
+		if ( value != null ) {
+			jComponentSetForeground( jComponent, parseColor( value ) );
+		}
 	}
 	public static void jComponentSetForeground(JComponent jComponent, Color color) {
 		if (color != null) {
@@ -171,15 +219,21 @@ final class Toolset {
 		}
 	}
 
-	public static Color parseColor(String value) {
+	public static Color parseColor(String value)
+	{
         String color = value.trim();
+
         if (color.matches("#[0-9a-fA-F]{3}")) {
             String r = color.substring(1, 2);
             String g = color.substring(2, 3);
             String b = color.substring(3, 4);
             color = "#" + r + r + g + g + b + b;
         }
-        if (color.matches("#[0-9a-fA-F]{6}")) return Color.decode(color);
+
+        if (color.matches("#[0-9a-fA-F]{6}")) {
+        	return Color.decode(color);
+        }
+        
         switch (color.toLowerCase()) {
             case "black": return Color.BLACK;
             case "white": return Color.WHITE;
