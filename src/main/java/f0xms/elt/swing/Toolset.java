@@ -12,9 +12,15 @@ import java.util.function.Supplier;
 import javax.swing.AbstractButton;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JProgressBar;
+import javax.swing.JRadioButton;
+import javax.swing.JSlider;
+import javax.swing.JTextArea;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
@@ -61,6 +67,14 @@ final class Toolset {
         COMPONENTS.put(Factory.LABEL, JLabel::new);
         COMPONENTS.put(Factory.BUTTON, JButton::new);
         COMPONENTS.put(Factory.INPUT, Input.PlaceholderField::new);
+        COMPONENTS.put(Factory.PASSWORD, javax.swing.JPasswordField::new);
+        COMPONENTS.put(Factory.TEXT_AREA, JTextArea::new);
+        COMPONENTS.put(Factory.CHECK_BOX, JCheckBox::new);
+        COMPONENTS.put(Factory.RADIO_BUTTON, JRadioButton::new);
+        COMPONENTS.put(Factory.COMBO_BOX, JComboBox::new);
+        COMPONENTS.put(Factory.SLIDER, JSlider::new);
+        COMPONENTS.put(Factory.PROGRESS_BAR, JProgressBar::new);
+        COMPONENTS.put(Factory.SPINNER, Spinner::make);
     }
 
     @SuppressWarnings("unchecked")
