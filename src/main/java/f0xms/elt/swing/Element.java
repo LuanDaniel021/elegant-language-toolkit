@@ -1,43 +1,39 @@
 package f0xms.elt.swing;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.function.BiConsumer;
 
-public final class Element implements f0xms.elt.core.Element {
-    private final Map<Object, Object> attributes = new HashMap<>();
-    private final Prototype prototype;
+public final class Element
+{
+	private final Target target;
+	
+	private final Prototype<?> prototype;
+	
+	public Element(Prototype<?> prototype) {
+		this.target = new Target();
+		this.prototype = prototype;
+	}
 
-    public Element(Prototype prototype) {
-        if (prototype == null) throw new IllegalArgumentException("An element must have a prototype.");
-        this.prototype = prototype;
+	public void set(Object key, Object value) {
 
-        // Domain attributes exist on every element; put remains the explicit creation operation.
-        for (String key : Content.KEYS) attributes.put(key, null);
-        for (String key : Style.KEYS) attributes.put(key, null);
-        for (String key : Layout.KEYS) attributes.put(key, null);
-        for (Object key : prototype.getHandlers().keySet()) attributes.putIfAbsent(key, null);
-    }
+		@SuppressWarnings("unchecked")
+		BiConsumer<Object, Object> handler = (BiConsumer<Object, Object>) prototype.get(key); 
 
-    @Override
-    public void put(Object key, Object value) {
-        attributes.put(key, value);
-    }
+		if ( handler != null ) {
+			
+			Object root = target.getRoot();
 
-    @Override
-    public void set(Object key, Object value) {
-        if (!attributes.containsKey(key)) {
-            throw new IllegalArgumentException("Unknown element attribute: " + key);
-        }
-        attributes.put(key, value);
-    }
+			handler.accept(root, value);
 
-    @Override
-    public Object get(Object key) {
-        return attributes.get(key);
-    }
+		}
 
-    @Override
-    public Prototype getPrototype() {
-        return prototype;
-    }
+	}
+
+	public Prototype<?> getPrototype() {
+		return prototype;
+	}
+
+	public Target getTarget() {
+		return target;
+	}
+
 }

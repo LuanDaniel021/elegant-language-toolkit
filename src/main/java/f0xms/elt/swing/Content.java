@@ -1,21 +1,41 @@
+
 package f0xms.elt.swing;
 
-import f0xms.elt.core.Domain;
-import f0xms.elt.core.Element;
-
 public class Content extends Domain {
-    public static final String[] KEYS = { "text", "src", "placeholder" };
 
-    private Content(Element element) { super(element); }
+	public static final String
+		ROOT        = "root",
+		VALUE       = "value",
+		TEXT        = "text",
+		SRC         = "src",
+		PLACEHOLDER = "placeholder",
+		CHILD       = "child",
+		CHILDREN    = "children";
 
-    public static Content to(Element element) { return new Content(element); }
+	public static final String[] KEYS = {
+		TEXT,
+		SRC,
+		PLACEHOLDER 
+	};
 
-    public Content src(String value) { return handler("src", value); }
+	private Content(Element element) {
+		super(element);
+	}
 
-    public Content text(String value) { return handler("text", value); }
+	public static Content to(Element element) {
+		return new Content(element);
+	}
 
-    public Content placeholder(String value) {
-        handler("placeholder", value);
-        return this;
-    }
+	public Content src(String value) {
+		return handler(SRC, value);
+	}
+
+	public Content text(String value) {
+		return handler(TEXT, value);
+	}
+
+	public Content placeholder(String value) {
+		return handler(PLACEHOLDER, value);
+	}
+
 }

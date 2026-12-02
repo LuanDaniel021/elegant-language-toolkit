@@ -2,27 +2,29 @@ package f0xms.elt.swing;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.util.Map;
-import java.util.function.BiConsumer;
 
 import javax.swing.JTextField;
 import javax.swing.UIManager;
 
-final class Input extends Prototype {
-    {
-        Map<Object, BiConsumer<Object, Object>> map = getHandlers();
-        map.put("text", Input::setText);
-        map.put("placeholder", Input::setPlaceholder);
+final class Input {
+
+    public static final Prototype<PlaceholderField> PROTOTYPE = new Prototype<PlaceholderField>();
+
+    static {
+        Toolset.registerComponentStyles(PROTOTYPE);
+        PROTOTYPE.put(Content.VALUE, Input::setValue);
+        PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
     }
 
-    private static void setText(Object component, Object value) {
-        ((PlaceholderField) component).setText(value == null ? "" : value.toString());
+    private static void setValue(PlaceholderField field, Object value) {
+        field.setText(value == null ? "" : value.toString());
     }
 
-    private static void setPlaceholder(Object component, Object value) {
-        ((PlaceholderField) component).setPlaceholder(value == null ? null : value.toString());
+    private static void setPlaceholder(PlaceholderField field, Object value) {
+        field.setPlaceholder(value == null ? null : value.toString());
     }
 
+    @SuppressWarnings("serial")
     static final class PlaceholderField extends JTextField {
         private String placeholder;
 
@@ -34,17 +36,20 @@ final class Input extends Prototype {
         @Override
         protected void paintComponent(Graphics graphics) {
             super.paintComponent(graphics);
-            if (placeholder == null || placeholder.isEmpty()
-                    || !getText().isEmpty() || isFocusOwner()) return;
 
-            Graphics g = graphics.create();
-            g.setColor(UIManager.getColor("TextField.inactiveForeground") == null
-                    ? Color.GRAY : UIManager.getColor("TextField.inactiveForeground"));
-            g.setFont(getFont());
-            g.drawString(placeholder, getInsets().left,
-                    (getHeight() - g.getFontMetrics().getHeight()) / 2
-                            + g.getFontMetrics().getAscent());
-            g.dispose();
+            if (placeholder == null || placeholder.isEmpty()
+                    || !getText().isEmpty() || isFocusOwner()) {
+                return;
+            }
+
+            Graphics copy = graphics.create();
+            Color inactive = UIManager.getColor("TextField.inactiveForeground");
+            copy.setColor(inactive == null ? Color.GRAY : inactive);
+            copy.setFont(getFont());
+            copy.drawString(placeholder, getInsets().left,
+                    (getHeight() - copy.getFontMetrics().getHeight()) / 2
+                            + copy.getFontMetrics().getAscent());
+            copy.dispose();
         }
     }
 }
