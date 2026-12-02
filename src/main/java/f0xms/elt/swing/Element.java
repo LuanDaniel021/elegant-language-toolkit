@@ -2,38 +2,25 @@ package f0xms.elt.swing;
 
 import java.util.function.BiConsumer;
 
-public final class Element
-{
-	private final Target target;
-	
-	private final Prototype<?> prototype;
-	
-	public Element(Prototype<?> prototype) {
-		this.target = new Target();
-		this.prototype = prototype;
-	}
+public final class Element {
+    private final Target target;
+    private final Prototype<?> prototype;
 
-	public void set(Object key, Object value) {
+    public Element(Prototype<?> prototype) {
+        this.target = new Target();
+        this.prototype = prototype;
+    }
 
-		@SuppressWarnings("unchecked")
-		BiConsumer<Object, Object> handler = (BiConsumer<Object, Object>) prototype.get(key); 
+    public void set(Key key, Object value) {
+        @SuppressWarnings("unchecked")
+        BiConsumer<Object, Object> handler =
+                (BiConsumer<Object, Object>) prototype.get(key);
 
-		if ( handler != null ) {
-			
-			Object root = target.getRoot();
+        if (handler != null) {
+            handler.accept(target.getRoot(), value);
+        }
+    }
 
-			handler.accept(root, value);
-
-		}
-
-	}
-
-	public Prototype<?> getPrototype() {
-		return prototype;
-	}
-
-	public Target getTarget() {
-		return target;
-	}
-
+    public Prototype<?> getPrototype() { return prototype; }
+    public Target getTarget() { return target; }
 }
