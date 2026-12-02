@@ -17,6 +17,14 @@ public final class Factory {
         LABEL     = Label.PROTOTYPE,
         INPUT     = Input.PROTOTYPE,
         BUTTON    = Button.PROTOTYPE,
+        PASSWORD = Password.PROTOTYPE,
+        TEXT_AREA = TextArea.PROTOTYPE,
+        CHECK_BOX = CheckBox.PROTOTYPE,
+        RADIO_BUTTON = RadioButton.PROTOTYPE,
+        COMBO_BOX = ComboBox.PROTOTYPE,
+        SLIDER = Slider.PROTOTYPE,
+        PROGRESS_BAR = ProgressBar.PROTOTYPE,
+        SPINNER = Spinner.PROTOTYPE,
         MENU      = null,
         MENU_ITEM = null;
 
@@ -158,6 +166,75 @@ public final class Factory {
     public static Element Panel(Element... elements) {
         return Panel(root -> {}, elements);
     }
+
+
+    public static Element Password(String value, Consumer<Element> setup) {
+        return Element(PASSWORD, root -> {
+            root.set(Content.VALUE, value);
+            if (setup != null) setup.accept(root);
+        });
+    }
+    public static Element Password(String value) { return Password(value, null); }
+    public static Element Password() { return Password("", null); }
+
+    public static Element TextArea(String value, Consumer<Element> setup) {
+        return Element(TEXT_AREA, root -> {
+            root.set(Content.VALUE, value);
+            if (setup != null) setup.accept(root);
+        });
+    }
+    public static Element TextArea(String value) { return TextArea(value, null); }
+    public static Element TextArea() { return TextArea("", null); }
+
+    public static Element CheckBox(String text, Consumer<Element> setup) {
+        return Element(CHECK_BOX, root -> {
+            root.set(Content.TEXT, text);
+            if (setup != null) setup.accept(root);
+        });
+    }
+    public static Element CheckBox(String text) { return CheckBox(text, null); }
+
+    public static Element RadioButton(String text, Consumer<Element> setup) {
+        return Element(RADIO_BUTTON, root -> {
+            root.set(Content.TEXT, text);
+            if (setup != null) setup.accept(root);
+        });
+    }
+    public static Element RadioButton(String text) { return RadioButton(text, null); }
+
+    public static Element ComboBox(Object[] items, Consumer<Element> setup) {
+        return Element(COMBO_BOX, root -> {
+            root.set(Content.ITEMS, items);
+            if (setup != null) setup.accept(root);
+        });
+    }
+    public static Element ComboBox(Object... items) { return ComboBox(items, null); }
+
+    public static Element Slider(int minimum, int maximum, int value, Consumer<Element> setup) {
+        return Element(SLIDER, root -> {
+            root.set(Content.MINIMUM, minimum);
+            root.set(Content.MAXIMUM, maximum);
+            root.set(Content.VALUE, value);
+            if (setup != null) setup.accept(root);
+        });
+    }
+    public static Element Slider(int minimum, int maximum) {
+        return Slider(minimum, maximum, minimum, null);
+    }
+
+    public static Element ProgressBar(int minimum, int maximum, int value, Consumer<Element> setup) {
+        return Element(PROGRESS_BAR, root -> {
+            root.set(Content.MINIMUM, minimum);
+            root.set(Content.MAXIMUM, maximum);
+            root.set(Content.VALUE, value);
+            if (setup != null) setup.accept(root);
+        });
+    }
+    public static Element ProgressBar(int minimum, int maximum) {
+        return ProgressBar(minimum, maximum, minimum, null);
+    }
+
+    public static Element Spinner() { return Element(SPINNER, root -> {}); }
 
     public static Element Menu(String text, Object... labels) {
         throw new UnsupportedOperationException("Menu is not implemented yet.");
