@@ -4,21 +4,54 @@ package f0xms.elt.swing;
 import javax.swing.JSlider;
 
 final class Slider {
-    static final Prototype<JSlider> PROTOTYPE = new Prototype<JSlider>();
 
-    static {
-        PROTOTYPE.put(Content.MINIMUM, (component, value) ->
-                component.setMinimum(number(value, "minimum")));
-        PROTOTYPE.put(Content.MAXIMUM, (component, value) ->
-                component.setMaximum(number(value, "maximum")));
-        PROTOTYPE.put(Content.VALUE, (component, value) ->
-                component.setValue(number(value, "value")));
-    }
+	static final Prototype<JSlider> PROTOTYPE = new Prototype<JSlider>();
 
-    private static int number(Object value, String name) {
-        if (!(value instanceof Number)) {
-            throw new IllegalArgumentException("Slider " + name + " must be a number.");
-        }
-        return ((Number) value).intValue();
-    }
+	static {
+
+		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
+		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
+		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
+		PROTOTYPE.put(Style.FONT_COLOR, Toolset::jComponentSetFontColor);
+		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetFontColor);
+		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackgroundColor);
+		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
+		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
+
+		PROTOTYPE.put(Content.MINIMUM, Slider::setMinimum);
+		PROTOTYPE.put(Content.MAXIMUM, Slider::setMaximum);
+		PROTOTYPE.put(Content.VALUE, Slider::setValue);
+
+	}
+
+	private static void setMinimum(JSlider jComponent, Object value) {
+		Integer val = Toolset.asInteger(value);
+
+		if (!(value instanceof Number)) {
+			throw new IllegalArgumentException("Slider Minimum must be a number.");
+		}
+
+		jComponent.setMinimum(val);
+	}
+
+	private static void setMaximum(JSlider jComponent, Object value) {
+		Integer val = Toolset.asInteger(value);
+
+		if (!(value instanceof Number)) {
+			throw new IllegalArgumentException("Slider Maximum must be a number.");
+		}
+
+		jComponent.setMaximum(val);
+	}
+
+	private static void setValue(JSlider jComponent, Object value) {
+		Integer val = Toolset.asInteger(value);
+
+		if (!(value instanceof Number)) {
+			throw new IllegalArgumentException("Slider Value must be a number.");
+		}
+
+		jComponent.setValue(val);
+	}
+
 }

@@ -4,12 +4,36 @@ package f0xms.elt.swing;
 import javax.swing.JRadioButton;
 
 final class RadioButton {
-    static final Prototype<JRadioButton> PROTOTYPE = new Prototype<JRadioButton>();
 
-    static {
-        PROTOTYPE.put(Content.TEXT, (component, value) ->
-                component.setText(value == null ? "" : value.toString()));
-        PROTOTYPE.put(Content.SELECTED, (component, value) ->
-                component.setSelected(Boolean.TRUE.equals(value)));
-    }
+	static final Prototype<JRadioButton> PROTOTYPE = new Prototype<JRadioButton>();
+
+	static {
+
+		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
+		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
+		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
+		PROTOTYPE.put(Style.FONT_COLOR, Toolset::jComponentSetFontColor);
+		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetFontColor);
+		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackgroundColor);
+		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
+		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
+
+		PROTOTYPE.put(Content.TEXT, RadioButton::setText);
+		PROTOTYPE.put(Content.SELECTED, RadioButton::setSelected);
+	}
+
+	private static void setText(JRadioButton jComponent, Object value) {
+		String val = Toolset.asString(value);
+
+		if (val == null) {
+			jComponent.setText("");
+		} else {
+			jComponent.setText(val);
+		}
+	}
+
+	private static void setSelected(JRadioButton jComponent, Object value) {
+		jComponent.setSelected(Boolean.TRUE.equals(value));
+	}
+
 }

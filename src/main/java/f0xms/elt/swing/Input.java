@@ -9,48 +9,61 @@ import javax.swing.UIManager;
 
 final class Input {
 
-    public static final Prototype<PlaceholderField> PROTOTYPE = new Prototype<PlaceholderField>();
+	public static final Prototype<PlaceholderField> PROTOTYPE = new Prototype<PlaceholderField>();
 
-    static {
-        PROTOTYPE.put(Content.VALUE, Input::setValue);
-        PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
-    }
+	static {
 
-    private static void setValue(PlaceholderField field, Object value) {
-        field.setText(value == null ? "" : value.toString());
-    }
+		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
+		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
+		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
+		PROTOTYPE.put(Style.FONT_COLOR, Toolset::jComponentSetFontColor);
+		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetFontColor);
+		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackgroundColor);
+		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
+		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
 
-    private static void setPlaceholder(PlaceholderField field, Object value) {
-        field.setPlaceholder(value == null ? null : value.toString());
-    }
+		PROTOTYPE.put(Content.TEXT, Input::setText);
+		PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
+	}
 
-    @SuppressWarnings("serial")
-    static final class PlaceholderField extends JTextField {
-        private String placeholder;
+	private static void setText(PlaceholderField jComponent, Object value) {
+		String val = Toolset.asString(value);
+		if (val != null) {
+			Toolset.jTextFieldSetText(jComponent, val);
+		} else {
+			Toolset.jTextFieldSetText(jComponent, "");
+		}
+	}
 
-        void setPlaceholder(String value) {
-            placeholder = value;
-            repaint();
-        }
+	private static void setPlaceholder(PlaceholderField field, Object value) {
+		field.setPlaceholder(value == null ? null : value.toString());
+	}
 
-        @Override
-        protected void paintComponent(Graphics graphics) {
-            super.paintComponent(graphics);
+	@SuppressWarnings("serial")
+	static final class PlaceholderField extends JTextField {
+		private String placeholder;
 
-            if (placeholder == null || placeholder.isEmpty()
-                    || !getText().isEmpty() || isFocusOwner()) {
-                return;
-            }
+		void setPlaceholder(String value) {
+			placeholder = value;
+			repaint();
+		}
 
-            Graphics copy = graphics.create();
-            Color inactive = UIManager.getColor("TextField.inactiveForeground");
-            copy.setColor(inactive == null ? Color.GRAY : inactive);
-            copy.setFont(getFont());
-            copy.drawString(placeholder, getInsets().left,
-                    (getHeight() - copy.getFontMetrics().getHeight()) / 2
-                            + copy.getFontMetrics().getAscent());
-            copy.dispose();
-        }
-    }
+		@Override
+		protected void paintComponent(Graphics graphics) {
+			super.paintComponent(graphics);
+
+			if (placeholder == null || placeholder.isEmpty() || !getText().isEmpty() || isFocusOwner()) {
+				return;
+			}
+
+			Graphics copy = graphics.create();
+			Color inactive = UIManager.getColor("TextField.inactiveForeground");
+			copy.setColor(inactive == null ? Color.GRAY : inactive);
+			copy.setFont(getFont());
+			copy.drawString(placeholder, getInsets().left,
+					(getHeight() - copy.getFontMetrics().getHeight()) / 2 + copy.getFontMetrics().getAscent());
+			copy.dispose();
+		}
+	}
 
 }
