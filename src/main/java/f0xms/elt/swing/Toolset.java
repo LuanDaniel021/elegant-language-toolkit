@@ -36,21 +36,21 @@ final class Toolset {
     }
 
     static <T extends JComponent> void registerComponentStyles(Prototype<T> prototype) {
-        prototype.put(Style.FONT_NAME,
+        prototype.put(Key.FONT_NAME,
                 (component, value) -> jComponentSetFontName(component, asString(value)));
-        prototype.put(Style.FONT_SIZE,
+        prototype.put(Key.FONT_SIZE,
                 (component, value) -> jComponentSetFontSize(component, asString(value)));
-        prototype.put(Style.FONT_STYLE,
+        prototype.put(Key.FONT_STYLE,
                 (component, value) -> jComponentSetFontStyle(component, asString(value)));
-        prototype.put(Style.FONT_COLOR,
+        prototype.put(Key.FONT_COLOR,
                 (component, value) -> jComponentSetFontColor(component, asString(value)));
-        prototype.put(Style.FOREGROUND,
+        prototype.put(Key.FOREGROUND,
                 (component, value) -> jComponentSetFontColor(component, asString(value)));
-        prototype.put(Style.BACKGROUND,
+        prototype.put(Key.BACKGROUND,
                 (component, value) -> backgroundColor(component, value));
-        prototype.put(Style.PADDING,
+        prototype.put(Key.PADDING,
                 (component, value) -> padding(component, value));
-        prototype.put(Style.TEXT_ALIGN,
+        prototype.put(Key.TEXT_ALIGN,
                 (component, value) -> textAlign(component, asString(value)));
     }
 
