@@ -1,4 +1,3 @@
-
 package f0xms.elt.swing;
 
 import java.awt.Color;
@@ -30,22 +29,7 @@ import javax.swing.border.EmptyBorder;
 
 final class Toolset {
 
-	public static final Map<Prototype<?>, Supplier<JComponent>> COMPONENTS = new HashMap<Prototype<?>, Supplier<JComponent>>();
-
-	static {
-		COMPONENTS.put(Factory.PANEL, JPanel::new);
-		COMPONENTS.put(Factory.LABEL, JLabel::new);
-		COMPONENTS.put(Factory.BUTTON, JButton::new);
-		COMPONENTS.put(Factory.INPUT, Input.PlaceholderField::new);
-		COMPONENTS.put(Factory.PASSWORD, javax.swing.JPasswordField::new);
-		COMPONENTS.put(Factory.TEXT_AREA, JTextArea::new);
-		COMPONENTS.put(Factory.CHECK_BOX, JCheckBox::new);
-		COMPONENTS.put(Factory.RADIO_BUTTON, JRadioButton::new);
-		COMPONENTS.put(Factory.COMBO_BOX, JComboBox::new);
-		COMPONENTS.put(Factory.SLIDER, JSlider::new);
-		COMPONENTS.put(Factory.PROGRESS_BAR, JProgressBar::new);
-		COMPONENTS.put(Factory.SPINNER, Spinner::make);
-	}
+	private static final Map<Prototype<?>, Supplier<JComponent>> COMPONENTS = new HashMap<Prototype<?>, Supplier<JComponent>>();
 
 	private Toolset() {
 	}
@@ -65,6 +49,24 @@ final class Toolset {
 		return value == null ? null : value.toString();
 	}
 
+	private static void registerComponents() {
+		if (!COMPONENTS.isEmpty()) {
+			return;
+		}
+		COMPONENTS.put(Factory.PANEL, JPanel::new);
+		COMPONENTS.put(Factory.LABEL, JLabel::new);
+		COMPONENTS.put(Factory.BUTTON, JButton::new);
+		COMPONENTS.put(Factory.INPUT, Input.PlaceholderField::new);
+		COMPONENTS.put(Factory.PASSWORD, javax.swing.JPasswordField::new);
+		COMPONENTS.put(Factory.TEXT_AREA, JTextArea::new);
+		COMPONENTS.put(Factory.CHECK_BOX, JCheckBox::new);
+		COMPONENTS.put(Factory.RADIO_BUTTON, JRadioButton::new);
+		COMPONENTS.put(Factory.COMBO_BOX, JComboBox::new);
+		COMPONENTS.put(Factory.SLIDER, JSlider::new);
+		COMPONENTS.put(Factory.PROGRESS_BAR, JProgressBar::new);
+		COMPONENTS.put(Factory.SPINNER, Spinner::make);
+	}
+
 	@SuppressWarnings("unchecked")
 	static <T> T make(Element element) {
 		if (element == null) {
@@ -72,21 +74,19 @@ final class Toolset {
 		}
 
 		Target target = element.getTarget();
-
 		Prototype<?> prototype = element.getPrototype();
 
-		if (prototype.equals(Factory.FRAME) ) {
+		if (prototype == Factory.FRAME) {
 			JFrame frame = new JFrame();
 			target.set(frame);
 			return (T) frame;
 		}
 
+		registerComponents();
 		Supplier<JComponent> supplier = COMPONENTS.get(prototype);
-		
 		if (supplier == null) {
 			throw new IllegalArgumentException(
-				"No Swing renderer registered for prototype"
-			);
+					"No Swing renderer registered for prototype: " + prototype.getClass().getSimpleName());
 		}
 
 		JComponent component = supplier.get();
