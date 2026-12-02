@@ -7,11 +7,11 @@ final class Slider {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.MINIMUM, (component, value) ->
+        PROTOTYPE.put(Key.MINIMUM, (component, value) ->
                 component.setMinimum(number(value, "minimum")));
-        PROTOTYPE.put(Content.MAXIMUM, (component, value) ->
+        PROTOTYPE.put(Key.MAXIMUM, (component, value) ->
                 component.setMaximum(number(value, "maximum")));
-        PROTOTYPE.put(Content.VALUE, (component, value) ->
+        PROTOTYPE.put(Key.VALUE, (component, value) ->
                 component.setValue(number(value, "value")));
     }
 
