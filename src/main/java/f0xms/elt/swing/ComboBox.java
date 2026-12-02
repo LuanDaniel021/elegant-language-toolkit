@@ -8,8 +8,8 @@ final class ComboBox {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.ITEMS, ComboBox::setItems);
-        PROTOTYPE.put(Content.VALUE, ComboBox::setValue);
+        PROTOTYPE.put(Key.ITEMS, ComboBox::setItems);
+        PROTOTYPE.put(Key.VALUE, ComboBox::setValue);
     }
 
     private static void setItems(JComboBox<Object> combo, Object value) {
