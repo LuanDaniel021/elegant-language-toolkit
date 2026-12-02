@@ -10,7 +10,11 @@ public class Content extends Domain {
 		SRC         = "src",
 		PLACEHOLDER = "placeholder",
 		CHILD       = "child",
-		CHILDREN    = "children";
+		CHILDREN    = "children",
+        SELECTED    = "selected",
+        ITEMS       = "items",
+        MINIMUM     = "minimum",
+        MAXIMUM     = "maximum";
 
 	public static final String[] KEYS = {
 		TEXT,
