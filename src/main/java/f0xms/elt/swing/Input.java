@@ -12,8 +12,8 @@ final class Input {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.VALUE, Input::setValue);
-        PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
+        PROTOTYPE.put(Key.VALUE, Input::setValue);
+        PROTOTYPE.put(Key.PLACEHOLDER, Input::setPlaceholder);
     }
 
     private static void setValue(PlaceholderField field, Object value) {
