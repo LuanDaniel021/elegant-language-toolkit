@@ -82,7 +82,7 @@ public final class Factory {
 
     public static Element Label(String value, Consumer<Element> setup) {
         return Element(LABEL, root -> {
-            root.set(Content.TEXT, value);
+            root.set(Key.TEXT, value);
             if (setup != null) {
                 setup.accept(root);
             }
@@ -103,8 +103,8 @@ public final class Factory {
 
     public static Element Input(String value, Consumer<Element> setup) {
         return Element(INPUT, root -> {
-            root.set(Content.VALUE, value);
-            root.set(Content.PLACEHOLDER, null);
+            root.set(Key.VALUE, value);
+            root.set(Key.PLACEHOLDER, null);
             if (setup != null) {
                 setup.accept(root);
             }
@@ -125,7 +125,7 @@ public final class Factory {
 
     public static Element Button(String value, Consumer<Element> setup) {
         return Element(BUTTON, root -> {
-            root.set(Content.TEXT, value);
+            root.set(Key.TEXT, value);
             if (setup != null) {
                 setup.accept(root);
             }
@@ -151,7 +151,7 @@ public final class Factory {
                 children.add(child);
             }
 
-            root.set(Content.CHILDREN, children);
+            root.set(Key.CHILDREN, children);
 
             if (setup != null) {
                 setup.accept(root);
@@ -170,7 +170,7 @@ public final class Factory {
 
     public static Element Password(String value, Consumer<Element> setup) {
         return Element(PASSWORD, root -> {
-            root.set(Content.VALUE, value);
+            root.set(Key.VALUE, value);
             if (setup != null) setup.accept(root);
         });
     }
@@ -179,7 +179,7 @@ public final class Factory {
 
     public static Element TextArea(String value, Consumer<Element> setup) {
         return Element(TEXT_AREA, root -> {
-            root.set(Content.VALUE, value);
+            root.set(Key.VALUE, value);
             if (setup != null) setup.accept(root);
         });
     }
@@ -188,7 +188,7 @@ public final class Factory {
 
     public static Element CheckBox(String text, Consumer<Element> setup) {
         return Element(CHECK_BOX, root -> {
-            root.set(Content.TEXT, text);
+            root.set(Key.TEXT, text);
             if (setup != null) setup.accept(root);
         });
     }
@@ -196,7 +196,7 @@ public final class Factory {
 
     public static Element RadioButton(String text, Consumer<Element> setup) {
         return Element(RADIO_BUTTON, root -> {
-            root.set(Content.TEXT, text);
+            root.set(Key.TEXT, text);
             if (setup != null) setup.accept(root);
         });
     }
@@ -204,7 +204,7 @@ public final class Factory {
 
     public static Element ComboBox(Object[] items, Consumer<Element> setup) {
         return Element(COMBO_BOX, root -> {
-            root.set(Content.ITEMS, items);
+            root.set(Key.ITEMS, items);
             if (setup != null) setup.accept(root);
         });
     }
@@ -212,9 +212,9 @@ public final class Factory {
 
     public static Element Slider(int minimum, int maximum, int value, Consumer<Element> setup) {
         return Element(SLIDER, root -> {
-            root.set(Content.MINIMUM, minimum);
-            root.set(Content.MAXIMUM, maximum);
-            root.set(Content.VALUE, value);
+            root.set(Key.MINIMUM, minimum);
+            root.set(Key.MAXIMUM, maximum);
+            root.set(Key.VALUE, value);
             if (setup != null) setup.accept(root);
         });
     }
@@ -224,9 +224,9 @@ public final class Factory {
 
     public static Element ProgressBar(int minimum, int maximum, int value, Consumer<Element> setup) {
         return Element(PROGRESS_BAR, root -> {
-            root.set(Content.MINIMUM, minimum);
-            root.set(Content.MAXIMUM, maximum);
-            root.set(Content.VALUE, value);
+            root.set(Key.MINIMUM, minimum);
+            root.set(Key.MAXIMUM, maximum);
+            root.set(Key.VALUE, value);
             if (setup != null) setup.accept(root);
         });
     }
