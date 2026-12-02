@@ -30,8 +30,10 @@ final class Label {
 		}
 
 		else {
-			throw new IllegalArgumentException( "JLabel.icon cannot be accept type: " + value.getClass() );
-		}
+			throw new IllegalArgumentException(
+				"JLabel icon must be an ImageIcon, a String path, or null."
+			);
+        }
 	}
 	
 	public static void setFontName(JLabel jlabel, Object value) {

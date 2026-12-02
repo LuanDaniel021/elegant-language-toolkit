@@ -1,9 +1,13 @@
 
 package f0xms.elt.swing;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
+
+import javax.swing.SwingUtilities;
 
 public final class Factory {
 	
@@ -20,23 +24,51 @@ public final class Factory {
 	private Factory() {
 	}
 
-	public static Element Element( Prototype<?> prototype, Consumer<Element> setup, Element...elements  )
-	{
-		if (prototype == null) {
-			throw new IllegalArgumentException("Prototype cannot be null.");
-		}
-
-		Element element = new Element( prototype );
-
-        Toolset.make( element );
-
-        if (setup != null) {
-        	setup.accept(element);
+	public static Element Element(Prototype<?> prototype, Consumer<Element> setup, Element... elements) {
+        if (prototype == null) {
+            throw new IllegalArgumentException("Prototype cannot be null.");
         }
 
-		return element;
-	}
+        if (SwingUtilities.isEventDispatchThread()) {
+            return create(prototype, setup);
+        }
 
+        AtomicReference<Element> result = new AtomicReference<Element>();
+        AtomicReference<RuntimeException> failure = new AtomicReference<RuntimeException>();
+
+        try {
+            SwingUtilities.invokeAndWait(() -> {
+                try {
+                    result.set(create(prototype, setup));
+                } catch (RuntimeException exception) {
+                    failure.set(exception);
+                }
+            });
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted while creating Swing element.", exception);
+        } catch (InvocationTargetException exception) {
+            throw new IllegalStateException("Could not create Swing element.", exception.getCause());
+        }
+
+        if (failure.get() != null) {
+            throw failure.get();
+        }
+
+        return result.get();
+    }
+
+    private static Element create(Prototype<?> prototype, Consumer<Element> setup) {
+        Element element = new Element(prototype);
+        Toolset.make(element);
+
+        if (setup != null) {
+            setup.accept(element);
+        }
+
+        return element;
+    }
+	
 	public static Element Frame()
 	{
 		return Element (
@@ -149,16 +181,16 @@ public final class Factory {
 		return Panel( root -> {}, elements );
 	}
 	
-	public static Element Menu(String string, Object... label) {
-		return Element( MENU, root-> {} );
+	public static Element Menu(String text, Object... labels) {
+        throw new UnsupportedOperationException("Menu is not implemented yet.");
     }
-    
-	public static Element MenuItem(String string) {
-		return Element( MENU_ITEM, root-> {} );
+
+    public static Element MenuItem(String text) {
+        throw new UnsupportedOperationException("MenuItem is not implemented yet.");
     }
-    
-	public static Element Separator() {
-    	return Element( SEPARATOR, root-> {} );
+
+    public static Element Separator() {
+        throw new UnsupportedOperationException("Separator is not implemented yet.");
     }
 
 }
