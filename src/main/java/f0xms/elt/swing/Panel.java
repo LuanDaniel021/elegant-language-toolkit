@@ -10,7 +10,7 @@ final class Panel {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.CHILDREN, Panel::addChildren);
+        PROTOTYPE.put(Key.CHILDREN, Panel::addChildren);
     }
 
     @SuppressWarnings("unchecked")
