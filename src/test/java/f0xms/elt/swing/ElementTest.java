@@ -6,6 +6,14 @@ import java.awt.event.MouseEvent;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JProgressBar;
+import javax.swing.JRadioButton;
+import javax.swing.JSlider;
+import javax.swing.JSpinner;
+import javax.swing.JTextArea;
+import javax.swing.JPasswordField;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
@@ -20,6 +28,19 @@ public class ElementTest {
         assertTrue(Factory.Button("Button").getTarget().getRoot() instanceof JButton);
         assertTrue(Factory.Input().getTarget().getRoot() instanceof JTextField);
         assertTrue(Factory.Panel().getTarget().getRoot() instanceof JPanel);
+    }
+
+
+    @Test
+    public void factoryCreatesAdditionalSwingComponents() {
+        assertTrue(Factory.Password().getTarget().getRoot() instanceof JPasswordField);
+        assertTrue(Factory.TextArea().getTarget().getRoot() instanceof JTextArea);
+        assertTrue(Factory.CheckBox("Accept").getTarget().getRoot() instanceof JCheckBox);
+        assertTrue(Factory.RadioButton("Option").getTarget().getRoot() instanceof JRadioButton);
+        assertTrue(Factory.ComboBox("A", "B").getTarget().getRoot() instanceof JComboBox<?>);
+        assertTrue(Factory.Slider(0, 10).getTarget().getRoot() instanceof JSlider);
+        assertTrue(Factory.ProgressBar(0, 100).getTarget().getRoot() instanceof JProgressBar);
+        assertTrue(Factory.Spinner().getTarget().getRoot() instanceof JSpinner);
     }
 
     @Test
