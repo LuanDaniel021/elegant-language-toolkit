@@ -7,7 +7,7 @@ final class Password {
 
     static {
         Toolset.registerComponentStyles(PROTOTYPE);
-        PROTOTYPE.put(Content.VALUE, (component, value) ->
+        PROTOTYPE.put(Key.VALUE, (component, value) ->
                 component.setText(value == null ? "" : value.toString()));
     }
 }
