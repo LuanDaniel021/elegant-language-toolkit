@@ -9,7 +9,7 @@ class Frame {
 	public static final Prototype<JFrame> PROTOTYPE = new Prototype<JFrame>();
 
 	static {
-		PROTOTYPE.put(Content.ROOT, Frame::setRoot);
+		PROTOTYPE.put(Key.ROOT, Frame::setRoot);
 	}
 
 	public static void setRoot( JFrame jframe, Object obj )
