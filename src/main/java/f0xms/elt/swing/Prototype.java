@@ -5,19 +5,16 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 
 class Prototype<T> {
+    private final Map<Key, BiConsumer<T, Object>> handlers = new HashMap<>();
 
-	private final Map<Object, BiConsumer<T,Object>> handlers;
+    public void put(Key key, BiConsumer<T, Object> value) {
+        if (key == null || value == null) {
+            throw new IllegalArgumentException("Key and handler cannot be null.");
+        }
+        handlers.put(key, value);
+    }
 
-	public Prototype() {
-		this.handlers = new HashMap<>();
-	}
-
-	public void put( Object key, BiConsumer<T,Object> value ) {
-		this.handlers.put(key, value);
-	}
-
-	public BiConsumer<T,Object> get( Object key ) {
-		return this.handlers.get(key);
-	}
-
+    public BiConsumer<T, Object> get(Key key) {
+        return handlers.get(key);
+    }
 }
