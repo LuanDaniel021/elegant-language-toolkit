@@ -3,20 +3,33 @@ package f0xms.elt.swing;
 
 public class Content extends Domain {
 
-	public static final String
-		ROOT        = "root",
-		VALUE       = "value",
-		TEXT        = "text",
-		SRC         = "src",
-		PLACEHOLDER = "placeholder",
-		CHILD       = "child",
-		CHILDREN    = "children";
+	public static final Constants
+		ROOT        = Constants.ROOT,
+		VALUE       = Constants.VALUE,
+		TEXT        = Constants.TEXT,
+		ITEMS       = Constants.ITEMS,
+		SRC         = Constants.SRC,
+		PLACEHOLDER = Constants.PLACEHOLDER,
+		CHILD       = Constants.CHILD,
+		CHILDREN    = Constants.CHILDREN,
+		SELECTED    = Constants.SELECTED,
+		MINIMUM     = Constants.MINIMUM,
+		MAXIMUM     = Constants.MAXIMUM;
 
-	public static final String[] KEYS = {
-		TEXT,
-		SRC,
-		PLACEHOLDER 
-	};
+	public static final Constants[]
+		KEYS = {
+			ROOT,
+			VALUE,
+			TEXT,
+			ITEMS,
+			SRC,
+			PLACEHOLDER,
+			CHILD,
+			CHILDREN,
+			SELECTED,
+			MINIMUM,
+			MAXIMUM
+		};
 
 	private Content(Element element) {
 		super(element);

@@ -1,3 +1,4 @@
+
 package f0xms.elt.swing;
 
 import javax.swing.ImageIcon;
@@ -8,49 +9,26 @@ final class Label {
 	public static final Prototype<JLabel> PROTOTYPE = new Prototype<JLabel>();
 
 	static {
-		PROTOTYPE.put(Content.TEXT,     Label::setText);
-		PROTOTYPE.put(Content.SRC,      Label::setIcon);
-		PROTOTYPE.put(Style.FONT_NAME,  Label::setFontName);
-		PROTOTYPE.put(Style.FONT_SIZE,  Label::setFontSize);
-		PROTOTYPE.put(Style.FONT_STYLE, Label::setFontStyle);
-		PROTOTYPE.put(Style.FONT_COLOR, Label::setFontColor);
+		Toolset.registerComponentStyles(PROTOTYPE);
+        PROTOTYPE.put(Content.TEXT, Label::setText);
+        PROTOTYPE.put(Content.SRC, Label::setIcon);
 	}
 
-	public static void setText(JLabel jlabel, Object value) {
-		Toolset.jLabelSetText( jlabel, (String) value );
-	}
-	
-	public static void setIcon(JLabel jlabel, Object value) {
-		if ( value instanceof ImageIcon ) {
-			Toolset.jLabelSetIcon( jlabel, (ImageIcon) value );
-		}
+	private static void setText(JLabel label, Object value) {
+        Toolset.jLabelSetText(label, value == null ? null : value.toString());
+    }
 
-		else if ( value instanceof String ) {
-			Toolset.jLabelSetIcon( jlabel, (String) value );
-		}
-
-		else {
-			throw new IllegalArgumentException(
-				"JLabel icon must be an ImageIcon, a String path, or null."
-			);
+    private static void setIcon(JLabel label, Object value) {
+        if (value == null) {
+            label.setIcon(null);
+        } else if (value instanceof ImageIcon) {
+            Toolset.jLabelSetIcon(label, (ImageIcon) value);
+        } else if (value instanceof String) {
+            Toolset.jLabelSetIcon(label, (String) value);
+        } else {
+            throw new IllegalArgumentException(
+                    "JLabel icon must be an ImageIcon, a String path, or null.");
         }
-	}
-	
-	public static void setFontName(JLabel jlabel, Object value) {
-		Toolset.jComponentSetFontName(jlabel, (String) value);
     }
-
-    public static void setFontSize(JLabel jlabel, Object value) {
-    	Toolset.jComponentSetFontSize( jlabel, (String) value );
-    }
-    
-	public static void setFontColor(JLabel jlabel, Object value) {
-		Toolset.jComponentSetFontColor(jlabel, (String) value );
-    }
-
-    public static void setFontStyle(JLabel jlabel, Object value) {
-    	Toolset.jComponentSetFontStyle(jlabel, (String) value);
-    }
-
 
 }

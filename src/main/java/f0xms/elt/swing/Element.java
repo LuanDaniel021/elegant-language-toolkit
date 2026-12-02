@@ -1,3 +1,4 @@
+
 package f0xms.elt.swing;
 
 import java.util.function.BiConsumer;
@@ -13,16 +14,14 @@ public final class Element
 		this.prototype = prototype;
 	}
 
-	public void set(Object key, Object value) {
+	public void set(Constants key, Object value) {
 
 		@SuppressWarnings("unchecked")
 		BiConsumer<Object, Object> handler = (BiConsumer<Object, Object>) prototype.get(key); 
 
 		if ( handler != null ) {
 			
-			Object root = target.getRoot();
-
-			handler.accept(root, value);
+			handler.accept(target.getRoot(), value);
 
 		}
 
