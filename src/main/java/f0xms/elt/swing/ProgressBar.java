@@ -26,7 +26,7 @@ final class ProgressBar {
 		Integer val = Toolset.asInteger(value);
 
 		if (!(value instanceof Number)) {
-			throw new IllegalArgumentException("Slider Minimum must be a number.");
+			throw new IllegalArgumentException("ProgressBar Minimum must be a number.");
 		}
 
 		jComponent.setMinimum(val);
@@ -36,7 +36,7 @@ final class ProgressBar {
 		Integer val = Toolset.asInteger(value);
 
 		if (!(value instanceof Number)) {
-			throw new IllegalArgumentException("Slider Maximum must be a number.");
+			throw new IllegalArgumentException("ProgressBar Maximum must be a number.");
 		}
 
 		jComponent.setMaximum(val);
@@ -46,7 +46,7 @@ final class ProgressBar {
 		Integer val = Toolset.asInteger(value);
 
 		if (!(value instanceof Number)) {
-			throw new IllegalArgumentException("Slider Value must be a number.");
+			throw new IllegalArgumentException("ProgressBar Value must be a number.");
 		}
 
 		jComponent.setValue(val);

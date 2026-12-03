@@ -3,21 +3,21 @@ package f0xms.elt.swing;
 
 public class Layout extends Domain {
 	
-	public static final Constants
-		SET    = Constants.LAYOUT,
-		BORDER = Constants.BORDER,
-		GRID   = Constants.GRID,
-		FLOW   = Constants.FLOW,
-		SPACING       = Constants.SPACING,
-		BORDER_TOP    = Constants.BORDER_TOP,
-		BORDER_LEFT   = Constants.BORDER_LEFT,
-		BORDER_CENTER = Constants.BORDER_CENTER,
-		BORDER_RIGHT  = Constants.BORDER_RIGHT,
-		BORDER_BOTTOM = Constants.BORDER_BOTTOM,
-		GRID_COLUMNS  = Constants.GRID_COLUMNS,
-		GAP           = Constants.GAP;
+	public static final Constant
+		SET           = Constant.LAYOUT,
+		BORDER        = Constant.LAYOUT_BORDER,
+		GRID          = Constant.LAYOUT_GRID,
+		FLOW          = Constant.LAYOUT_FLOW,
+		SPACING       = Constant.LAYOUT_SPACING,
+		BORDER_TOP    = Constant.LAYOUT_BORDER_TOP,
+		BORDER_LEFT   = Constant.LAYOUT_BORDER_LEFT,
+		BORDER_CENTER = Constant.LAYOUT_BORDER_CENTER,
+		BORDER_RIGHT  = Constant.LAYOUT_BORDER_RIGHT,
+		BORDER_BOTTOM = Constant.LAYOUT_BORDER_BOTTOM,
+		GRID_COLUMNS  = Constant.LAYOUT_GRID_COLUMNS,
+		GAP           = Constant.LAYOUT_GAP;
 	
-	public static final Constants[]
+	public static final Constant[]
 		KEYS = {
 			SET,
 			BORDER,

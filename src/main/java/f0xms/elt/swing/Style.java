@@ -3,18 +3,19 @@ package f0xms.elt.swing;
 
 public class Style extends Domain {
 
-	public static final Constants
-		TEXT_ALIGN = Constants.TEXT_ALIGN,
-		FONT_NAME  = Constants.FONT_NAME,
-		FONT_SIZE  = Constants.FONT_SIZE,
-		FONT_COLOR = Constants.FONT_COLOR,
-		FONT_STYLE = Constants.FONT_STYLE,
-		FOREGROUND = Constants.FOREGROUND,
-		BACKGROUND = Constants.BACKGROUND,
-		PADDING    = Constants.PADDING,
-		BORDER     = Constants.BORDER;
+	public static final Constant
+		TEXT_ALIGN = Constant.STYLE_TEXT_ALIGN,
+		FONT_NAME  = Constant.STYLE_FONT_NAME,
+		FONT_SIZE  = Constant.STYLE_FONT_SIZE,
+		FONT_COLOR = Constant.STYLE_FONT_COLOR,
+		FONT_STYLE = Constant.STYLE_FONT_STYLE,
+		FOREGROUND = Constant.STYLE_FOREGROUND,
+		BACKGROUND = Constant.STYLE_BACKGROUND,
+		PADDING    = Constant.STYLE_PADDING,
+		BORDER     = Constant.STYLE_BORDER;
 
-	public static final Constants[] KEYS = {
+	public static final Constant[]
+		KEYS = {
 			TEXT_ALIGN,
 			FONT_NAME,
 			FONT_SIZE,
@@ -24,7 +25,7 @@ public class Style extends Domain {
 			BACKGROUND,
 			PADDING,
 			BORDER,
-	};
+		};
 
 	public Style( Element element ) {
 		super(element);

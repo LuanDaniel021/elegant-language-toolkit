@@ -12,22 +12,22 @@ import javax.swing.SwingUtilities;
 public final class Factory {
 
 	public static final Prototype<?>
-	    SEPARATOR    = null,
-	    FRAME        = Frame.PROTOTYPE,
-	    PANEL        = Panel.PROTOTYPE,
-	    LABEL        = Label.PROTOTYPE,
-	    INPUT        = Input.PROTOTYPE,
-	    BUTTON       = Button.PROTOTYPE,
-	    PASSWORD     = Password.PROTOTYPE,
-	    TEXT_AREA    = TextArea.PROTOTYPE,
-	    CHECK_BOX    = CheckBox.PROTOTYPE,
-	    RADIO_BUTTON = RadioButton.PROTOTYPE,
-	    COMBO_BOX    = ComboBox.PROTOTYPE,
-	    SLIDER       = Slider.PROTOTYPE,
-	    PROGRESS_BAR = ProgressBar.PROTOTYPE,
-	    SPINNER      = Spinner.PROTOTYPE,
-	    MENU         = null,
-	    MENU_ITEM    = null;
+		SEPARATOR    = null,
+		FRAME        = Frame.PROTOTYPE,
+		PANEL        = Panel.PROTOTYPE,
+		LABEL        = Label.PROTOTYPE, 
+		INPUT        = Input.PROTOTYPE,
+		BUTTON       = Button.PROTOTYPE,
+		PASSWORD     = Password.PROTOTYPE,
+		TEXT_AREA    = TextArea.PROTOTYPE,
+		CHECK_BOX    = CheckBox.PROTOTYPE,
+		RADIO_BUTTON = RadioButton.PROTOTYPE,
+		COMBO_BOX    = ComboBox.PROTOTYPE,
+		SLIDER       = Slider.PROTOTYPE,
+		PROGRESS_BAR = ProgressBar.PROTOTYPE,
+		SPINNER      = Spinner.PROTOTYPE,
+		MENU         = null,
+		MENU_ITEM    = null;
 
 	private Factory() {
 	}
@@ -47,27 +47,18 @@ public final class Factory {
 		AtomicReference<RuntimeException> failure = new AtomicReference<RuntimeException>();
 
 		try {
-			SwingUtilities.invokeAndWait(
-				() -> {
-					try {
-						result.set( create(prototype, setup) );
-					}
-					catch (RuntimeException exception) {
-						failure.set(exception);
-					}
+			SwingUtilities.invokeAndWait(() -> {
+				try {
+					result.set(create(prototype, setup));
+				} catch (RuntimeException exception) {
+					failure.set(exception);
 				}
-			);
-		}
-		catch (InterruptedException exception) {
+			});
+		} catch (InterruptedException exception) {
 			Thread.currentThread().interrupt();
-			throw new IllegalStateException(
-				"Interrupted while creating Swing element.", exception
-			);
-		}
-		catch (InvocationTargetException exception) {
-			throw new IllegalStateException(
-				"Could not create Swing element.", exception.getCause()
-			);
+			throw new IllegalStateException("Interrupted while creating Swing element.", exception);
+		} catch (InvocationTargetException exception) {
+			throw new IllegalStateException("Could not create Swing element.", exception.getCause());
 		}
 
 		if (failure.get() != null) {
@@ -90,19 +81,17 @@ public final class Factory {
 	}
 
 	public static Element Frame() {
-		return Element(FRAME, root -> { });
+		return Element(FRAME, root -> {
+		});
 	}
 
 	public static Element Label(String value, Consumer<Element> setup) {
-		return Element(
-			LABEL,
-			root -> {
-				root.set(Content.TEXT, value);
-				if (setup != null) {
-					setup.accept(root);
-				}
+		return Element(LABEL, root -> {
+			root.set(Content.TEXT, value);
+			if (setup != null) {
+				setup.accept(root);
 			}
-		);
+		});
 	}
 
 	public static Element Label(Consumer<Element> setup) {
@@ -120,7 +109,7 @@ public final class Factory {
 
 	public static Element Input(String value, Consumer<Element> setup) {
 		return Element(INPUT, root -> {
-			root.set(Content.VALUE, value);
+			root.set(Content.TEXT, value);
 			root.set(Content.PLACEHOLDER, null);
 			if (setup != null) {
 				setup.accept(root);
@@ -190,8 +179,9 @@ public final class Factory {
 	public static Element Password(String value, Consumer<Element> setup) {
 		return Element(PASSWORD, root -> {
 			root.set(Content.VALUE, value);
-			if (setup != null)
+			if (setup != null) {
 				setup.accept(root);
+			}
 		});
 	}
 
@@ -222,8 +212,9 @@ public final class Factory {
 	public static Element CheckBox(String text, Consumer<Element> setup) {
 		return Element(CHECK_BOX, root -> {
 			root.set(Content.TEXT, text);
-			if (setup != null)
+			if (setup != null) {
 				setup.accept(root);
+			}
 		});
 	}
 
@@ -234,8 +225,9 @@ public final class Factory {
 	public static Element RadioButton(String text, Consumer<Element> setup) {
 		return Element(RADIO_BUTTON, root -> {
 			root.set(Content.TEXT, text);
-			if (setup != null)
+			if (setup != null) {
 				setup.accept(root);
+			}
 		});
 	}
 
@@ -245,9 +237,10 @@ public final class Factory {
 
 	public static Element ComboBox(Object[] items, Consumer<Element> setup) {
 		return Element(COMBO_BOX, root -> {
-			root.set(Constants.ITEMS, items);
-			if (setup != null)
+			root.set(Content.ITEMS, items);
+			if (setup != null) {
 				setup.accept(root);
+			}
 		});
 	}
 
@@ -260,8 +253,9 @@ public final class Factory {
 			root.set(Content.MINIMUM, minimum);
 			root.set(Content.MAXIMUM, maximum);
 			root.set(Content.VALUE, value);
-			if (setup != null)
+			if (setup != null) {
 				setup.accept(root);
+			}
 		});
 	}
 
@@ -274,8 +268,9 @@ public final class Factory {
 			root.set(Content.MINIMUM, minimum);
 			root.set(Content.MAXIMUM, maximum);
 			root.set(Content.VALUE, value);
-			if (setup != null)
+			if (setup != null) {
 				setup.accept(root);
+			}
 		});
 	}
 
@@ -284,7 +279,8 @@ public final class Factory {
 	}
 
 	public static Element Spinner() {
-		return Element(SPINNER, root -> {});
+		return Element(SPINNER, root -> {
+		});
 	}
 
 	public static Element Menu(String text, Object... labels) {

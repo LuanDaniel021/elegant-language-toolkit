@@ -10,7 +10,7 @@ public class Domain {
 	}
 	
 	@SuppressWarnings("unchecked")
-	protected <T> T handler(Constants key, Object value) {
+	protected <T> T handler(Constant key, Object value) {
 		
 		element.set(key, value);
 		

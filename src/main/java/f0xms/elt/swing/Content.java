@@ -3,20 +3,21 @@ package f0xms.elt.swing;
 
 public class Content extends Domain {
 
-	public static final Constants
-		ROOT        = Constants.ROOT,
-		VALUE       = Constants.VALUE,
-		TEXT        = Constants.TEXT,
-		ITEMS       = Constants.ITEMS,
-		SRC         = Constants.SRC,
-		PLACEHOLDER = Constants.PLACEHOLDER,
-		CHILD       = Constants.CHILD,
-		CHILDREN    = Constants.CHILDREN,
-		SELECTED    = Constants.SELECTED,
-		MINIMUM     = Constants.MINIMUM,
-		MAXIMUM     = Constants.MAXIMUM;
+	public static final Constant
+		SET         = Constant.CONTENT,
+		ROOT        = Constant.CONTENT_ROOT,
+		VALUE       = Constant.CONTENT_VALUE,
+		TEXT        = Constant.CONTENT_TEXT,
+		ITEMS       = Constant.CONTENT_ITEMS,
+		SRC         = Constant.CONTENT_SRC,
+		PLACEHOLDER = Constant.CONTENT_PLACEHOLDER,
+		CHILD       = Constant.CONTENT_CHILD,
+		CHILDREN    = Constant.CONTENT_CHILDREN,
+		SELECTED    = Constant.CONTENT_SELECTED,
+		MINIMUM     = Constant.CONTENT_MINIMUM,
+		MAXIMUM     = Constant.CONTENT_MAXIMUM;
 
-	public static final Constants[]
+	public static final Constant[]
 		KEYS = {
 			ROOT,
 			VALUE,
