@@ -4,7 +4,11 @@ package f0xms.elt.swing;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
-final class Spinner {
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
+public final class Spinner {
 
     static final Prototype<JSpinner> PROTOTYPE = new Prototype<JSpinner>();
 
@@ -29,7 +33,7 @@ final class Spinner {
         spinner.setValue(value);
     }
 
-    static JSpinner make() {
+    public static JSpinner make() {
         return new JSpinner(new SpinnerNumberModel(0, null, null, 1));
     }
 

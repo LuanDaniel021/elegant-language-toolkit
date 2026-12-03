@@ -3,6 +3,10 @@ package f0xms.elt.swing;
 
 import javax.swing.JTextArea;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
 final class TextArea {
 	static final Prototype<JTextArea> PROTOTYPE = new Prototype<JTextArea>();
 

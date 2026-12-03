@@ -4,6 +4,10 @@ package f0xms.elt.swing;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.core.Target;
+import f0xms.elt.swing.domain.Content;
+
 class Frame {
 
 	public static final Prototype<JFrame> PROTOTYPE = new Prototype<>();

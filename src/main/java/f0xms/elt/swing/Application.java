@@ -7,6 +7,8 @@ import java.awt.Dimension;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
+import f0xms.elt.swing.core.Target;
+
 public interface Application {
 
 	public void start( Element frame );

@@ -3,6 +3,10 @@ package f0xms.elt.swing;
 
 import javax.swing.JButton;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
 final class Button {
 
 	public static final Prototype<JButton> PROTOTYPE = new Prototype<JButton>();

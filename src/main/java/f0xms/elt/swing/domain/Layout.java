@@ -1,5 +1,9 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.domain;
+
+import f0xms.elt.swing.Element;
+import f0xms.elt.swing.core.Constant;
+import f0xms.elt.swing.core.Domain;
 
 public class Layout extends Domain {
 	
@@ -16,22 +20,6 @@ public class Layout extends Domain {
 		BORDER_BOTTOM = Constant.LAYOUT_BORDER_BOTTOM,
 		GRID_COLUMNS  = Constant.LAYOUT_GRID_COLUMNS,
 		GAP           = Constant.LAYOUT_GAP;
-	
-	public static final Constant[]
-		KEYS = {
-			SET,
-			BORDER,
-			GRID,
-			FLOW,
-			SPACING,
-			BORDER_TOP,
-			BORDER_LEFT,
-			BORDER_CENTER,
-			BORDER_RIGHT,
-			BORDER_BOTTOM,
-			GRID_COLUMNS,
-			GAP
-		};
 
 	private Layout(Element element) {
 		super(element);

@@ -3,6 +3,10 @@ package f0xms.elt.swing;
 
 import javax.swing.JRadioButton;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
 final class RadioButton {
 
 	static final Prototype<JRadioButton> PROTOTYPE = new Prototype<JRadioButton>();

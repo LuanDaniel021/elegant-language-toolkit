@@ -9,6 +9,9 @@ import java.util.function.Consumer;
 
 import javax.swing.SwingUtilities;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+
 public final class Factory {
 
 	public static final Prototype<?>

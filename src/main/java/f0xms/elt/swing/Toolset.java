@@ -27,6 +27,9 @@ import javax.swing.SwingConstants;
 import javax.swing.border.AbstractBorder;
 import javax.swing.border.EmptyBorder;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.core.Target;
+
 final class Toolset {
 
 	private static final Map<Prototype<?>, Supplier<JComponent>> COMPONENTS = new HashMap<Prototype<?>, Supplier<JComponent>>();
@@ -185,7 +188,7 @@ final class Toolset {
 		jComponentSetFontStyle(component, asString(value));
 	}
 
-	static void jComponentSetFontStyle(JComponent component, String value) {
+	static void jComponentSetFontStyle(JComponent jComponent, String value) {
 		if (value == null) {
 			return;
 		}
@@ -199,7 +202,15 @@ final class Toolset {
 			flags |= Font.ITALIC;
 		}
 
-		jComponentSetFont(component, component.getFont().deriveFont(flags));
+		jComponentSetFont(jComponent, jComponent.getFont().deriveFont(flags));
+	}
+	
+	static void jComponentSetFontWeight(JComponent jComponent, Object value) {
+		jComponentSetFontWeight(jComponent, asString(value));
+	}
+	
+	static void jComponentSetFontWeight(JComponent jComponent, String value) {
+		jComponentSetFontStyle(jComponent, value);
 	}
 
 	static void jComponentSetFontColor(JComponent component, Object value) {

@@ -4,6 +4,10 @@ package f0xms.elt.swing;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
 final class Label {
 
 	public static final Prototype<JLabel> PROTOTYPE = new Prototype<JLabel>();
@@ -13,6 +17,7 @@ final class Label {
 		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
 		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
 		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
+		PROTOTYPE.put(Style.FONT_WEIGHT, Toolset::jComponentSetFontWeight);
 		PROTOTYPE.put(Style.FONT_COLOR, Toolset::jComponentSetFontColor);
 		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetFontColor);
 		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackgroundColor);

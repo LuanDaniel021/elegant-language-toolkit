@@ -1,31 +1,25 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.domain;
 
-public class Style extends Domain {
+import f0xms.elt.swing.Element;
+import f0xms.elt.swing.core.Constant;
+import f0xms.elt.swing.core.Domain;
 
+import static f0xms.elt.swing.core.Constant.*; 
+
+public class Style extends Domain
+{
 	public static final Constant
-		TEXT_ALIGN = Constant.STYLE_TEXT_ALIGN,
-		FONT_NAME  = Constant.STYLE_FONT_NAME,
-		FONT_SIZE  = Constant.STYLE_FONT_SIZE,
-		FONT_COLOR = Constant.STYLE_FONT_COLOR,
-		FONT_STYLE = Constant.STYLE_FONT_STYLE,
-		FOREGROUND = Constant.STYLE_FOREGROUND,
-		BACKGROUND = Constant.STYLE_BACKGROUND,
-		PADDING    = Constant.STYLE_PADDING,
-		BORDER     = Constant.STYLE_BORDER;
-
-	public static final Constant[]
-		KEYS = {
-			TEXT_ALIGN,
-			FONT_NAME,
-			FONT_SIZE,
-			FONT_COLOR,
-			FONT_STYLE,
-			FOREGROUND,
-			BACKGROUND,
-			PADDING,
-			BORDER,
-		};
+		TEXT_ALIGN  = STYLE_TEXT_ALIGN,
+		FONT_NAME   = STYLE_FONT_NAME,
+		FONT_SIZE   = STYLE_FONT_SIZE,
+		FONT_COLOR  = STYLE_FONT_COLOR,
+		FONT_STYLE  = STYLE_FONT_STYLE,
+		FONT_WEIGHT = STYLE_FONT_WEIGHT,
+		FOREGROUND  = STYLE_FOREGROUND,
+		BACKGROUND  = STYLE_BACKGROUND,
+		PADDING     = STYLE_PADDING,
+		BORDER      = STYLE_BORDER;
 
 	public Style( Element element ) {
 		super(element);
@@ -46,9 +40,13 @@ public class Style extends Domain {
 	public Style font_style(String value) {
 		return handler(FONT_STYLE, value);
 	}
+	
+	public Style font_weight(String value) {
+		return handler(FONT_WEIGHT, value);
+	}
 
 	public Style font_bold(boolean value) {
-		return font_style(value ? "bold" : "");
+		return font_weight(value ? "bold" : "");
 	}
 	
 	public Style font_bold() {
@@ -75,8 +73,8 @@ public class Style extends Domain {
 		return handler(BORDER, value);
 	}
 
-	public Style text_align(String value) {
-		return handler(TEXT_ALIGN, value);
+	public Style text_align(String center) {
+		return handler(TEXT_ALIGN, center);
 	}
 
 }

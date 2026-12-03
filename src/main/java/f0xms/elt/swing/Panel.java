@@ -5,6 +5,10 @@ import java.util.List;
 
 import javax.swing.JPanel;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
 final class Panel {
 
 	public static final Prototype<JPanel> PROTOTYPE = new Prototype<JPanel>();

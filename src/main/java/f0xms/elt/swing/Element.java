@@ -3,13 +3,19 @@ package f0xms.elt.swing;
 
 import java.util.function.BiConsumer;
 
-import static f0xms.elt.swing.Constant.*;
+import f0xms.elt.swing.core.Constant;
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.core.Target;
+
+import static f0xms.elt.swing.core.Constant.*;
 
 public final class Element
 {
 	
 	public static final Constant
-		ID = ELEMENT_ID;
+		ID = ELEMENT_ID,
+		TYPE = ELEMENT_TYPE,
+		CLASS = ELEMENT_CLASS;
 
 	private final Target target;
 	

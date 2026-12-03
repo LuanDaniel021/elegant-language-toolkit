@@ -3,6 +3,10 @@ package f0xms.elt.swing;
 
 import javax.swing.JCheckBox;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
 final class CheckBox {
 
 	static final Prototype<JCheckBox> PROTOTYPE = new Prototype<JCheckBox>();

@@ -7,7 +7,11 @@ import java.awt.Graphics;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
 
-final class Input {
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
+public final class Input {
 
 	public static final Prototype<PlaceholderField> PROTOTYPE = new Prototype<PlaceholderField>();
 
@@ -40,7 +44,7 @@ final class Input {
 	}
 
 	@SuppressWarnings("serial")
-	static final class PlaceholderField extends JTextField {
+	public static final class PlaceholderField extends JTextField {
 		private String placeholder;
 
 		void setPlaceholder(String value) {

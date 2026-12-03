@@ -1,5 +1,7 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core;
+
+import f0xms.elt.swing.Element;
 
 public class Domain {
 

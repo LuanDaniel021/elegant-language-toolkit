@@ -3,6 +3,10 @@ package f0xms.elt.swing;
 
 import javax.swing.JSlider;
 
+import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
+
 final class Slider {
 
 	static final Prototype<JSlider> PROTOTYPE = new Prototype<JSlider>();

@@ -1,13 +1,15 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core;
 
 /**
  * Keys accepted by Element.set and registered by component prototypes.
  */
-public enum Constant {
-	
+public enum Constant implements f0xms.elt.core.Constant
+{
 	ELEMENT,
 	ELEMENT_ID,
+	ELEMENT_TYPE,
+	ELEMENT_CLASS,
 	
 	CONTENT,
 	CONTENT_ROOT,
@@ -28,8 +30,11 @@ public enum Constant {
     STYLE_FONT_SIZE,
     STYLE_FONT_COLOR,
     STYLE_FONT_STYLE,
+    STYLE_FONT_WEIGHT,
+    STYLE_FONT_ALIGN,
     STYLE_FOREGROUND,
     STYLE_BACKGROUND,
+    STYLE_BACKGROUND_COLOR,
     STYLE_PADDING,
     STYLE_BORDER,
 

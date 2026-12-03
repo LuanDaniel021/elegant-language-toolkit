@@ -1,11 +1,11 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 
-class Prototype<T> {
+public class Prototype<T> {
 
 	private final Map<Constant, BiConsumer<T,Object>> handlers;
 
