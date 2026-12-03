@@ -19,25 +19,25 @@ public class Main {
 		Application.invoke(
 			Window.to( App::new )
 				.title("My Application")
-            .name("main-window")
-            .size(1000, 700)
-            .minSize(600, 400)
-            .maxSize(1600, 1200)
-            .prefSize(1000, 700)
-            .locationRelativeTo(null)
-            .location(200, 100)
-            .resizable(true)
-            .alwaysOnTop(false)
-            .focusableWindowState(true)
-            .autoRequestFocus(true)
-	        	.enabled(true)
-	        	.visible(false)
-	        	.defaultCloseOperation( JFrame.EXIT_ON_CLOSE )
-	        	.extendedState(JFrame.NORMAL)
-	        	.undecorated(false)
-	        	.opacity(1.0f)
-	        	.cursor(Cursor.getDefaultCursor())
-	        	.iconImage(icon)
+				.name("main-window")
+				.size(1000, 700)
+				.minSize(600, 400)
+				.maxSize(1600, 1200)
+				.prefSize(1000, 700)
+				.locationRelativeTo(null)
+				.location(200, 100)
+				.resizable(true)
+				.alwaysOnTop(false)
+				.focusableWindowState(true)
+				.autoRequestFocus(true)
+				.enabled(true)
+				.visible(false)
+				.defaultCloseOperation( JFrame.EXIT_ON_CLOSE )
+				.extendedState(JFrame.NORMAL)
+				.undecorated(false)
+				.opacity(1.0f)
+				.cursor(Cursor.getDefaultCursor())
+				.iconImage(icon)
 				.show()
 		);
 	}
@@ -83,8 +83,9 @@ public class App implements Application {
 				panel -> {
 
 					Layout.to( panel )
-						.spacing(10);
-						.gep(10);
+						.spacing(10)
+						.gep(10)
+					;
 
 				},
 				Button( "Hello, World!!!", // new JButton("Hello, World!!!")
