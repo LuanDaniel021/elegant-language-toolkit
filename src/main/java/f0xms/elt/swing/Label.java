@@ -18,9 +18,9 @@ final class Label {
 		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
 		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
 		PROTOTYPE.put(Style.FONT_WEIGHT, Toolset::jComponentSetFontWeight);
-		PROTOTYPE.put(Style.FONT_COLOR, Toolset::jComponentSetFontColor);
-		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetFontColor);
-		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackgroundColor);
+		PROTOTYPE.put(Style.TEXT_COLOR, Toolset::jComponentSetTextColor);
+		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
+		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
 		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
 		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
 
@@ -32,7 +32,8 @@ final class Label {
 		String val = Toolset.asString(value);
 		if (val != null) {
 			Toolset.jLabelSetText(jComponent, val);
-		} else {
+		}
+		else {
 			Toolset.jLabelSetText(jComponent, "");
 		}
 	}
@@ -40,11 +41,14 @@ final class Label {
 	private static void setIcon(JLabel jComponent, Object value) {
 		if (value == null) {
 			jComponent.setIcon(null);
-		} else if (value instanceof ImageIcon) {
+		}
+		else if (value instanceof ImageIcon) {
 			Toolset.jLabelSetIcon(jComponent, (ImageIcon) value);
-		} else if (value instanceof String) {
+		}
+		else if (value instanceof String) {
 			Toolset.jLabelSetIcon(jComponent, (String) value);
-		} else {
+		}
+		else {
 			throw new IllegalArgumentException("JLabel icon must be an ImageIcon, a String path, or null.");
 		}
 	}

@@ -14,156 +14,150 @@ public class Window {
 
 	private final Element frame;
 
-	private String
-		title = "",
-		name  = "";
+	private String title = "",
+		name = "";
 
-	private int
-	 	defaultCloseOperation = JFrame.EXIT_ON_CLOSE,
-		extendedState         = JFrame.NORMAL;
+	private int defaultCloseOperation = JFrame.EXIT_ON_CLOSE,
+		extendedState = JFrame.NORMAL;
 
-	private int
-		locationX  = 0,
-		locationY  = 0,
-		width      = 0,
-		height     = 0,
-		maxWidth   = 0,
-		maxHeight  = 0,
-		minWidth   = 0,
-		minHeight  = 0,
-		prefWidth  = 0,
+	private int locationX = 0,
+		locationY = 0,
+		width = 0,
+		height = 0,
+		maxWidth = 0,
+		maxHeight = 0,
+		minWidth = 0,
+		minHeight = 0,
+		prefWidth = 0,
 		prefHeight = 0;
 
-	private float
-		opacity  = 1.0f;
+	private float opacity = 1.0f;
 
-	private boolean
-		resizable            = true,
-	    alwaysOnTop          = false,
-	    focusable            = true,
-	    focusableWindowState = true,
-	    autoRequestFocus     = true,
-	    enabled              = true,
-		undecorated          = false,
-		visible              = false;
+	private boolean resizable = true,
+		alwaysOnTop = false,
+		focusable = true,
+		focusableWindowState = true,
+		autoRequestFocus = true,
+		enabled = true,
+		undecorated = false,
+		visible = false;
 
 	private Cursor cursor = Cursor.getDefaultCursor();
-	
+
 	private Component locationRelativeTo = null;
-	
+
 	private BufferedImage icon = null;
 
 	public Window(Element frame) {
 		this.frame = frame;
 	}
 
-	public static Window to( Supplier<Application> supplier )
-	{
-		 if (supplier == null) {
-			 throw new IllegalArgumentException("Application supplier cannot be null.");
-		 }
-	        
-	 	Window window = new Window(Frame());
-        
-        Application app = supplier.get();
-        
-        if (app == null) {
-        	throw new IllegalStateException("Application supplier returned null.");
-        }
-        
-        app.start(window.getFrame());
-        
-        return window;
+	public static Window to(Supplier<Application> supplier) {
+		if (supplier == null) {
+			throw new IllegalArgumentException("Application supplier cannot be null.");
+		}
+
+		Window window = new Window(Frame());
+
+		Application app = supplier.get();
+
+		if (app == null) {
+			throw new IllegalStateException("Application supplier returned null.");
+		}
+
+		app.start(window.getFrame());
+
+		return window;
 	}
 
-	public Window title( String value ) {
+	public Window title(String value) {
 		setTitle(value);
 		return this;
 	}
 
-	public Window name( String value ) {
+	public Window name(String value) {
 		setName(value);
 		return this;
 	}
 
-	public Window defaultCloseOperation( int i ) {
+	public Window defaultCloseOperation(int i) {
 		setDefaultCloseOperation(i);
 		return this;
 	}
 
-	public Window extendedState( int i ) {
+	public Window extendedState(int i) {
 		setExtendedState(i);
 		return this;
 	}
 
-	public Window location( int x, int y ) {
+	public Window location(int x, int y) {
 		setLocationX(x);
 		setLocationY(y);
 		return this;
 	}
 
-	public Window locationX( int x ) {
-		return location( x, getLocationY() );
+	public Window locationX(int x) {
+		return location(x, getLocationY());
 	}
 
-	public Window locationY( int y ) {
-		return location( getLocationX(), y );
+	public Window locationY(int y) {
+		return location(getLocationX(), y);
 	}
 
-	public Window size( int w, int h ) {
+	public Window size(int w, int h) {
 		setWidth(w);
 		setHeight(h);
 		return this;
 	}
 
-	public Window width( int w ) {
-		return size( w, getHeight() );
+	public Window width(int w) {
+		return size(w, getHeight());
 	}
 
-	public Window height( int h ) {
-		return size( getWidth(), h );
+	public Window height(int h) {
+		return size(getWidth(), h);
 	}
 
-	public Window maxSize( int w, int h ) {
+	public Window maxSize(int w, int h) {
 		setMaxWidth(w);
 		setMaxHeight(h);
 		return this;
 	}
 
-	public Window maxWidth( int w ) {
-		return maxSize( w, getMaxHeight() );
+	public Window maxWidth(int w) {
+		return maxSize(w, getMaxHeight());
 	}
 
-	public Window maxHeight( int h ) {
-		return maxSize( getMaxWidth(), h );
+	public Window maxHeight(int h) {
+		return maxSize(getMaxWidth(), h);
 	}
 
-	public Window minSize( int w, int h ) {
+	public Window minSize(int w, int h) {
 		setMinWidth(w);
 		setMinHeight(h);
 		return this;
 	}
 
-	public Window minWidth( int w ) {
-		return minSize( w, getMinHeight() );
+	public Window minWidth(int w) {
+		return minSize(w, getMinHeight());
 	}
 
-	public Window minHeight( int h ) {
-		return minSize( getMinWidth(), h );
+	public Window minHeight(int h) {
+		return minSize(getMinWidth(), h);
 	}
 
-	public Window prefSize( int w, int h ) {
+	public Window prefSize(int w, int h) {
 		setPrefWidth(w);
 		setPrefHeight(h);
 		return this;
 	}
 
-	public Window prefWidth( int w ) {
-		return prefSize( w, getPrefHeight() );
+	public Window prefWidth(int w) {
+		return prefSize(w, getPrefHeight());
 	}
 
-	public Window prefHeight( int h ) {
-		return prefSize( getPrefWidth(), h );
+	public Window prefHeight(int h) {
+		return prefSize(getPrefWidth(), h);
 	}
 
 	public Window opacity(float f) {
@@ -213,7 +207,7 @@ public class Window {
 	}
 
 	public Window show() {
-		return visible( true );
+		return visible(true);
 	}
 
 	public Window cursor(Cursor c) {
@@ -225,8 +219,8 @@ public class Window {
 		setLocationRelativeTo(c);
 		return this;
 	}
-	
-	public Window iconImage( BufferedImage bi ) {
+
+	public Window iconImage(BufferedImage bi) {
 		setIcon(bi);
 		return this;
 	}

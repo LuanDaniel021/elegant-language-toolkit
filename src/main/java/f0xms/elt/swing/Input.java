@@ -20,9 +20,9 @@ public final class Input {
 		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
 		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
 		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
-		PROTOTYPE.put(Style.FONT_COLOR, Toolset::jComponentSetFontColor);
-		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetFontColor);
-		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackgroundColor);
+		PROTOTYPE.put(Style.TEXT_COLOR, Toolset::jComponentSetTextColor);
+		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
+		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
 		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
 		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
 
@@ -34,7 +34,8 @@ public final class Input {
 		String val = Toolset.asString(value);
 		if (val != null) {
 			Toolset.jTextFieldSetText(jComponent, val);
-		} else {
+		}
+		else {
 			Toolset.jTextFieldSetText(jComponent, "");
 		}
 	}
@@ -65,7 +66,7 @@ public final class Input {
 			copy.setColor(inactive == null ? Color.GRAY : inactive);
 			copy.setFont(getFont());
 			copy.drawString(placeholder, getInsets().left,
-					(getHeight() - copy.getFontMetrics().getHeight()) / 2 + copy.getFontMetrics().getAscent());
+				(getHeight() - copy.getFontMetrics().getHeight()) / 2 + copy.getFontMetrics().getAscent());
 			copy.dispose();
 		}
 	}

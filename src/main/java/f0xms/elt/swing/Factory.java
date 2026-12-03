@@ -11,26 +11,26 @@ import javax.swing.SwingUtilities;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
+import f0xms.elt.swing.domain.Style;
 
 public final class Factory {
 
-	public static final Prototype<?>
-		SEPARATOR    = null,
-		FRAME        = Frame.PROTOTYPE,
-		PANEL        = Panel.PROTOTYPE,
-		LABEL        = Label.PROTOTYPE, 
-		INPUT        = Input.PROTOTYPE,
-		BUTTON       = Button.PROTOTYPE,
-		PASSWORD     = Password.PROTOTYPE,
-		TEXT_AREA    = TextArea.PROTOTYPE,
-		CHECK_BOX    = CheckBox.PROTOTYPE,
+	public static final Prototype<?> SEPARATOR = null,
+		FRAME = Frame.PROTOTYPE,
+		PANEL = Panel.PROTOTYPE,
+		LABEL = Label.PROTOTYPE,
+		INPUT = Input.PROTOTYPE,
+		BUTTON = Button.PROTOTYPE,
+		PASSWORD = Password.PROTOTYPE,
+		TEXT_AREA = TextArea.PROTOTYPE,
+		CHECK_BOX = CheckBox.PROTOTYPE,
 		RADIO_BUTTON = RadioButton.PROTOTYPE,
-		COMBO_BOX    = ComboBox.PROTOTYPE,
-		SLIDER       = Slider.PROTOTYPE,
+		COMBO_BOX = ComboBox.PROTOTYPE,
+		SLIDER = Slider.PROTOTYPE,
 		PROGRESS_BAR = ProgressBar.PROTOTYPE,
-		SPINNER      = Spinner.PROTOTYPE,
-		MENU         = null,
-		MENU_ITEM    = null;
+		SPINNER = Spinner.PROTOTYPE,
+		MENU = null,
+		MENU_ITEM = null;
 
 	private Factory() {
 	}
@@ -53,14 +53,17 @@ public final class Factory {
 			SwingUtilities.invokeAndWait(() -> {
 				try {
 					result.set(create(prototype, setup));
-				} catch (RuntimeException exception) {
+				}
+				catch (RuntimeException exception) {
 					failure.set(exception);
 				}
 			});
-		} catch (InterruptedException exception) {
+		}
+		catch (InterruptedException exception) {
 			Thread.currentThread().interrupt();
 			throw new IllegalStateException("Interrupted while creating Swing element.", exception);
-		} catch (InvocationTargetException exception) {
+		}
+		catch (InvocationTargetException exception) {
 			throw new IllegalStateException("Could not create Swing element.", exception.getCause());
 		}
 
@@ -90,6 +93,7 @@ public final class Factory {
 
 	public static Element Label(String value, Consumer<Element> setup) {
 		return Element(LABEL, root -> {
+			root.set(Style.FONT_STYLE, "PLAIN");
 			root.set(Content.TEXT, value);
 			if (setup != null) {
 				setup.accept(root);
@@ -112,6 +116,7 @@ public final class Factory {
 
 	public static Element Input(String value, Consumer<Element> setup) {
 		return Element(INPUT, root -> {
+			root.set(Style.FONT_STYLE, "PLAIN");
 			root.set(Content.TEXT, value);
 			root.set(Content.PLACEHOLDER, null);
 			if (setup != null) {
@@ -135,6 +140,7 @@ public final class Factory {
 
 	public static Element Button(String value, Consumer<Element> setup) {
 		return Element(BUTTON, root -> {
+			root.set(Style.FONT_STYLE, "PLAIN");
 			root.set(Content.TEXT, value);
 			if (setup != null) {
 				setup.accept(root);

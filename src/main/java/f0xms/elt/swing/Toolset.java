@@ -1,8 +1,10 @@
+
 package f0xms.elt.swing;
 
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
+import java.awt.font.TextAttribute;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -71,7 +73,7 @@ final class Toolset {
 
 		if (supplier == null) {
 			throw new IllegalArgumentException(
-					"No Swing renderer registered for prototype: " + prototype.getClass().getSimpleName());
+				"No Swing renderer registered for prototype: " + prototype.getClass().getSimpleName());
 		}
 
 		JComponent component = supplier.get();
@@ -136,7 +138,7 @@ final class Toolset {
 		component.setBorder(value);
 	}
 
-	static void jComponentSetBackgroundColor(JComponent jComponent, Object value) {
+	static void jComponentSetBackground(JComponent jComponent, Object value) {
 		jComponentSetBackgroundColor(jComponent, asString(value));
 	}
 
@@ -184,44 +186,76 @@ final class Toolset {
 		jComponentSetFont(jComponent, jComponent.getFont().deriveFont(value));
 	}
 
-	static void jComponentSetFontStyle(JComponent component, Object value) {
-		jComponentSetFontStyle(component, asString(value));
+	static void jComponentSetFontStyle(JComponent jComponent, Object value) {
+		jComponentSetFontStyle(jComponent, asString(value));
 	}
 
 	static void jComponentSetFontStyle(JComponent jComponent, String value) {
-		if (value == null) {
-			return;
+		
+		Integer val = Font.PLAIN;
+
+		if ( value != null ) {
+			switch ( value.trim().toLowerCase() ) {
+				case "":
+				case "plain":
+					break;
+				case "bold": 
+					val = Font.BOLD;
+					break;
+				case "italic":
+					val = Font.ITALIC;
+					break;
+				default:
+					val = Integer.parseInt(value);
+					break;
+			}
 		}
 
-		String style = value.toLowerCase();
-		int flags = Font.PLAIN;
-		if (style.contains("bold")) {
-			flags |= Font.BOLD;
+		jComponentSetFontStyle(jComponent, (int) val);
+	}
+	
+	static void jComponentSetFontStyle(JComponent jComponent, int value) {
+		int flags = jComponent.getFont().getStyle();
+
+		if ( value == Font.PLAIN) {
+			flags &= ~Font.BOLD;
+			flags &= ~Font.ITALIC;
 		}
-		if (style.contains("italic")) {
-			flags |= Font.ITALIC;
+		else {
+			if (value == Font.BOLD) {
+				flags |= Font.BOLD;
+			}
+			if (value == Font.ITALIC) {
+				flags |= Font.ITALIC;
+			}
 		}
 
 		jComponentSetFont(jComponent, jComponent.getFont().deriveFont(flags));
 	}
-	
+
 	static void jComponentSetFontWeight(JComponent jComponent, Object value) {
 		jComponentSetFontWeight(jComponent, asString(value));
 	}
-	
+
 	static void jComponentSetFontWeight(JComponent jComponent, String value) {
-		jComponentSetFontStyle(jComponent, value);
+		jComponentSetFontWeight( jComponent, Float.parseFloat(value) );
+	}
+	
+	static void jComponentSetFontWeight(JComponent jComponent, float value) {
+			Map<TextAttribute,Float> map = new HashMap<>();
+			map.put(TextAttribute.WEIGHT, value);
+			jComponentSetFont(jComponent, jComponent.getFont().deriveFont(map));
 	}
 
-	static void jComponentSetFontColor(JComponent component, Object value) {
-		jComponentSetFontColor(component, asString(value));
+	static void jComponentSetTextColor(JComponent component, Object value) {
+		jComponentSetTextColor(component, asString(value));
 	}
 
-	static void jComponentSetFontColor(JComponent jComponent, String value) {
-		jComponentSetFontColor(jComponent, parseColor(value));
+	static void jComponentSetTextColor(JComponent jComponent, String value) {
+		jComponentSetTextColor(jComponent, parseColor(value));
 	}
 
-	static void jComponentSetFontColor(JComponent jComponent, Color value) {
+	static void jComponentSetTextColor(JComponent jComponent, Color value) {
 		jComponentSetForeground(jComponent, value);
 	}
 
@@ -234,29 +268,31 @@ final class Toolset {
 	}
 
 	static void jComponentSetTextAlign(JComponent jComponent, String value) {
-		if (value == null) {
-			return;
-		}
-
 		String align = value.toLowerCase();
 		int horizontal;
 		if ("left".equals(align)) {
 			horizontal = SwingConstants.LEFT;
-		} else if ("center".equals(align)) {
+		}
+		else if ("center".equals(align)) {
 			horizontal = SwingConstants.CENTER;
-		} else if ("right".equals(align)) {
+		}
+		else if ("right".equals(align)) {
 			horizontal = SwingConstants.RIGHT;
-		} else {
+		}
+		else {
 			throw new IllegalArgumentException("Unsupported text alignment: " + value);
 		}
 
 		if (jComponent instanceof JLabel) {
 			((JLabel) jComponent).setHorizontalAlignment(horizontal);
-		} else if (jComponent instanceof AbstractButton) {
+		}
+		else if (jComponent instanceof AbstractButton) {
 			((AbstractButton) jComponent).setHorizontalAlignment(horizontal);
-		} else if (jComponent instanceof JTextField) {
+		}
+		else if (jComponent instanceof JTextField) {
 			((JTextField) jComponent).setHorizontalAlignment(horizontal);
-		} else {
+		}
+		else {
 			throw new IllegalArgumentException("Text alignment is not supported by this component.");
 		}
 	}
@@ -296,29 +332,29 @@ final class Toolset {
 		}
 
 		switch (color.toLowerCase()) {
-		case "black":
-			return Color.BLACK;
-		case "white":
-			return Color.WHITE;
-		case "red":
-			return Color.RED;
-		case "green":
-			return Color.GREEN;
-		case "blue":
-			return Color.BLUE;
-		case "gray":
-		case "grey":
-			return Color.GRAY;
-		case "yellow":
-			return Color.YELLOW;
-		case "orange":
-			return Color.ORANGE;
-		case "cyan":
-			return Color.CYAN;
-		case "magenta":
-			return Color.MAGENTA;
-		default:
-			throw new IllegalArgumentException("Unsupported color: " + color);
+			case "black":
+				return Color.BLACK;
+			case "white":
+				return Color.WHITE;
+			case "red":
+				return Color.RED;
+			case "green":
+				return Color.GREEN;
+			case "blue":
+				return Color.BLUE;
+			case "gray":
+			case "grey":
+				return Color.GRAY;
+			case "yellow":
+				return Color.YELLOW;
+			case "orange":
+				return Color.ORANGE;
+			case "cyan":
+				return Color.CYAN;
+			case "magenta":
+				return Color.MAGENTA;
+			default:
+				throw new IllegalArgumentException("Unsupported color: " + color);
 		}
 	}
 }

@@ -11,10 +11,9 @@ import f0xms.elt.swing.core.Target;
 
 public interface Application {
 
-	public void start( Element frame );
-	
-	public static JFrame invoke(Window window)
-	{
+	public void start(Element frame);
+
+	public static JFrame invoke(Window window) {
 		if (window == null) {
 
 			throw new IllegalArgumentException("Window cannot be null.");
@@ -25,93 +24,93 @@ public interface Application {
 
 		Target target = frm.getTarget();
 
-		Object object = target.getRoot(); 
+		Object object = target.getRoot();
 
 		JFrame frame = (JFrame) object;
-		
+
 		SwingUtilities.invokeLater(
 			() -> {
 
 				// Identificação
 
-	            frame.setTitle( window.getTitle() );
+				frame.setTitle(window.getTitle());
 
-	            frame.setName( window.getName() );
-	            
-	            frame.setIconImage(window.getIcon());
-	
-	            // Dimensões
+				frame.setName(window.getName());
 
-	            frame.setSize(window.getWidth(), window.getHeight());
-	
-	            frame.setMinimumSize(
-	            	new Dimension(
-	            		window.getMinWidth(),
-	            		window.getMinHeight()
-	            	)
-	            );
+				frame.setIconImage(window.getIcon());
 
-	            frame.setMaximumSize(
-	        		new Dimension(
-	    				window.getMaxWidth(),
-	            		window.getMaxHeight()
-	    			)
-	        	);
+				// Dimensões
 
-	            frame.setPreferredSize(
-	        		new Dimension(
-	    				window.getPrefWidth(),
-	            		window.getPrefHeight()
+				frame.setSize(window.getWidth(), window.getHeight());
+
+				frame.setMinimumSize(
+					new Dimension(
+						window.getMinWidth(),
+						window.getMinHeight()
 					)
-	    		);
-	
-	            // Posição
+				);
 
-	            frame.setLocation(
-	            	window.getLocationX(),
-	            	window.getLocationY()
-	            );
-	
-	            // Comportamento
+				frame.setMaximumSize(
+					new Dimension(
+						window.getMaxWidth(),
+						window.getMaxHeight()
+					)
+				);
 
-	            frame.setDefaultCloseOperation(
-	                window.getDefaultCloseOperation()
-	            );
+				frame.setPreferredSize(
+					new Dimension(
+						window.getPrefWidth(),
+						window.getPrefHeight()
+					)
+				);
 
-	            frame.setResizable(window.isResizable());
+				// Posição
 
-	            frame.setAlwaysOnTop(window.isAlwaysOnTop());
+				frame.setLocation(
+					window.getLocationX(),
+					window.getLocationY()
+				);
 
-	            frame.setFocusable(window.isFocusable());
+				// Comportamento
 
-	            frame.setFocusableWindowState(window.isFocusableWindowState());
+				frame.setDefaultCloseOperation(
+					window.getDefaultCloseOperation()
+				);
 
-	            frame.setAutoRequestFocus(window.isAutoRequestFocus());
+				frame.setResizable(window.isResizable());
 
-	            frame.setEnabled(window.isEnabled());
+				frame.setAlwaysOnTop(window.isAlwaysOnTop());
 
-	            // Estado da janela
+				frame.setFocusable(window.isFocusable());
 
-	            frame.setExtendedState(window.getExtendedState());
+				frame.setFocusableWindowState(window.isFocusableWindowState());
 
-	            frame.setUndecorated(window.isUndecorated());
+				frame.setAutoRequestFocus(window.isAutoRequestFocus());
 
-	            frame.setOpacity(window.getOpacity());
-	
-	            // Aparência
+				frame.setEnabled(window.isEnabled());
 
-	            frame.setCursor(Cursor.getDefaultCursor());
-	
-	            // Renderização e exibição
-	
-	            frame.pack();
-	
-	            frame.setLocationRelativeTo(
-	        		window.getLocationRelativeTo()
-	        	);
+				// Estado da janela
 
-	            frame.setVisible( window.isVisible() );
-        	}
+				frame.setExtendedState(window.getExtendedState());
+
+				frame.setUndecorated(window.isUndecorated());
+
+				frame.setOpacity(window.getOpacity());
+
+				// Aparência
+
+				frame.setCursor(Cursor.getDefaultCursor());
+
+				// Renderização e exibição
+
+				frame.pack();
+
+				frame.setLocationRelativeTo(
+					window.getLocationRelativeTo()
+				);
+
+				frame.setVisible(window.isVisible());
+			}
 		);
 
 		return frame;

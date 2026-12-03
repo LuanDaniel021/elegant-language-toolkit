@@ -12,13 +12,13 @@ final class ProgressBar {
 
 	static {
 
-		PROTOTYPE.put(Style.FONT_NAME,  Toolset::jComponentSetFontName);
-		PROTOTYPE.put(Style.FONT_SIZE,  Toolset::jComponentSetFontSize);
+		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
+		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
 		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
-		PROTOTYPE.put(Style.FONT_COLOR, Toolset::jComponentSetFontColor);
-		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetFontColor);
-		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackgroundColor);
-		PROTOTYPE.put(Style.PADDING,    Toolset::jComponentSetBorder);
+		PROTOTYPE.put(Style.TEXT_COLOR, Toolset::jComponentSetTextColor);
+		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
+		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
+		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
 		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
 
 		PROTOTYPE.put(Content.MINIMUM, ProgressBar::setMinimum);

@@ -1,5 +1,5 @@
 package f0xms.elt.core;
 
-public interface Constant {
+public interface Block {
 
 }
