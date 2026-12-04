@@ -220,14 +220,9 @@ final class Toolset {
 		
 		int flags = font.getStyle();
 
-		if (value != Font.PLAIN) flags = value;
+		if (value == Font.PLAIN) flags = Font.PLAIN;
 		else {
-			if ( font.isBold() ) {
-				flags &= ~Font.BOLD;
-			}
-			if ( font.isItalic() ) {
-				flags &= ~Font.ITALIC;
-			}
+			flags |= value;
 		}
 
 		jComponentSetFont(jComponent, jComponent.getFont().deriveFont(flags));
