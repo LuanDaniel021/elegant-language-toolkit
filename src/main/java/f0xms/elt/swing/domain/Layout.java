@@ -59,8 +59,8 @@ public class Layout extends Domain {
 		return new Layout(element);
 	}
 	
-	public static String[] valuesOf(Layout layout) {
-		return new String[] {
+	public static Object[] valuesOf(Layout layout) {
+		return new Object[] {
 			layout.getBorder(),
 			layout.getGrid(),
 			layout.getFlow(),

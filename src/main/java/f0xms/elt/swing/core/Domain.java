@@ -16,9 +16,8 @@ public class Domain implements f0xms.elt.core.Domain
 	protected <T> T handler(Constants key, Object value) {
 		if (element != null) {
 			element.set(key, value);
-			return (T) this;
 		}
-		return null;
+		return (T) this;
 	}
 
 }
