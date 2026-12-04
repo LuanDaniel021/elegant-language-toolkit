@@ -192,43 +192,52 @@ final class Toolset {
 	}
 
 	static void jComponentSetFontStyle(JComponent jComponent, String value) {
+		Font font = jComponent.getFont();
 
-		Integer val = Font.PLAIN;
+		int cur = font.getStyle();
 
-		if (value != null) {
-			switch (value) {
-				case "":
-				case "plain":
-					break;
-				case "bold":
-					val = Font.BOLD;
-					break;
-				case "italic":
-					val = Font.ITALIC;
-					break;
-				case "italic-bold":
-					val = 3 ;
-					break;
-				default:
-					val = Integer.parseInt(value);
-					break;
-			}
+		String val = value;
+
+		if (val == null) {
+			val = "";
 		}
 
-		jComponentSetFontStyle(jComponent, (int) val);
+		val = val.trim().toLowerCase();
+
+		if (val.isEmpty()) {
+			val = "plain";
+		}
+
+		if (!val.equals("plain") && cur != 0) {
+			boolean ib = val.equals("italic") && cur == Font.BOLD;
+			boolean bi = val.equals("bold") && cur == Font.ITALIC;
+			val = ib || bi ? "italic-bold" : val;
+		}
+
+		int flags = Font.PLAIN;
+
+		switch (val) {
+			case "plain":
+				break;
+			case "bold":
+				flags = Font.BOLD;
+				break;
+			case "italic":
+				flags = Font.ITALIC;
+				break;
+			case "italic-bold":
+				flags = Font.ITALIC + Font.BOLD;
+				break;
+			default:
+				flags = Integer.parseInt(val);
+				break;
+		}
+
+		jComponentSetFontStyle(jComponent, flags);
 	}
 
 	static void jComponentSetFontStyle(JComponent jComponent, int value) {
-		Font font = jComponent.getFont();
-		
-		int flags = font.getStyle();
-
-		if (value == Font.PLAIN) flags = Font.PLAIN;
-		else {
-			flags |= value;
-		}
-
-		jComponentSetFont(jComponent, jComponent.getFont().deriveFont(flags));
+		jComponentSetFont(jComponent, jComponent.getFont().deriveFont(value));
 	}
 
 	static void jComponentSetFontWeight(JComponent jComponent, Object value) {
