@@ -39,8 +39,9 @@ public class Layout extends Domain {
 	private String type = "default",
 		border,
 		grid,
-		flow,
-		spacing,
+		flow;
+
+	private Integer spacing,
 		borderTop,
 		borderLeft,
 		borderCenter,
@@ -133,52 +134,52 @@ public class Layout extends Domain {
 	public void setFlow(String flow) {
 		this.flow = flow;
 	}
-	public String getSpacing() {
+	public Integer getSpacing() {
 		return spacing;
 	}
-	public void setSpacing(String spacing) {
+	public void setSpacing(Integer spacing) {
 		this.spacing = spacing;
 	}
-	public String getBorderTop() {
+	public Integer getBorderTop() {
 		return borderTop;
 	}
-	public void setBorderTop(String borderTop) {
+	public void setBorderTop(Integer borderTop) {
 		this.borderTop = borderTop;
 	}
-	public String getBorderLeft() {
+	public Integer getBorderLeft() {
 		return borderLeft;
 	}
-	public void setBorderLeft(String borderLeft) {
+	public void setBorderLeft(Integer borderLeft) {
 		this.borderLeft = borderLeft;
 	}
-	public String getBorderCenter() {
+	public Integer getBorderCenter() {
 		return borderCenter;
 	}
-	public void setBorderCenter(String borderCenter) {
+	public void setBorderCenter(Integer borderCenter) {
 		this.borderCenter = borderCenter;
 	}
-	public String getBorderRight() {
+	public Integer getBorderRight() {
 		return borderRight;
 	}
-	public void setBorderRight(String borderRight) {
+	public void setBorderRight(Integer borderRight) {
 		this.borderRight = borderRight;
 	}
-	public String getBorderBottom() {
+	public Integer getBorderBottom() {
 		return borderBottom;
 	}
-	public void setBorderBottom(String borderBottom) {
+	public void setBorderBottom(Integer borderBottom) {
 		this.borderBottom = borderBottom;
 	}
-	public String getGridColumns() {
+	public Integer getGridColumns() {
 		return gridColumns;
 	}
-	public void setGridColumns(String gridColumns) {
+	public void setGridColumns(Integer gridColumns) {
 		this.gridColumns = gridColumns;
 	}
-	public String getGap() {
+	public Integer getGap() {
 		return gap;
 	}
-	public void setGap(String gap) {
+	public void setGap(Integer gap) {
 		this.gap = gap;
 	}
 
