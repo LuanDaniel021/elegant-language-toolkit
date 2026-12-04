@@ -3,6 +3,7 @@ package f0xms.elt.swing;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.util.function.Consumer;
 
 import javax.swing.JTextField;
 import javax.swing.UIManager;
@@ -11,7 +12,8 @@ import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
 
-public final class Input {
+public final class Input extends Element implements f0xms.elt.core.Adapter
+{
 
 	public static final Prototype<PlaceholderField> PROTOTYPE = new Prototype<PlaceholderField>();
 
@@ -28,6 +30,21 @@ public final class Input {
 
 		PROTOTYPE.put(Content.TEXT, Input::setText);
 		PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
+	}
+	
+	public Input( Object value, Consumer<Element> setup ) {
+		super( PROTOTYPE,
+			root -> {
+				root.set(Style.FONT_STYLE, "PLAIN");
+				root.set(Content.TEXT, value);
+				root.set(Content.PLACEHOLDER, null);
+				if (setup != null) {
+					setup.accept(root);
+				}
+			}
+		);
+		
+		
 	}
 
 	private static void setText(PlaceholderField jComponent, Object value) {

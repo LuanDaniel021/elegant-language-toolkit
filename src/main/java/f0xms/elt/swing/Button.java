@@ -1,6 +1,8 @@
 
 package f0xms.elt.swing;
 
+import java.util.function.Consumer;
+
 import javax.swing.JButton;
 
 import f0xms.elt.core.Constants;
@@ -8,8 +10,8 @@ import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
 
-final class Button {
-
+final class Button extends Element implements f0xms.elt.core.Adapter
+{
 	public static final Prototype<JButton> PROTOTYPE = new Prototype<JButton>();
 
 	static {
@@ -29,6 +31,18 @@ final class Button {
 		PROTOTYPE.put(Style.SET, Button::setStyle);
 		
 		PROTOTYPE.put(Content.TEXT, Button::setText);
+	}
+	
+	public Button(String value, Consumer<Element> setup) {
+		super( PROTOTYPE,
+			root -> {
+				root.set(Style.FONT_STYLE, "PLAIN");
+				root.set(Content.TEXT, value);
+				if (setup != null) {
+					setup.accept(root);
+				}
+			}
+		);
 	}
 
 	private static void setText(JButton jComponent, Object value) {

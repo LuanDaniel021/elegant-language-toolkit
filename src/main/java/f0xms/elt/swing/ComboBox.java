@@ -1,14 +1,16 @@
 
 package f0xms.elt.swing;
 
+import java.util.function.Consumer;
+
 import javax.swing.JComboBox;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
 
-final class ComboBox {
-
+final class ComboBox extends Element implements f0xms.elt.core.Adapter
+{
 	static final Prototype<JComboBox<Object>> PROTOTYPE = new Prototype<JComboBox<Object>>();
 
 	static {
@@ -24,6 +26,15 @@ final class ComboBox {
 
 		PROTOTYPE.put(Content.ITEMS, ComboBox::setItems);
 		PROTOTYPE.put(Content.VALUE, ComboBox::setValue);
+	}
+	
+	public ComboBox(Object[] items, Consumer<Element> setup) {
+		super( PROTOTYPE,root -> {
+			root.set(Content.ITEMS, items);
+			if (setup != null) {
+				setup.accept(root);
+			}
+		} );
 	}
 
 	private static void setItems(JComboBox<Object> combo, Object value) {

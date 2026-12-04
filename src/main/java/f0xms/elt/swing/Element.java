@@ -1,15 +1,19 @@
 
 package f0xms.elt.swing;
 
+import static f0xms.elt.swing.core.Constants.ELEMENT_CLASS;
+import static f0xms.elt.swing.core.Constants.ELEMENT_ID;
+import static f0xms.elt.swing.core.Constants.ELEMENT_TYPE;
+
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.core.Target;
 
-import static f0xms.elt.swing.core.Constants.*;
-
-public final class Element implements f0xms.elt.core.Element {
+public class Element implements f0xms.elt.core.Element
+{
 
 	public static final Constants ID = ELEMENT_ID,
 		TYPE = ELEMENT_TYPE,
@@ -20,8 +24,24 @@ public final class Element implements f0xms.elt.core.Element {
 	private final Prototype<?> prototype;
 
 	public Element(Prototype<?> prototype) {
+		
+		if (prototype == null) {
+			throw new IllegalArgumentException("Prototype cannot be null.");
+		}
+		
 		this.target = new Target();
 		this.prototype = prototype;
+		Toolset.make(this);
+	}
+	
+	public Element(Prototype<?> prototype, Consumer<Element> setup) {
+		
+		this( prototype );
+		
+		if (setup != null) {
+			setup.accept(this);
+		}
+		
 	}
 
 	@Override

@@ -1,13 +1,16 @@
 
 package f0xms.elt.swing;
 
+import java.util.function.Consumer;
+
 import javax.swing.JTextArea;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
 
-final class TextArea {
+final class TextArea extends Element implements f0xms.elt.core.Adapter
+{
 	static final Prototype<JTextArea> PROTOTYPE = new Prototype<JTextArea>();
 
 	static {
@@ -22,6 +25,14 @@ final class TextArea {
 		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
 
 		PROTOTYPE.put(Content.VALUE, TextArea::setValue);
+	}
+	
+	public TextArea(String value, Consumer<Element> setup) {
+		super( PROTOTYPE,root -> {
+			root.set(Content.VALUE, value);
+			if (setup != null)
+				setup.accept(root);
+		} );
 	}
 
 	public static void setValue(JTextArea jComponent, Object value) {

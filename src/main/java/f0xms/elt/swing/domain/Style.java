@@ -153,14 +153,6 @@ public class Style extends Domain
 		return this;
 	}
 
-	public Style font_bold(boolean value) {
-		return font_weight(value ? "BOLD" : "");
-	}
-
-	public Style font_bold() {
-		return font_bold(true);
-	}
-
 	// TODO get/set
 
 	public String getType() {

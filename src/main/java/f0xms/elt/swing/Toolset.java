@@ -73,7 +73,8 @@ final class Toolset {
 
 		if (supplier == null) {
 			throw new IllegalArgumentException(
-				"No Swing renderer registered for prototype: " + prototype.getClass().getSimpleName());
+				"No Swing renderer registered for prototype: " + prototype.getClass().getSimpleName()
+			);
 		}
 
 		JComponent component = supplier.get();
@@ -191,15 +192,15 @@ final class Toolset {
 	}
 
 	static void jComponentSetFontStyle(JComponent jComponent, String value) {
-		
+
 		Integer val = Font.PLAIN;
 
-		if ( value != null ) {
-			switch ( value.trim().toLowerCase() ) {
+		if (value != null) {
+			switch (value.trim().toLowerCase()) {
 				case "":
 				case "plain":
 					break;
-				case "bold": 
+				case "bold":
 					val = Font.BOLD;
 					break;
 				case "italic":
@@ -213,20 +214,19 @@ final class Toolset {
 
 		jComponentSetFontStyle(jComponent, (int) val);
 	}
-	
-	static void jComponentSetFontStyle(JComponent jComponent, int value) {
-		int flags = jComponent.getFont().getStyle();
 
-		if ( value == Font.PLAIN) {
-			flags &= ~Font.BOLD;
-			flags &= ~Font.ITALIC;
-		}
+	static void jComponentSetFontStyle(JComponent jComponent, int value) {
+		Font font = jComponent.getFont();
+		
+		int flags = font.getStyle();
+
+		if (value != Font.PLAIN) flags = value;
 		else {
-			if (value == Font.BOLD) {
-				flags |= Font.BOLD;
+			if ( font.isBold() ) {
+				flags &= ~Font.BOLD;
 			}
-			if (value == Font.ITALIC) {
-				flags |= Font.ITALIC;
+			if ( font.isItalic() ) {
+				flags &= ~Font.ITALIC;
 			}
 		}
 
@@ -238,13 +238,13 @@ final class Toolset {
 	}
 
 	static void jComponentSetFontWeight(JComponent jComponent, String value) {
-		jComponentSetFontWeight( jComponent, Float.parseFloat(value) );
+		jComponentSetFontWeight(jComponent, Float.parseFloat(value));
 	}
-	
+
 	static void jComponentSetFontWeight(JComponent jComponent, float value) {
-			Map<TextAttribute,Float> map = new HashMap<>();
-			map.put(TextAttribute.WEIGHT, value);
-			jComponentSetFont(jComponent, jComponent.getFont().deriveFont(map));
+		Map<TextAttribute, Float> map = new HashMap<>();
+		map.put(TextAttribute.WEIGHT, value);
+		jComponentSetFont(jComponent, jComponent.getFont().deriveFont(map));
 	}
 
 	static void jComponentSetTextColor(JComponent component, Object value) {

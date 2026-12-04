@@ -1,6 +1,8 @@
 
 package f0xms.elt.swing;
 
+import java.util.function.Consumer;
+
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
@@ -8,7 +10,8 @@ import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
 
-final class Label {
+final class Label extends Element implements f0xms.elt.core.Adapter
+{
 
 	public static final Prototype<JLabel> PROTOTYPE = new Prototype<JLabel>();
 
@@ -26,6 +29,18 @@ final class Label {
 
 		PROTOTYPE.put(Content.TEXT, Label::setText);
 		PROTOTYPE.put(Content.SRC, Label::setIcon);
+	}
+	
+	public Label(String value, Consumer<Element> setup) {
+		super( PROTOTYPE,
+			root -> {
+				root.set(Style.FONT_STYLE, "PLAIN");
+				root.set(Content.TEXT, value);
+				if (setup != null) {
+					setup.accept(root);
+				}
+			}
+		);
 	}
 
 	private static void setText(JLabel jComponent, Object value) {

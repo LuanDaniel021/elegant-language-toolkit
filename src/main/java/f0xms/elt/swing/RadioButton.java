@@ -1,13 +1,16 @@
 
 package f0xms.elt.swing;
 
+import java.util.function.Consumer;
+
 import javax.swing.JRadioButton;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
 
-final class RadioButton {
+final class RadioButton extends Element implements f0xms.elt.core.Adapter
+{
 
 	static final Prototype<JRadioButton> PROTOTYPE = new Prototype<JRadioButton>();
 
@@ -24,6 +27,15 @@ final class RadioButton {
 
 		PROTOTYPE.put(Content.TEXT, RadioButton::setText);
 		PROTOTYPE.put(Content.SELECTED, RadioButton::setSelected);
+	}
+	
+	public RadioButton(String text, Consumer<Element> setup) {
+		super( PROTOTYPE, root -> {
+			root.set(Content.TEXT, text);
+			if (setup != null) {
+				setup.accept(root);
+			}
+		} );
 	}
 
 	private static void setText(JRadioButton jComponent, Object value) {

@@ -1,13 +1,16 @@
 
 package f0xms.elt.swing;
 
+import java.util.function.Consumer;
+
 import javax.swing.JPasswordField;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
 
-final class Password {
+final class Password extends Element implements f0xms.elt.core.Adapter
+{
 
 	static final Prototype<JPasswordField> PROTOTYPE = new Prototype<JPasswordField>();
 
@@ -23,6 +26,17 @@ final class Password {
 		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
 
 		PROTOTYPE.put(Content.VALUE, Password::setValue);
+	}
+	
+	public Password(String value, Consumer<Element> setup) {
+		super( PROTOTYPE, 
+			root -> {
+				root.set(Content.VALUE, value);
+				if (setup != null) {
+					setup.accept(root);
+				}
+			}
+		);
 	}
 
 	private static void setValue(JPasswordField jComponent, Object value) {

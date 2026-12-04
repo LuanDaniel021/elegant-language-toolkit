@@ -2,20 +2,17 @@
 package f0xms.elt.swing;
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 import javax.swing.SwingUtilities;
 
 import f0xms.elt.swing.core.Prototype;
-import f0xms.elt.swing.domain.Content;
-import f0xms.elt.swing.domain.Style;
 
 public final class Factory {
 
-	public static final Prototype<?> SEPARATOR = null,
+	public static final Prototype<?> Empty = null,
 		FRAME = Frame.PROTOTYPE,
 		PANEL = Panel.PROTOTYPE,
 		LABEL = Label.PROTOTYPE,
@@ -30,19 +27,15 @@ public final class Factory {
 		PROGRESS_BAR = ProgressBar.PROTOTYPE,
 		SPINNER = Spinner.PROTOTYPE,
 		MENU = null,
-		MENU_ITEM = null;
+		MENU_ITEM = null,
+		SEPARATOR = null;
 
 	private Factory() {
 	}
 
-	public static Element Element(Prototype<?> prototype, Consumer<Element> setup, Element... elements) {
-
-		if (prototype == null) {
-			throw new IllegalArgumentException("Prototype cannot be null.");
-		}
-
+	public static Element Element(Supplier<Element> sup) {
 		if (SwingUtilities.isEventDispatchThread()) {
-			return create(prototype, setup);
+			return create(sup);
 		}
 
 		AtomicReference<Element> result = new AtomicReference<Element>();
@@ -52,7 +45,7 @@ public final class Factory {
 		try {
 			SwingUtilities.invokeAndWait(() -> {
 				try {
-					result.set(create(prototype, setup));
+					result.set(create(sup));
 				}
 				catch (RuntimeException exception) {
 					failure.set(exception);
@@ -74,31 +67,16 @@ public final class Factory {
 		return result.get();
 	}
 
-	private static Element create(Prototype<?> prototype, Consumer<Element> setup) {
-		Element element = new Element(prototype);
-
-		Toolset.make(element);
-
-		if (setup != null) {
-			setup.accept(element);
-		}
-
-		return element;
+	private static Element create(Supplier<Element> sup) {
+		return sup.get();
 	}
 
 	public static Element Frame() {
-		return Element(FRAME, root -> {
-		});
+		return Element(() -> new Frame());
 	}
 
 	public static Element Label(String value, Consumer<Element> setup) {
-		return Element(LABEL, root -> {
-			root.set(Style.FONT_STYLE, "PLAIN");
-			root.set(Content.TEXT, value);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new Label(value, setup));
 	}
 
 	public static Element Label(Consumer<Element> setup) {
@@ -115,14 +93,7 @@ public final class Factory {
 	}
 
 	public static Element Input(String value, Consumer<Element> setup) {
-		return Element(INPUT, root -> {
-			root.set(Style.FONT_STYLE, "PLAIN");
-			root.set(Content.TEXT, value);
-			root.set(Content.PLACEHOLDER, null);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new Input(value, setup));
 	}
 
 	public static Element Input(Consumer<Element> setup) {
@@ -139,13 +110,7 @@ public final class Factory {
 	}
 
 	public static Element Button(String value, Consumer<Element> setup) {
-		return Element(BUTTON, root -> {
-			root.set(Style.FONT_STYLE, "PLAIN");
-			root.set(Content.TEXT, value);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new Button(value, setup));
 	}
 
 	public static Element Button(Consumer<Element> setup) {
@@ -158,22 +123,7 @@ public final class Factory {
 	}
 
 	public static Element Panel(Consumer<Element> setup, Element... elements) {
-		return Element(PANEL, root -> {
-			List<Element> children = new ArrayList<Element>();
-
-			for (Element child : elements) {
-				if (child == null) {
-					throw new IllegalArgumentException("Child elements cannot be null.");
-				}
-				children.add(child);
-			}
-
-			root.set(Content.CHILDREN, children);
-
-			if (setup != null) {
-				setup.accept(root);
-			}
-		}, elements);
+		return Element(() -> new Panel(setup, elements));
 	}
 
 	public static Element Panel(Consumer<Element> setup) {
@@ -186,12 +136,7 @@ public final class Factory {
 	}
 
 	public static Element Password(String value, Consumer<Element> setup) {
-		return Element(PASSWORD, root -> {
-			root.set(Content.VALUE, value);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new Password(value, setup));
 	}
 
 	public static Element Password(String value) {
@@ -203,11 +148,7 @@ public final class Factory {
 	}
 
 	public static Element TextArea(String value, Consumer<Element> setup) {
-		return Element(TEXT_AREA, root -> {
-			root.set(Content.VALUE, value);
-			if (setup != null)
-				setup.accept(root);
-		});
+		return Element(() -> new TextArea(value, setup));
 	}
 
 	public static Element TextArea(String value) {
@@ -219,12 +160,7 @@ public final class Factory {
 	}
 
 	public static Element CheckBox(String text, Consumer<Element> setup) {
-		return Element(CHECK_BOX, root -> {
-			root.set(Content.TEXT, text);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new CheckBox(text, setup));
 	}
 
 	public static Element CheckBox(String text) {
@@ -232,12 +168,7 @@ public final class Factory {
 	}
 
 	public static Element RadioButton(String text, Consumer<Element> setup) {
-		return Element(RADIO_BUTTON, root -> {
-			root.set(Content.TEXT, text);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new RadioButton(text, setup));
 	}
 
 	public static Element RadioButton(String text) {
@@ -245,12 +176,7 @@ public final class Factory {
 	}
 
 	public static Element ComboBox(Object[] items, Consumer<Element> setup) {
-		return Element(COMBO_BOX, root -> {
-			root.set(Content.ITEMS, items);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new ComboBox(items, setup));
 	}
 
 	public static Element ComboBox(Object... items) {
@@ -258,14 +184,7 @@ public final class Factory {
 	}
 
 	public static Element Slider(int minimum, int maximum, int value, Consumer<Element> setup) {
-		return Element(SLIDER, root -> {
-			root.set(Content.MINIMUM, minimum);
-			root.set(Content.MAXIMUM, maximum);
-			root.set(Content.VALUE, value);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new Slider(minimum, maximum, value, setup));
 	}
 
 	public static Element Slider(int minimum, int maximum) {
@@ -273,14 +192,7 @@ public final class Factory {
 	}
 
 	public static Element ProgressBar(int minimum, int maximum, int value, Consumer<Element> setup) {
-		return Element(PROGRESS_BAR, root -> {
-			root.set(Content.MINIMUM, minimum);
-			root.set(Content.MAXIMUM, maximum);
-			root.set(Content.VALUE, value);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		return Element(() -> new ProgressBar(minimum, maximum, value, setup));
 	}
 
 	public static Element ProgressBar(int minimum, int maximum) {
@@ -288,8 +200,7 @@ public final class Factory {
 	}
 
 	public static Element Spinner() {
-		return Element(SPINNER, root -> {
-		});
+		return Element(() -> new Spinner());
 	}
 
 	public static Element Menu(String text, Object... labels) {
