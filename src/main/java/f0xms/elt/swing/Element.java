@@ -57,10 +57,6 @@ public class Element implements f0xms.elt.core.Element {
 		}
 
 	}
-	
-	public Object get(Constants key) {
-		return null;
-	}
 
 	public Prototype<?> getPrototype() {
 		return prototype;
