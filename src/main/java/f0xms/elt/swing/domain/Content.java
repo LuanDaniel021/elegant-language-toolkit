@@ -35,7 +35,7 @@ public class Content extends Domain {
 		MINIMUM,
 		MAXIMUM,
 	};
-	
+
 	private Object type = "default",
 		root,
 		value,
@@ -48,19 +48,19 @@ public class Content extends Domain {
 		selected,
 		minimum,
 		maximum;
-	
+
 	Content(Element element) {
 		super(element);
 	}
-	
+
 	public Content() {
 		this(null);
 	}
-	
+
 	public static Content to(Element element) {
 		return new Content(element);
 	}
-	
+
 	public static Object[] valuesOf(Content content) {
 		return new Object[] {
 			content.getRoot(),
@@ -90,7 +90,7 @@ public class Content extends Domain {
 	}
 
 	// TODO get/set
-	
+
 	public Object getType() {
 		return type;
 	}

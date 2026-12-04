@@ -7,27 +7,20 @@ import javax.swing.JPasswordField;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
-import f0xms.elt.swing.domain.Style;
 
-final class Password extends Element implements f0xms.elt.core.Adapter
-{
+final class Password extends Element implements f0xms.elt.core.Adapter {
 
 	static final Prototype<JPasswordField> PROTOTYPE = new Prototype<JPasswordField>();
 
 	static {
 
-		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
-		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
-		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
-		PROTOTYPE.put(Style.TEXT_COLOR, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
-		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
-		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
+		Component.setup(PROTOTYPE);
+
+		//		PROTOTYPE.put(Style.TEXT_ALIGN, Input::jTextFieldSetTextAlign);
 
 		PROTOTYPE.put(Content.TEXT, Password::setText);
 	}
-	
+
 	public Password(String value, Consumer<Element> setup) {
 		super(
 			PROTOTYPE, root -> root.set(Content.TEXT, value), setup
@@ -35,7 +28,7 @@ final class Password extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setText(JPasswordField jComponent, Object value) {
-		String val = Toolset.asString(value);
+		String val = Toolset.util.asString(value);
 
 		if (val != null) {
 			jComponent.setText(val);

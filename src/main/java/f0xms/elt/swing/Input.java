@@ -6,52 +6,41 @@ import java.awt.Graphics;
 import java.util.function.Consumer;
 
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
 
-public final class Input extends Element implements f0xms.elt.core.Adapter
-{
+public final class Input extends Element implements f0xms.elt.core.Adapter {
 
 	public static final Prototype<PlaceholderField> PROTOTYPE = new Prototype<PlaceholderField>();
 
 	static {
 
-		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
-		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
-		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
-		PROTOTYPE.put(Style.TEXT_COLOR, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
-		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
-		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
+		Component.setup(PROTOTYPE);
+
+		PROTOTYPE.put(Style.TEXT_ALIGN, Input::jTextFieldtSetTextAlign);
+
+		PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
 
 		PROTOTYPE.put(Content.TEXT, Input::setText);
-		PROTOTYPE.put(Content.PLACEHOLDER, Input::setPlaceholder);
 	}
-	
-	public Input( Object value, Consumer<Element> setup ) {
-		super( PROTOTYPE,
+
+	public Input(Object value, Consumer<Element> setup) {
+		super(PROTOTYPE,
 			root -> {
 				root.set(Style.FONT_STYLE, "PLAIN");
 				root.set(Content.TEXT, value);
 				root.set(Content.PLACEHOLDER, null);
 			}, setup
 		);
-		
-		
+
 	}
 
 	private static void setText(PlaceholderField jComponent, Object value) {
-		String val = Toolset.asString(value);
-		if (val != null) {
-			Toolset.jTextFieldSetText(jComponent, val);
-		}
-		else {
-			Toolset.jTextFieldSetText(jComponent, "");
-		}
+		jComponent.setText((String)value);
 	}
 
 	private static void setPlaceholder(PlaceholderField field, Object value) {
@@ -60,6 +49,7 @@ public final class Input extends Element implements f0xms.elt.core.Adapter
 
 	@SuppressWarnings("serial")
 	public static final class PlaceholderField extends JTextField {
+
 		private String placeholder;
 
 		void setPlaceholder(String value) {
@@ -83,6 +73,27 @@ public final class Input extends Element implements f0xms.elt.core.Adapter
 				(getHeight() - copy.getFontMetrics().getHeight()) / 2 + copy.getFontMetrics().getAscent());
 			copy.dispose();
 		}
+	}
+
+	private static void jTextFieldtSetTextAlign(JTextField jComponent, Object value) {
+		String val = (String) value;
+
+		String align = val.toLowerCase();
+		int horizontal;
+		if ("left".equals(align)) {
+			horizontal = SwingConstants.LEFT;
+		}
+		else if ("center".equals(align)) {
+			horizontal = SwingConstants.CENTER;
+		}
+		else if ("right".equals(align)) {
+			horizontal = SwingConstants.RIGHT;
+		}
+		else {
+			throw new IllegalArgumentException("Unsupported text alignment: " + value);
+		}
+
+		jComponent.setHorizontalAlignment(horizontal);
 	}
 
 }

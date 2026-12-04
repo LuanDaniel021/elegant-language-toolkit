@@ -7,30 +7,22 @@ import javax.swing.JProgressBar;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
-import f0xms.elt.swing.domain.Style;
 
-final class ProgressBar extends Element implements f0xms.elt.core.Adapter
-{
+final class ProgressBar extends Element implements f0xms.elt.core.Adapter {
+
 	static final Prototype<JProgressBar> PROTOTYPE = new Prototype<JProgressBar>();
 
 	static {
 
-		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
-		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
-		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
-		PROTOTYPE.put(Style.TEXT_COLOR, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
-		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
-		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
+		Component.setup(PROTOTYPE);
 
 		PROTOTYPE.put(Content.MINIMUM, ProgressBar::setMinimum);
 		PROTOTYPE.put(Content.MAXIMUM, ProgressBar::setMaximum);
 		PROTOTYPE.put(Content.VALUE, ProgressBar::setValue);
 	}
-	
+
 	public ProgressBar(int minimum, int maximum, int value, Consumer<Element> setup) {
-		super( PROTOTYPE,
+		super(PROTOTYPE,
 			root -> {
 				root.set(Content.MINIMUM, minimum);
 				root.set(Content.MAXIMUM, maximum);
@@ -40,7 +32,7 @@ final class ProgressBar extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setMinimum(JProgressBar jComponent, Object value) {
-		Integer val = Toolset.asInteger(value);
+		Integer val = Toolset.util.asInteger(value);
 
 		if (!(value instanceof Number)) {
 			throw new IllegalArgumentException("ProgressBar Minimum must be a number.");
@@ -50,7 +42,7 @@ final class ProgressBar extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setMaximum(JProgressBar jComponent, Object value) {
-		Integer val = Toolset.asInteger(value);
+		Integer val = Toolset.util.asInteger(value);
 
 		if (!(value instanceof Number)) {
 			throw new IllegalArgumentException("ProgressBar Maximum must be a number.");
@@ -60,7 +52,7 @@ final class ProgressBar extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setValue(JProgressBar jComponent, Object value) {
-		Integer val = Toolset.asInteger(value);
+		Integer val = Toolset.util.asInteger(value);
 
 		if (!(value instanceof Number)) {
 			throw new IllegalArgumentException("ProgressBar Value must be a number.");

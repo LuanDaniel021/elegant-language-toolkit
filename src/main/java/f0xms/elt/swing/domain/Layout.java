@@ -1,18 +1,27 @@
- 
+
 package f0xms.elt.swing.domain;
+
+import static f0xms.elt.swing.core.Constants.LAYOUT;
+import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_BOTTOM;
+import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_CENTER;
+import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_LEFT;
+import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_RIGHT;
+import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_TOP;
+import static f0xms.elt.swing.core.Constants.LAYOUT_GAP;
+import static f0xms.elt.swing.core.Constants.LAYOUT_GRID_COLUMNS;
+import static f0xms.elt.swing.core.Constants.LAYOUT_SPACING;
+
+import java.awt.LayoutManager;
 
 import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Constants;
 import f0xms.elt.swing.core.Domain;
 
-import static f0xms.elt.swing.core.Constants.*;
-
 public class Layout extends Domain {
 
+	public LayoutManager layout;
+
 	public static final Constants SET = LAYOUT,
-		BORDER = LAYOUT_BORDER,
-		GRID = LAYOUT_GRID,
-		FLOW = LAYOUT_FLOW,
 		SPACING = LAYOUT_SPACING,
 		BORDER_TOP = LAYOUT_BORDER_TOP,
 		BORDER_LEFT = LAYOUT_BORDER_LEFT,
@@ -21,11 +30,8 @@ public class Layout extends Domain {
 		BORDER_BOTTOM = LAYOUT_BORDER_BOTTOM,
 		GRID_COLUMNS = LAYOUT_GRID_COLUMNS,
 		GAP = LAYOUT_GAP;
-	
+
 	public static final Constants[] KEYS = {
-		BORDER,
-		GRID,
-		FLOW,
 		SPACING,
 		BORDER_TOP,
 		BORDER_LEFT,
@@ -36,11 +42,6 @@ public class Layout extends Domain {
 		GAP
 	};
 
-	private String type = "default",
-		border,
-		grid,
-		flow;
-
 	private Integer spacing,
 		borderTop,
 		borderLeft,
@@ -50,21 +51,20 @@ public class Layout extends Domain {
 		gridColumns,
 		gap;
 
-	Layout(Element element) {
+	public Layout(Element element) {
 		super(element);
 	}
+
 	public Layout() {
 		this(null);
 	}
+
 	public static Layout to(Element element) {
 		return new Layout(element);
 	}
-	
+
 	public static Object[] valuesOf(Layout layout) {
 		return new Object[] {
-			layout.getBorder(),
-			layout.getGrid(),
-			layout.getFlow(),
 			layout.getSpacing(),
 			layout.getBorderTop(),
 			layout.getBorderLeft(),
@@ -107,78 +107,69 @@ public class Layout extends Domain {
 	public Layout gap(int value) {
 		return handler(GAP, value);
 	}
-	
+
 	// TODO get/set
-	
-	public String getType() {
-		return type;
-	}
-	public void setType(String type) {
-		this.type = type;
-	}
-	public String getBorder() {
-		return border;
-	}
-	public void setBorder(String border) {
-		this.border = border;
-	}
-	public String getGrid() {
-		return grid;
-	}
-	public void setGrid(String grid) {
-		this.grid = grid;
-	}
-	public String getFlow() {
-		return flow;
-	}
-	public void setFlow(String flow) {
-		this.flow = flow;
-	}
+
 	public Integer getSpacing() {
 		return spacing;
 	}
+
 	public void setSpacing(Integer spacing) {
 		this.spacing = spacing;
 	}
+
 	public Integer getBorderTop() {
 		return borderTop;
 	}
+
 	public void setBorderTop(Integer borderTop) {
 		this.borderTop = borderTop;
 	}
+
 	public Integer getBorderLeft() {
 		return borderLeft;
 	}
+
 	public void setBorderLeft(Integer borderLeft) {
 		this.borderLeft = borderLeft;
 	}
+
 	public Integer getBorderCenter() {
 		return borderCenter;
 	}
+
 	public void setBorderCenter(Integer borderCenter) {
 		this.borderCenter = borderCenter;
 	}
+
 	public Integer getBorderRight() {
 		return borderRight;
 	}
+
 	public void setBorderRight(Integer borderRight) {
 		this.borderRight = borderRight;
 	}
+
 	public Integer getBorderBottom() {
 		return borderBottom;
 	}
+
 	public void setBorderBottom(Integer borderBottom) {
 		this.borderBottom = borderBottom;
 	}
+
 	public Integer getGridColumns() {
 		return gridColumns;
 	}
+
 	public void setGridColumns(Integer gridColumns) {
 		this.gridColumns = gridColumns;
 	}
+
 	public Integer getGap() {
 		return gap;
 	}
+
 	public void setGap(Integer gap) {
 		this.gap = gap;
 	}

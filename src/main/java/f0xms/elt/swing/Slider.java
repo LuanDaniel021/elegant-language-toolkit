@@ -7,23 +7,14 @@ import javax.swing.JSlider;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
-import f0xms.elt.swing.domain.Style;
 
-final class Slider extends Element implements f0xms.elt.core.Adapter
-{
+final class Slider extends Element implements f0xms.elt.core.Adapter {
 
 	static final Prototype<JSlider> PROTOTYPE = new Prototype<JSlider>();
 
 	static {
 
-		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
-		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
-		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
-		PROTOTYPE.put(Style.TEXT_COLOR, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
-		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
-		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
+		Component.setup(PROTOTYPE);
 
 		PROTOTYPE.put(Content.MINIMUM, Slider::setMinimum);
 		PROTOTYPE.put(Content.MAXIMUM, Slider::setMaximum);
@@ -32,7 +23,7 @@ final class Slider extends Element implements f0xms.elt.core.Adapter
 	}
 
 	public Slider(int minimum, int maximum, int value, Consumer<Element> setup) {
-		super( PROTOTYPE,
+		super(PROTOTYPE,
 			root -> {
 				root.set(Content.MINIMUM, minimum);
 				root.set(Content.MAXIMUM, maximum);
@@ -42,7 +33,7 @@ final class Slider extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setMinimum(JSlider jComponent, Object value) {
-		Integer val = Toolset.asInteger(value);
+		Integer val = Toolset.util.asInteger(value);
 
 		if (!(value instanceof Number)) {
 			throw new IllegalArgumentException("Slider Minimum must be a number.");
@@ -52,7 +43,7 @@ final class Slider extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setMaximum(JSlider jComponent, Object value) {
-		Integer val = Toolset.asInteger(value);
+		Integer val = Toolset.util.asInteger(value);
 
 		if (!(value instanceof Number)) {
 			throw new IllegalArgumentException("Slider Maximum must be a number.");
@@ -62,7 +53,7 @@ final class Slider extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setValue(JSlider jComponent, Object value) {
-		Integer val = Toolset.asInteger(value);
+		Integer val = Toolset.util.asInteger(value);
 
 		if (!(value instanceof Number)) {
 			throw new IllegalArgumentException("Slider Value must be a number.");

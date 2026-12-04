@@ -19,13 +19,14 @@ public final class Event {
 			throw new IllegalArgumentException("Element and click handler cannot be null.");
 		}
 
-		Object target = element.getTarget().getRoot();
+		Object target = element.getRoot();
 		if (!(target instanceof JComponent)) {
 			throw new IllegalArgumentException("Click events require a Swing JComponent.");
 		}
 
 		JComponent component = (JComponent) target;
 		component.addMouseListener(new MouseAdapter() {
+
 			@Override
 			public void mouseClicked(MouseEvent event) {
 				handler.accept(event);
@@ -38,7 +39,7 @@ public final class Event {
 			throw new IllegalArgumentException("Element and action handler cannot be null.");
 		}
 
-		Object target = element.getTarget().getRoot();
+		Object target = element.getRoot();
 		if (!(target instanceof AbstractButton)) {
 			throw new IllegalArgumentException("Action events require an AbstractButton.");
 		}

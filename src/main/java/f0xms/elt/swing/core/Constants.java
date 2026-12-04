@@ -5,10 +5,47 @@ package f0xms.elt.swing.core;
  * Keys accepted by Element.set and registered by component prototypes.
  */
 public enum Constants implements f0xms.elt.core.Constants {
-	ELEMENT,
-	ELEMENT_ID,
-	ELEMENT_TYPE,
-	ELEMENT_CLASS,
+
+	// Component Identity
+
+	ELEMENT,      // : Element
+	ELEMENT_ID,   // : STRING
+	ELEMENT_NAME, // : STRING
+	ELEMENT_TYPE, // : STRING
+	ELEMENT_CLASS,// : STRING
+
+	// State
+
+	STATE,
+	STATE_ENABLED, 			// : BOOLEAN
+	STATE_VISIBLE, 			// : BOOLEAN
+	STATE_FOCUSABLE, 		// : BOOLEAN
+	STATE_OPAQUE, 			// : BOOLEAN
+	STATE_DOUBLE_BUFFERED, 	// : BOOLEAN
+	STATE_AUTOSCROLLS, 		// : BOOLEAN
+
+	// Dimensions
+
+	DIMENSIONS,
+	DIMENSIONS_BOUNDS, 			// : RECTANGLE
+	DIMENSIONS_LOCATION, 		// : POINT
+	DIMENSIONS_SIZE, 			// : DIMENSION
+	DIMENSIONS_MINIMUM_SIZE, 	// : DIMENSION
+	DIMENSIONS_PREFERRED_SIZE, 	// : DIMENSION
+	DIMENSIONS_MAXIMUM_SIZE, 	// : DIMENSION
+
+	// Tooltip
+
+	TOOLTIP_TEXT, // : STRING
+
+	// Alignment
+
+	ALIGNMENT_X, 	// : FLOAT
+	ALIGNMENT_Y, 	// : FLOAT
+
+	// --- 
+
+	// Content
 
 	CONTENT,
 	CONTENT_ROOT,
@@ -23,6 +60,14 @@ public enum Constants implements f0xms.elt.core.Constants {
 	CONTENT_MINIMUM,
 	CONTENT_MAXIMUM,
 
+	// Appearance
+
+	STYLE_FOREGROUND, 	// : COLOR
+	STYLE_BACKGROUND, 	// : COLOR
+	STYLE_FONT, 		// : FONT
+	STYLE_BORDER, 		// : BORDER
+	STYLE_CURSOR, 		// : CURSOR
+
 	STYLE,
 	STYLE_TEXT_ALIGN,
 	STYLE_FONT_NAME,
@@ -31,11 +76,10 @@ public enum Constants implements f0xms.elt.core.Constants {
 	STYLE_FONT_STYLE,
 	STYLE_FONT_WEIGHT,
 	STYLE_FONT_ALIGN,
-	STYLE_FOREGROUND,
-	STYLE_BACKGROUND,
 	STYLE_BACKGROUND_COLOR,
 	STYLE_PADDING,
-	STYLE_BORDER,
+
+	// Layout
 
 	LAYOUT,
 	LAYOUT_BORDER,
@@ -48,5 +92,5 @@ public enum Constants implements f0xms.elt.core.Constants {
 	LAYOUT_BORDER_RIGHT,
 	LAYOUT_BORDER_BOTTOM,
 	LAYOUT_GRID_COLUMNS,
-	LAYOUT_GAP
+	LAYOUT_GAP,
 }

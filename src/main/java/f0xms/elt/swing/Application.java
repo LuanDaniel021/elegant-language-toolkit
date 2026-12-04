@@ -7,8 +7,6 @@ import java.awt.Dimension;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
-import f0xms.elt.swing.core.Target;
-
 public interface Application {
 
 	public void start(Element frame);
@@ -22,9 +20,7 @@ public interface Application {
 
 		Element frm = window.getFrame();
 
-		Target target = frm.getTarget();
-
-		Object object = target.getRoot();
+		Object object = frm.getRoot();
 
 		JFrame frame = (JFrame) object;
 

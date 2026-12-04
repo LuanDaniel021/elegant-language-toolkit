@@ -7,36 +7,27 @@ import javax.swing.JRadioButton;
 
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
-import f0xms.elt.swing.domain.Style;
 
-final class RadioButton extends Element implements f0xms.elt.core.Adapter
-{
+final class RadioButton extends Element implements f0xms.elt.core.Adapter {
 
 	static final Prototype<JRadioButton> PROTOTYPE = new Prototype<JRadioButton>();
 
 	static {
 
-		PROTOTYPE.put(Style.FONT_NAME, Toolset::jComponentSetFontName);
-		PROTOTYPE.put(Style.FONT_SIZE, Toolset::jComponentSetFontSize);
-		PROTOTYPE.put(Style.FONT_STYLE, Toolset::jComponentSetFontStyle);
-		PROTOTYPE.put(Style.TEXT_COLOR, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
-		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
-		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
-		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
+		Component.setup(PROTOTYPE);
 
 		PROTOTYPE.put(Content.TEXT, RadioButton::setText);
 		PROTOTYPE.put(Content.SELECTED, RadioButton::setSelected);
 	}
-	
+
 	public RadioButton(String value, Consumer<Element> setup) {
 		super(
 			PROTOTYPE, root -> root.set(Content.TEXT, value), setup
-			);
+		);
 	}
 
 	private static void setText(JRadioButton jComponent, Object value) {
-		String val = Toolset.asString(value);
+		String val = Toolset.util.asString(value);
 
 		if (val == null) {
 			jComponent.setText("");
@@ -47,7 +38,7 @@ final class RadioButton extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setSelected(JRadioButton jComponent, Object value) {
-		jComponent.setSelected(Boolean.TRUE.equals(value));
+		jComponent.setSelected((Boolean) value);
 	}
 
 }

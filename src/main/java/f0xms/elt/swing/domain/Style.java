@@ -1,67 +1,66 @@
- 
+
 package f0xms.elt.swing.domain;
 
 import static f0xms.elt.swing.core.Constants.STYLE;
 import static f0xms.elt.swing.core.Constants.STYLE_BACKGROUND;
 import static f0xms.elt.swing.core.Constants.STYLE_BORDER;
+import static f0xms.elt.swing.core.Constants.STYLE_CURSOR;
+import static f0xms.elt.swing.core.Constants.STYLE_FONT;
 import static f0xms.elt.swing.core.Constants.STYLE_FONT_NAME;
 import static f0xms.elt.swing.core.Constants.STYLE_FONT_SIZE;
 import static f0xms.elt.swing.core.Constants.STYLE_FONT_STYLE;
 import static f0xms.elt.swing.core.Constants.STYLE_FONT_WEIGHT;
 import static f0xms.elt.swing.core.Constants.STYLE_FOREGROUND;
-import static f0xms.elt.swing.core.Constants.STYLE_PADDING;
 import static f0xms.elt.swing.core.Constants.STYLE_TEXT_ALIGN;
-import static f0xms.elt.swing.core.Constants.STYLE_TEXT_COLOR;
+
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.Insets;
+
+import javax.swing.border.Border;
+import javax.swing.border.EmptyBorder;
 
 import f0xms.elt.swing.Element;
+import f0xms.elt.swing.Toolset;
 import f0xms.elt.swing.core.Constants;
 import f0xms.elt.swing.core.Domain;
+import f0xms.elt.swing.utils.Appearance;
 import f0xms.elt.swing.utils.Utils;
 
-public class Style extends Domain
-{
+public class Style {
+
 	public static final Constants SET = STYLE,
+		CURSOR = STYLE_CURSOR,
 		TEXT_ALIGN = STYLE_TEXT_ALIGN,
+		FONT = STYLE_FONT,
 		FONT_NAME = STYLE_FONT_NAME,
 		FONT_SIZE = STYLE_FONT_SIZE,
-		TEXT_COLOR = STYLE_TEXT_COLOR,
 		FONT_STYLE = STYLE_FONT_STYLE,
 		FONT_WEIGHT = STYLE_FONT_WEIGHT,
 		FOREGROUND = STYLE_FOREGROUND,
 		BACKGROUND = STYLE_BACKGROUND,
-		PADDING = STYLE_PADDING,
 		BORDER = STYLE_BORDER;
 
 	public static final Constants[] KEYS = {
+		CURSOR,
 		TEXT_ALIGN,
+		FONT,
 		FONT_NAME,
 		FONT_SIZE,
-		TEXT_COLOR,
 		FONT_STYLE,
 		FONT_WEIGHT,
 		FOREGROUND,
 		BACKGROUND,
-		PADDING,
 		BORDER
 	};
 
-	private String type = "default",
-		textAlign,
-		fontName,
-		fontSize,
-		textColor,
-		fontWeight,
-		foreground,
-		background,
-		padding,
-		border;
+	private Appearance appearance = new Appearance();
 	
-	private Integer
-		fontStyle
-	;
+	private Domain domain;
 
-	Style(Element element) {
-		super(element);
+	public Style(Element element) {
+		domain = new Domain( element );
 	}
 
 	public Style() {
@@ -73,43 +72,61 @@ public class Style extends Domain
 	}
 
 	public static Object[] valuesOf(Style style) {
+		Appearance appearance = style.appearance;
 		return new Object[] {
-			style.getTextAlign(),
-			style.getFontName(),
-			style.getFontSize(),
-			style.getTextColor(),
-			style.getFontStyle(),
-			style.getFontWeight(),
-			style.getForeground(),
-			style.getBackground(),
-			style.getPadding(),
-			style.getBorder()
+			appearance.getCursor(),
+			appearance.getTextAlignment(),
+			appearance.getFont(),
+			appearance.getFontName(),
+			appearance.getFontSize(),
+			appearance.getFontStyle(),
+			appearance.getFontWeight(),
+			appearance.getForeground(),
+			appearance.getBackground(),
+			appearance.getBorder()
 		};
 	}
 
+	public Style cursor(Cursor value) {
+		appearance.setCursor(value);
+		domain.handler(CURSOR, value);
+		return this;
+	}
+	
+	public Style cursor(int value) {
+		return cursor( Cursor.getPredefinedCursor(value) );
+	}
+	
 	public Style text_align(String value) {
-		handler(TEXT_ALIGN, value);
-		setTextAlign(value);
+		return text_align(Utils.TEXT_ALIGN.get(value.trim().toLowerCase()));
+	}
+	
+	public Style text_align(Integer value) {
+		appearance.setTextAlignment(value);
+		domain.handler(TEXT_ALIGN, value);
 		return this;
 	}
 
+	public Style font(Font value) {
+		appearance.setFont(value);
+		domain.handler(FONT, value);
+		return this;
+	}
+	
 	public Style font_name(String value) {
-		handler(FONT_NAME, value);
-		setFontName(value);
+		appearance.setFontName(value);
+		domain.handler(FONT_NAME, value);
 		return this;
 	}
 
 	public Style font_size(int value) {
-		String val = Integer.toString(value);
-		handler(FONT_SIZE, val);
-		setFontSize(val);
+		appearance.setFontSize((float) value);
+		domain.handler(FONT_SIZE, (float) value);
 		return this;
 	}
 
 	public Style text_color(String value) {
-		handler(TEXT_COLOR, value);
-		setTextColor(value);
-		return this;
+		return foreground(value);
 	}
 
 	public Style font_style(String value) {
@@ -117,134 +134,57 @@ public class Style extends Domain
 	}
 
 	public Style font_style(Integer value) {
-		handler(FONT_STYLE, value);
-		setFontStyle(value);
+		appearance.setFontStyle(value);
+		domain.handler(FONT_STYLE, value);
 		return this;
 	}
 
 	public Style font_weight(float value) {
-		return font_weight(Float.toString(value));
+		appearance.setFontWeight(value);
+		domain.handler(FONT_WEIGHT, value);
+		return this;
 	}
 
-	public Style font_weight(String value) {
-		handler(FONT_WEIGHT, value);
-		setFontWeight(value);
+	public Style background(Color value) {
+		appearance.setBackground(value);
+		domain.handler(BACKGROUND, value);
 		return this;
 	}
 
 	public Style background(String value) {
-		handler(BACKGROUND, value);
-		setBackground(value);
+		return background(Toolset.util.parseColor(value));
+	}
+
+	public Style foreground(Color value) {
+		appearance.setForeground(value);
+		domain.handler(FOREGROUND, value);
 		return this;
 	}
 
 	public Style foreground(String value) {
-		handler(FOREGROUND, value);
-		setForeground(value);
+		return foreground(Toolset.util.parseColor(value));
+	}
+
+	public Style border(Border value) {
+		domain.handler(BORDER, value);
+		appearance.setBorder(value);
 		return this;
 	}
 
-	public Style padding(int value) {
-		String val = Integer.toString(value);
-		handler(PADDING, val);
-		setPadding(val);
-		return this;
+	public Style border(Insets value) {
+		return border(new EmptyBorder(value));
 	}
 
-	public Style border(String value) {
-		handler(BORDER, value);
-		setBorder(value);
-		return this;
+	public Style border(int t, int l, int b, int r) {
+		return border(new Insets(t, l, b, r));
 	}
 
-	// TODO get/set
-
-	public String getType() {
-		return type;
+	public Style border(int value) {
+		return border(value, value, value, value);
 	}
 
-	public void setType(String type) {
-		this.type = type;
-	}
-
-	public String getTextAlign() {
-		return textAlign;
-	}
-
-	public void setTextAlign(String textAlign) {
-		this.textAlign = textAlign;
-	}
-
-	public String getFontName() {
-		return fontName;
-	}
-
-	public void setFontName(String fontName) {
-		this.fontName = fontName;
-	}
-
-	public String getFontSize() {
-		return fontSize;
-	}
-
-	public void setFontSize(String fontSize) {
-		this.fontSize = fontSize;
-	}
-
-	public String getTextColor() {
-		return textColor;
-	}
-
-	public void setTextColor(String textColor) {
-		this.textColor = textColor;
-	}
-
-	public Integer getFontStyle() {
-		return fontStyle;
-	}
-
-	public void setFontStyle(Integer fontStyle) {
-		this.fontStyle = fontStyle;
-	}
-
-	public String getFontWeight() {
-		return fontWeight;
-	}
-
-	public void setFontWeight(String fontWeight) {
-		this.fontWeight = fontWeight;
-	}
-
-	public String getForeground() {
-		return foreground;
-	}
-
-	public void setForeground(String foreground) {
-		this.foreground = foreground;
-	}
-
-	public String getBackground() {
-		return background;
-	}
-
-	public void setBackground(String background) {
-		this.background = background;
-	}
-
-	public String getPadding() {
-		return padding;
-	}
-
-	public void setPadding(String padding) {
-		this.padding = padding;
-	}
-
-	public String getBorder() {
-		return border;
-	}
-
-	public void setBorder(String border) {
-		this.border = border;
+	public Style border(int tb, int lr) {
+		return border(tb, tb, lr, lr);
 	}
 
 }
