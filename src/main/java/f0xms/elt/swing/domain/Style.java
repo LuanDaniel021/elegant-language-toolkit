@@ -1,4 +1,4 @@
-
+ 
 package f0xms.elt.swing.domain;
 
 import static f0xms.elt.swing.core.Constants.STYLE;
@@ -113,16 +113,12 @@ public class Style extends Domain
 	}
 
 	public Style font_style(String value) {
-		return font_style( Utils.FONT_STYLE.get(value.trim().toLowerCase()) );
+		return font_style(Utils.FONT_STYLE.get(value.trim().toLowerCase()));
 	}
 
 	public Style font_style(Integer value) {
-		if ( handler( FONT_STYLE, value ) == null ) {
-			setFontStyle(fontStyle | value);	
-		}
-		else {
-			setFontStyle((Integer) element.get(FONT_STYLE));
-		}
+		handler(FONT_STYLE, value);
+		setFontStyle(value);
 		return this;
 	}
 
