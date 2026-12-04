@@ -117,17 +117,12 @@ public class Style extends Domain
 	}
 
 	public Style font_style(Integer value) {
-		
-		if ( value == null ) {
-			value = 0;
+		if ( handler( FONT_STYLE, value ) == null ) {
+			setFontStyle(fontStyle | value);	
 		}
-		
-		if ( fontStyle == null ) {
-			fontStyle = 0;
+		else {
+			setFontStyle((Integer) element.get(FONT_STYLE));
 		}
-		
-		handler(FONT_STYLE, value);
-		setFontStyle(fontStyle | value);
 		return this;
 	}
 

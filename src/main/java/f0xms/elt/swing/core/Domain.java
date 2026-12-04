@@ -6,7 +6,7 @@ import f0xms.elt.swing.Element;
 public class Domain implements f0xms.elt.core.Domain
 {
 
-	private final Element element;
+	protected final Element element;
 
 	public Domain(Element element) {
 		this.element = element;
@@ -16,8 +16,9 @@ public class Domain implements f0xms.elt.core.Domain
 	protected <T> T handler(Constants key, Object value) {
 		if (element != null) {
 			element.set(key, value);
+			return (T) this;
 		}
-		return (T) this;
+		return null;
 	}
 
 }
