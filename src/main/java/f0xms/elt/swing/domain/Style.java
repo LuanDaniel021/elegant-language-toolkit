@@ -119,7 +119,7 @@ public class Style extends Domain {
 			val = "";
 		}
 
-		val = value.trim().toLowerCase();
+		val = val.trim().toLowerCase();
 
 		String cur = fontStyle;
 
