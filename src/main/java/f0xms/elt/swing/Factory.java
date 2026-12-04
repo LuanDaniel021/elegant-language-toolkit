@@ -159,20 +159,20 @@ public final class Factory {
 		return TextArea("", null);
 	}
 
-	public static Element CheckBox(String text, Consumer<Element> setup) {
-		return Element(() -> new CheckBox(text, setup));
+	public static Element CheckBox(String value, Consumer<Element> setup) {
+		return Element(() -> new CheckBox(value, setup));
 	}
 
-	public static Element CheckBox(String text) {
-		return CheckBox(text, null);
+	public static Element CheckBox(String value) {
+		return CheckBox(value, null);
 	}
 
-	public static Element RadioButton(String text, Consumer<Element> setup) {
-		return Element(() -> new RadioButton(text, setup));
+	public static Element RadioButton(String value, Consumer<Element> setup) {
+		return Element(() -> new RadioButton(value, setup));
 	}
 
-	public static Element RadioButton(String text) {
-		return RadioButton(text, null);
+	public static Element RadioButton(String value) {
+		return RadioButton(value, null);
 	}
 
 	public static Element ComboBox(Object[] items, Consumer<Element> setup) {
@@ -203,11 +203,11 @@ public final class Factory {
 		return Element(() -> new Spinner());
 	}
 
-	public static Element Menu(String text, Object... labels) {
+	public static Element Menu(String value, Object... labels) {
 		throw new UnsupportedOperationException("Menu is not implemented yet.");
 	}
 
-	public static Element MenuItem(String text) {
+	public static Element MenuItem(String value) {
 		throw new UnsupportedOperationException("MenuItem is not implemented yet.");
 	}
 

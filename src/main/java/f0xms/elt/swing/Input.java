@@ -38,10 +38,7 @@ public final class Input extends Element implements f0xms.elt.core.Adapter
 				root.set(Style.FONT_STYLE, "PLAIN");
 				root.set(Content.TEXT, value);
 				root.set(Content.PLACEHOLDER, null);
-				if (setup != null) {
-					setup.accept(root);
-				}
-			}
+			}, setup
 		);
 		
 		

@@ -26,13 +26,10 @@ final class CheckBox extends Element implements f0xms.elt.core.Adapter
 		PROTOTYPE.put(Content.SELECTED, (component, value) -> component.setSelected(Boolean.TRUE.equals(value)));
 	}
 	
-	public CheckBox(String text, Consumer<Element> setup) {
-		super( PROTOTYPE,root -> {
-			root.set(Content.TEXT, text);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		} );
+	public CheckBox(String value, Consumer<Element> setup) {
+		super(
+			PROTOTYPE, root -> root.set(Content.TEXT, value), setup
+		);
 	}
 
 	private static void setText(JCheckBox jComponent, Object value) {

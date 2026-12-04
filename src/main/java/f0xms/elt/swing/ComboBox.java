@@ -29,12 +29,9 @@ final class ComboBox extends Element implements f0xms.elt.core.Adapter
 	}
 	
 	public ComboBox(Object[] items, Consumer<Element> setup) {
-		super( PROTOTYPE,root -> {
-			root.set(Content.ITEMS, items);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		} );
+		super(
+			PROTOTYPE, root -> root.set(Content.ITEMS, items), setup
+		);
 	}
 
 	private static void setItems(JComboBox<Object> combo, Object value) {

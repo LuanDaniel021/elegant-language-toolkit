@@ -17,8 +17,7 @@ import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Constants;
 import f0xms.elt.swing.core.Domain;
 
-public class Style extends Domain
-{
+public class Style extends Domain {
 	public static final Constants SET = STYLE,
 		TEXT_ALIGN = STYLE_TEXT_ALIGN,
 		FONT_NAME = STYLE_FONT_NAME,
@@ -109,19 +108,41 @@ public class Style extends Domain
 	}
 
 	public Style font_style(int value) {
-		return font_style( Integer.toString(value) );
+		return font_style(Integer.toString(value));
 	}
-	
+
 	public Style font_style(String value) {
-		handler(FONT_STYLE, value);
-		setFontStyle(value);
+
+		String val = value;
+
+		if (val == null) {
+			val = "";
+		}
+
+		val = value.trim().toLowerCase();
+
+		String cur = fontStyle;
+
+		if (!val.isEmpty() && cur != null) {
+
+			if (val.equals("italic") && cur.equals("bold")) {
+				val = "italic-bold";
+			}
+			else if (val.equals("bold") && cur.equals("italic")) {
+				val = "italic-bold";
+			}
+
+		}
+
+		handler(FONT_STYLE, val);
+		setFontStyle(val);
 		return this;
 	}
 
 	public Style font_weight(float value) {
-		return font_weight( Float.toString(value) );
+		return font_weight(Float.toString(value));
 	}
-	
+
 	public Style font_weight(String value) {
 		handler(FONT_WEIGHT, value);
 		setFontWeight(value);

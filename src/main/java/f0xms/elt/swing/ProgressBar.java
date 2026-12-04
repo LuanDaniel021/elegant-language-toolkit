@@ -30,14 +30,13 @@ final class ProgressBar extends Element implements f0xms.elt.core.Adapter
 	}
 	
 	public ProgressBar(int minimum, int maximum, int value, Consumer<Element> setup) {
-		super( PROTOTYPE, root -> {
-			root.set(Content.MINIMUM, minimum);
-			root.set(Content.MAXIMUM, maximum);
-			root.set(Content.VALUE, value);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		});
+		super( PROTOTYPE,
+			root -> {
+				root.set(Content.MINIMUM, minimum);
+				root.set(Content.MAXIMUM, maximum);
+				root.set(Content.VALUE, value);
+			}, setup
+		);
 	}
 
 	private static void setMinimum(JProgressBar jComponent, Object value) {

@@ -29,13 +29,10 @@ final class RadioButton extends Element implements f0xms.elt.core.Adapter
 		PROTOTYPE.put(Content.SELECTED, RadioButton::setSelected);
 	}
 	
-	public RadioButton(String text, Consumer<Element> setup) {
-		super( PROTOTYPE, root -> {
-			root.set(Content.TEXT, text);
-			if (setup != null) {
-				setup.accept(root);
-			}
-		} );
+	public RadioButton(String value, Consumer<Element> setup) {
+		super(
+			PROTOTYPE, root -> root.set(Content.TEXT, value), setup
+			);
 	}
 
 	private static void setText(JRadioButton jComponent, Object value) {

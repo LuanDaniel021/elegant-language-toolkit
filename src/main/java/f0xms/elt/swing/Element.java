@@ -1,6 +1,8 @@
 
 package f0xms.elt.swing;
 
+
+import static f0xms.elt.swing.core.Constants.ELEMENT;
 import static f0xms.elt.swing.core.Constants.ELEMENT_CLASS;
 import static f0xms.elt.swing.core.Constants.ELEMENT_ID;
 import static f0xms.elt.swing.core.Constants.ELEMENT_TYPE;
@@ -12,10 +14,10 @@ import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.core.Target;
 
-public class Element implements f0xms.elt.core.Element
-{
+public class Element implements f0xms.elt.core.Element {
 
-	public static final Constants ID = ELEMENT_ID,
+	public static final Constants SET = ELEMENT,
+		ID = ELEMENT_ID,
 		TYPE = ELEMENT_TYPE,
 		CLASS = ELEMENT_CLASS;
 
@@ -23,25 +25,25 @@ public class Element implements f0xms.elt.core.Element
 
 	private final Prototype<?> prototype;
 
-	public Element(Prototype<?> prototype) {
-		
+	@SafeVarargs
+	public Element(Prototype<?> prototype, Consumer<Element>... setups) {
+
 		if (prototype == null) {
 			throw new IllegalArgumentException("Prototype cannot be null.");
 		}
-		
+
 		this.target = new Target();
+
 		this.prototype = prototype;
+		
 		Toolset.make(this);
-	}
-	
-	public Element(Prototype<?> prototype, Consumer<Element> setup) {
 		
-		this( prototype );
-		
-		if (setup != null) {
-			setup.accept(this);
+		for ( Consumer<Element> setup : setups ) {
+			if ( setup != null ) {
+				setup.accept(this);
+			}
 		}
-		
+	
 	}
 
 	@Override

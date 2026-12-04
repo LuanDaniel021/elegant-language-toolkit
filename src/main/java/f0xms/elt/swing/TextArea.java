@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 
 import javax.swing.JTextArea;
 
+import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.domain.Content;
 import f0xms.elt.swing.domain.Style;
@@ -22,26 +23,38 @@ final class TextArea extends Element implements f0xms.elt.core.Adapter
 		PROTOTYPE.put(Style.FOREGROUND, Toolset::jComponentSetTextColor);
 		PROTOTYPE.put(Style.BACKGROUND, Toolset::jComponentSetBackground);
 		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
-		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
 
-		PROTOTYPE.put(Content.VALUE, TextArea::setValue);
+		PROTOTYPE.put(Style.SET, TextArea::setStyle);
+
+		PROTOTYPE.put(Content.TEXT, TextArea::setText);
 	}
-	
+
 	public TextArea(String value, Consumer<Element> setup) {
-		super( PROTOTYPE,root -> {
-			root.set(Content.VALUE, value);
-			if (setup != null)
-				setup.accept(root);
-		} );
+		super(
+			PROTOTYPE, root -> root.set(Content.TEXT, value), setup
+		);
 	}
 
-	public static void setValue(JTextArea jComponent, Object value) {
+	public static void setText(JTextArea jComponent, Object value) {
 		String val = Toolset.asString(value);
 		if (val != null) {
 			jComponent.setText(val);
 		}
 		else {
 			jComponent.setText("");
+		}
+	}
+
+	private static void setStyle(JTextArea jComponent, Object value) {
+		String[] values = Style.valuesOf((Style) value);
+		for (int idx = 0; idx < Style.KEYS.length; idx++) {
+			Constants key = Style.KEYS[idx];
+			if (PROTOTYPE.get(key) != null) {
+				String val = values[idx];
+				if (val != null)
+					PROTOTYPE.get(key)
+						.accept(jComponent, val);
+			}
 		}
 	}
 }

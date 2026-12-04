@@ -36,10 +36,8 @@ final class Label extends Element implements f0xms.elt.core.Adapter
 			root -> {
 				root.set(Style.FONT_STYLE, "PLAIN");
 				root.set(Content.TEXT, value);
-				if (setup != null) {
-					setup.accept(root);
-				}
-			}
+			},
+			setup
 		);
 	}
 

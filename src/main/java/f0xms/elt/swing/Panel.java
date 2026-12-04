@@ -42,20 +42,9 @@ final class Panel extends Element implements f0xms.elt.core.Adapter
 				}
 
 				root.set(Content.CHILDREN, children);
-
-				if (setup != null) {
-					setup.accept(root);
-				}
-			}
+			},
+			setup
 		);
-	}
-
-	public Panel(Consumer<Element> setup) {
-		this(setup, new Element[0]);
-	}
-
-	public Panel(Element... elements) {
-		this(root -> {}, elements);
 	}
 
 	@SuppressWarnings("unchecked")

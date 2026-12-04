@@ -196,7 +196,7 @@ final class Toolset {
 		Integer val = Font.PLAIN;
 
 		if (value != null) {
-			switch (value.trim().toLowerCase()) {
+			switch (value) {
 				case "":
 				case "plain":
 					break;
@@ -205,6 +205,9 @@ final class Toolset {
 					break;
 				case "italic":
 					val = Font.ITALIC;
+					break;
+				case "italic-bold":
+					val = 3 ;
 					break;
 				default:
 					val = Integer.parseInt(value);

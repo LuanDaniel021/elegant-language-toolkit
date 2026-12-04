@@ -25,21 +25,16 @@ final class Password extends Element implements f0xms.elt.core.Adapter
 		PROTOTYPE.put(Style.PADDING, Toolset::jComponentSetBorder);
 		PROTOTYPE.put(Style.TEXT_ALIGN, Toolset::jComponentSetTextAlign);
 
-		PROTOTYPE.put(Content.VALUE, Password::setValue);
+		PROTOTYPE.put(Content.TEXT, Password::setText);
 	}
 	
 	public Password(String value, Consumer<Element> setup) {
-		super( PROTOTYPE, 
-			root -> {
-				root.set(Content.VALUE, value);
-				if (setup != null) {
-					setup.accept(root);
-				}
-			}
+		super(
+			PROTOTYPE, root -> root.set(Content.TEXT, value), setup
 		);
 	}
 
-	private static void setValue(JPasswordField jComponent, Object value) {
+	private static void setText(JPasswordField jComponent, Object value) {
 		String val = Toolset.asString(value);
 
 		if (val != null) {

@@ -34,15 +34,11 @@ final class Button extends Element implements f0xms.elt.core.Adapter
 	}
 	
 	public Button(String value, Consumer<Element> setup) {
-		super( PROTOTYPE,
-			root -> {
-				root.set(Style.FONT_STYLE, "PLAIN");
-				root.set(Content.TEXT, value);
-				if (setup != null) {
-					setup.accept(root);
-				}
-			}
+		super(
+			PROTOTYPE, root -> root.set(Content.TEXT, value), setup
 		);
+		Style.to(this)
+			.font_style( 0 );
 	}
 
 	private static void setText(JButton jComponent, Object value) {
