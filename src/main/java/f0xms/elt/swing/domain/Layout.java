@@ -1,4 +1,4 @@
-
+ 
 package f0xms.elt.swing.domain;
 
 import f0xms.elt.swing.Element;
@@ -76,35 +76,35 @@ public class Layout extends Domain {
 	}
 
 	public Layout spacing(int value) {
-		return handler(SPACING, Integer.toString(value));
+		return handler(SPACING, value);
 	}
 
-	public Layout border_top(String value) {
+	public Layout border_top(int value) {
 		return handler(BORDER_TOP, value);
 	}
 
-	public Layout border_left(String value) {
+	public Layout border_left(int value) {
 		return handler(BORDER_LEFT, value);
 	}
 
-	public Layout border_center(String value) {
+	public Layout border_center(int value) {
 		return handler(BORDER_CENTER, value);
 	}
 
-	public Layout border_right(String value) {
+	public Layout border_right(int value) {
 		return handler(BORDER_RIGHT, value);
 	}
 
-	public Layout border_bottom(String value) {
+	public Layout border_bottom(int value) {
 		return handler(BORDER_BOTTOM, value);
 	}
 
 	public Layout grid_columns(int value) {
-		return handler(GRID_COLUMNS, Integer.toString(value));
+		return handler(GRID_COLUMNS, value);
 	}
 
 	public Layout gap(int value) {
-		return handler(GAP, Integer.toString(value));
+		return handler(GAP, value);
 	}
 	
 	// TODO get/set
