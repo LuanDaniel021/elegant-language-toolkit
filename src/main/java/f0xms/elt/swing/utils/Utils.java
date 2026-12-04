@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class Utils {
 
-	public static Map<String,Integer> FONT_STYLE = new HashMap<>();
+	public static final Map<String,Integer> FONT_STYLE = new HashMap<>();
 	
 	static {
 		FONT_STYLE.put("plain", Font.PLAIN);
