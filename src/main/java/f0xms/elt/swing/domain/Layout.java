@@ -79,24 +79,24 @@ public class Layout extends Domain {
 		return handler(SPACING, Integer.toString(value));
 	}
 
-	public Layout border_top(int value) {
-		return handler(BORDER_TOP, Integer.toString(value));
+	public Layout border_top(String value) {
+		return handler(BORDER_TOP, value);
 	}
 
-	public Layout border_left(int value) {
-		return handler(BORDER_LEFT, Integer.toString(value));
+	public Layout border_left(String value) {
+		return handler(BORDER_LEFT, value);
 	}
 
-	public Layout border_center(int value) {
-		return handler(BORDER_CENTER, Integer.toString(value));
+	public Layout border_center(String value) {
+		return handler(BORDER_CENTER, value);
 	}
 
-	public Layout border_right(int value) {
-		return handler(BORDER_RIGHT, Integer.toString(value));
+	public Layout border_right(String value) {
+		return handler(BORDER_RIGHT, value);
 	}
 
-	public Layout border_bottom(int value) {
-		return handler(BORDER_BOTTOM, Integer.toString(value));
+	public Layout border_bottom(String value) {
+		return handler(BORDER_BOTTOM, value);
 	}
 
 	public Layout grid_columns(int value) {
