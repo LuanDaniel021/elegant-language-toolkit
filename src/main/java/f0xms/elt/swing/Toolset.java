@@ -188,52 +188,7 @@ final class Toolset {
 	}
 
 	static void jComponentSetFontStyle(JComponent jComponent, Object value) {
-		jComponentSetFontStyle(jComponent, asString(value));
-	}
-
-	static void jComponentSetFontStyle(JComponent jComponent, String value) {
-		Font font = jComponent.getFont();
-
-		int cur = font.getStyle();
-
-		String val = value;
-
-		if (val == null) {
-			val = "";
-		}
-
-		val = val.trim().toLowerCase();
-
-		if (val.isEmpty()) {
-			val = "plain";
-		}
-
-		if (!val.equals("plain") && cur != 0) {
-			boolean ib = val.equals("italic") && cur == Font.BOLD;
-			boolean bi = val.equals("bold") && cur == Font.ITALIC;
-			val = ib || bi ? "italic-bold" : val;
-		}
-
-		int flags = Font.PLAIN;
-
-		switch (val) {
-			case "plain":
-				break;
-			case "bold":
-				flags = Font.BOLD;
-				break;
-			case "italic":
-				flags = Font.ITALIC;
-				break;
-			case "italic-bold":
-				flags = Font.ITALIC + Font.BOLD;
-				break;
-			default:
-				flags = Integer.parseInt(val);
-				break;
-		}
-
-		jComponentSetFontStyle(jComponent, flags);
+		jComponentSetFontStyle(jComponent, (int) asInteger(value));
 	}
 
 	static void jComponentSetFontStyle(JComponent jComponent, int value) {
@@ -318,7 +273,7 @@ final class Toolset {
 
 		}
 
-		return null;
+		return 0;
 	}
 
 	static Color parseColor(String value) {

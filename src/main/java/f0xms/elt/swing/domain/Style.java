@@ -16,6 +16,7 @@ import static f0xms.elt.swing.core.Constants.STYLE_TEXT_COLOR;
 import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Constants;
 import f0xms.elt.swing.core.Domain;
+import f0xms.elt.swing.utils.Utils;
 
 public class Style extends Domain
 {
@@ -49,12 +50,15 @@ public class Style extends Domain
 		fontName,
 		fontSize,
 		textColor,
-		fontStyle,
 		fontWeight,
 		foreground,
 		background,
 		padding,
 		border;
+	
+	private Integer
+		fontStyle
+	;
 
 	Style(Element element) {
 		super(element);
@@ -68,8 +72,8 @@ public class Style extends Domain
 		return new Style(element);
 	}
 
-	public static String[] valuesOf(Style style) {
-		return new String[] {
+	public static Object[] valuesOf(Style style) {
+		return new Object[] {
 			style.getTextAlign(),
 			style.getFontName(),
 			style.getFontSize(),
@@ -108,30 +112,22 @@ public class Style extends Domain
 		return this;
 	}
 
-	public Style font_style(int value) {
-		return font_style(Integer.toString(value));
+	public Style font_style(String value) {
+		return font_style( Utils.FONT_STYLE.get(value.trim().toLowerCase()) );
 	}
 
-	public Style font_style(String value) {
-
-		String cur = fontStyle;
+	public Style font_style(Integer value) {
 		
-		String val = value;
-		
-		if (val != null && cur != null) {
-
-			val = val.trim().toLowerCase();
-
-			boolean ib = val.equals("italic") && cur.equals("bold");
-			
-			boolean bi = val.equals("bold") && cur.equals("italic");
-
-			val = ib || bi ? "italic-bold" : val;
-
+		if ( value == null ) {
+			value = 0;
 		}
-
-		handler(FONT_STYLE, val);
-		setFontStyle(val);
+		
+		if ( fontStyle == null ) {
+			fontStyle = 0;
+		}
+		
+		handler(FONT_STYLE, value);
+		setFontStyle(fontStyle | value);
 		return this;
 	}
 
@@ -212,11 +208,11 @@ public class Style extends Domain
 		this.textColor = textColor;
 	}
 
-	public String getFontStyle() {
+	public Integer getFontStyle() {
 		return fontStyle;
 	}
 
-	public void setFontStyle(String fontStyle) {
+	public void setFontStyle(Integer fontStyle) {
 		this.fontStyle = fontStyle;
 	}
 

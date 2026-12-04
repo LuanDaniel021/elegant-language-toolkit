@@ -46,11 +46,11 @@ final class TextArea extends Element implements f0xms.elt.core.Adapter
 	}
 
 	private static void setStyle(JTextArea jComponent, Object value) {
-		String[] values = Style.valuesOf((Style) value);
+		Object[] values = Style.valuesOf((Style) value);
 		for (int idx = 0; idx < Style.KEYS.length; idx++) {
 			Constants key = Style.KEYS[idx];
 			if (PROTOTYPE.get(key) != null) {
-				String val = values[idx];
+				Object val = values[idx];
 				if (val != null)
 					PROTOTYPE.get(key)
 						.accept(jComponent, val);
