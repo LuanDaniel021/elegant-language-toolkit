@@ -1,7 +1,7 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.core.Constants.DIMENSIONS;
+import static f0xms.elt.swing.core.Constants.DIMENSION;
 import static f0xms.elt.swing.core.Constants.DIMENSIONS_BOUNDS;
 import static f0xms.elt.swing.core.Constants.DIMENSIONS_LOCATION;
 import static f0xms.elt.swing.core.Constants.DIMENSIONS_MAXIMUM_SIZE;
@@ -18,7 +18,7 @@ import f0xms.elt.swing.core.utils.Dimensions;
 
 public class Dimension implements f0xms.elt.core.Fluent {
 
-	public static Constants SET = DIMENSIONS,
+	public static Constants SET = DIMENSION,
 		BOUNDS = DIMENSIONS_BOUNDS,
 		LOCATION = DIMENSIONS_LOCATION,
 		SIZE = DIMENSIONS_SIZE,

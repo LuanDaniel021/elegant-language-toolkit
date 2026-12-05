@@ -26,7 +26,7 @@ public enum Constants implements f0xms.elt.core.Constants {
 
 	// Dimensions
 
-	DIMENSIONS,
+	DIMENSION,
 	DIMENSIONS_BOUNDS, 			// : RECTANGLE
 	DIMENSIONS_LOCATION, 		// : POINT
 	DIMENSIONS_SIZE, 			// : DIMENSION

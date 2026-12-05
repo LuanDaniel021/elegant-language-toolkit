@@ -5,20 +5,20 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 
+import static f0xms.elt.swing.core.Constants.*;
+
 import f0xms.elt.core.Constants;
 import f0xms.elt.core.Fluent;
-import f0xms.elt.swing.Dimension;
-import f0xms.elt.swing.Layout;
-import f0xms.elt.swing.Style;
 
 public class Prototype<T> implements f0xms.elt.core.Prototype<T> {
 
 	private final Map<Constants, BiConsumer<T, Object>> handlers = new HashMap<>();
 
 	public Prototype() {
-		handlers.put(Dimension.SET, this::setter);
-		handlers.put(Layout.SET, this::setter);
-		handlers.put(Style.SET, this::setter);
+		handlers.put(DIMENSION, this::setter);
+		handlers.put(LAYOUT, this::setter);
+		handlers.put(STYLE, this::setter);
+		handlers.put(STATE, this::setter);
 	}
 
 	@Override
