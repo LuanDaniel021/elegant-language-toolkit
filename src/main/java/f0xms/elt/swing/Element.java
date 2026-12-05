@@ -30,9 +30,9 @@ public class Element implements f0xms.elt.core.Element, f0xms.elt.core.Target {
 	@SafeVarargs
 	public Element(Prototype<?> prototype, Consumer<Element>... setups) {
 
-//		if (prototype == null) {
-//			throw new IllegalArgumentException("Prototype cannot be null.");
-//		}
+		//		if (prototype == null) {
+		//			throw new IllegalArgumentException("Prototype cannot be null.");
+		//		}
 
 		Supplier<?> supplier = Toolset.getSwingComponent(prototype);
 

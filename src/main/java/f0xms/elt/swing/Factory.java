@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 import javax.swing.SwingUtilities;
 
 import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.core.Toolset;
 import f0xms.elt.swing.core.adapters.Bottom;
 import f0xms.elt.swing.core.adapters.Button;
 import f0xms.elt.swing.core.adapters.Center;
@@ -36,24 +37,25 @@ import f0xms.elt.swing.core.adapters.Column;
 
 public final class Factory {
 
-	public static final Prototype<?> EMPTY = null,
-		FRAME = Frame.PROTOTYPE,
-		PANEL = Panel.PROTOTYPE,
-		LABEL = Label.PROTOTYPE,
-		INPUT = Input.PROTOTYPE,
-		BUTTON = Button.PROTOTYPE,
-		PASSWORD = Password.PROTOTYPE,
-		TEXT_AREA = TextArea.PROTOTYPE,
-		CHECK_BOX = CheckBox.PROTOTYPE,
-		RADIO_BUTTON = RadioButton.PROTOTYPE,
-		COMBO_BOX = ComboBox.PROTOTYPE,
-		SLIDER = Slider.PROTOTYPE,
-		PROGRESS_BAR = ProgressBar.PROTOTYPE,
-		SPINNER = Spinner.PROTOTYPE,
-		COLUMN = null,
-		MENU = null,
-		MENU_ITEM = null,
-		SEPARATOR = null;
+	public static final Prototype<?> EMPTY = Toolset.EMPTY,
+		FRAME = Toolset.FRAME,
+		PANEL = Toolset.PANEL,
+		LABEL = Toolset.LABEL,
+		INPUT = Toolset.INPUT,
+		BUTTON = Toolset.BUTTON,
+		PASSWORD = Toolset.PASSWORD,
+		TEXT_AREA = Toolset.TEXT_AREA,
+		CHECK_BOX = Toolset.CHECK_BOX,
+		RADIO_BUTTON = Toolset.RADIO_BUTTON,
+		COMBO_BOX = Toolset.COMBO_BOX,
+		SLIDER = Toolset.SLIDER,
+		PROGRESS_BAR = Toolset.PROGRESS_BAR,
+		SPINNER = Toolset.SPINNER,
+		COLUMN = Toolset.COLUMN,
+		ROW = Toolset.ROW,
+		MENU = Toolset.MENU,
+		MENU_ITEM = Toolset.MENU_ITEM,
+		SEPARATOR = Toolset.SEPARATOR;
 
 	private Factory() {
 	}
@@ -150,7 +152,7 @@ public final class Factory {
 		});
 	}
 
-	public static Element Panel(Class<? extends LayoutManager> layout, Consumer<Element> setup, Element... elements) {
+	public static Element Panel(LayoutManager layout, Consumer<Element> setup, Element... elements) {
 		return Element(() -> new Panel(layout, setup, elements));
 	}
 
@@ -163,7 +165,7 @@ public final class Factory {
 	}
 
 	public static Element BorderPanel(Consumer<Element> setup, Element... elements) {
-		return Panel(BorderLayout.class, setup, elements);
+		return Panel(new BorderLayout(), setup, elements);
 	}
 
 	public static Element BorderPanel(Consumer<Element> setup) {
@@ -176,7 +178,7 @@ public final class Factory {
 	}
 
 	public static Element GridPanel(Consumer<Element> setup, Element... elements) {
-		return Panel(GridLayout.class, setup, elements);
+		return Panel(new GridLayout(), setup, elements);
 	}
 
 	public static Element GridPanel(Consumer<Element> setup) {
@@ -189,7 +191,7 @@ public final class Factory {
 	}
 
 	public static Element FlowPanel(Consumer<Element> setup, Element... elements) {
-		return Panel(FlowLayout.class, setup, elements);
+		return Panel(new FlowLayout(), setup, elements);
 	}
 
 	public static Element FlowPanel(Consumer<Element> setup) {
@@ -289,9 +291,9 @@ public final class Factory {
 	public static Element Column(Row... elements) {
 		return Element(() -> null);
 	}
-	
+
 	public static Element Column(Element... elements) {
-		return Element(() -> new Column(elements) );
+		return Element(() -> new Column(elements));
 	}
 
 	public static Element Row(Element... elements) {
@@ -321,7 +323,7 @@ public final class Factory {
 	public static Element Center(Element element) {
 		return Center(null, element);
 	}
-	
+
 	public static Element Right(Consumer<Element> setup, Element element) {
 		return Element(() -> new Right(setup, element));
 	}
@@ -329,7 +331,7 @@ public final class Factory {
 	public static Element Right(Element element) {
 		return Right(null, element);
 	}
-	
+
 	public static Element Bottom(Consumer<Element> setup, Element element) {
 		return Element(() -> new Bottom(setup, element));
 	}
