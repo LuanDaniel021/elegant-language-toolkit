@@ -44,7 +44,7 @@ public final class Toolset {
 		COMPONENTS.put(Factory.SLIDER, JSlider::new);
 		COMPONENTS.put(Factory.PROGRESS_BAR, JProgressBar::new);
 		COMPONENTS.put(Factory.SPINNER, Spinner::make);
-		
+
 		INTEGER_CONSTANTS.put("plain", Font.PLAIN);
 		INTEGER_CONSTANTS.put("bold", Font.BOLD);
 		INTEGER_CONSTANTS.put("italic", Font.ITALIC);
@@ -58,14 +58,14 @@ public final class Toolset {
 	private Toolset() {
 	}
 
-	public static Integer getSwingConstant( String key ) {
+	public static Integer getSwingConstant(String key) {
 		return INTEGER_CONSTANTS.get(key.trim().toLowerCase());
 	}
-	
-	public static Integer getFontConstant( String key ) {
+
+	public static Integer getFontConstant(String key) {
 		return getSwingConstant(key);
 	}
-	
+
 	@SuppressWarnings("unchecked")
 	public static <T> T make(Element element) {
 		if (element == null) {

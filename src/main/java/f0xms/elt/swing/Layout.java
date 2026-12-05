@@ -9,11 +9,10 @@ import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_RIGHT;
 import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_TOP;
 import static f0xms.elt.swing.core.Constants.LAYOUT_GAP;
 import static f0xms.elt.swing.core.Constants.LAYOUT_GRID_COLUMNS;
-import static f0xms.elt.swing.core.Constants.LAYOUT_SPACING;
 import static f0xms.elt.swing.core.Constants.LAYOUT_MANAGER;
+import static f0xms.elt.swing.core.Constants.LAYOUT_SPACING;
 
 import f0xms.elt.swing.core.Constants;
-import f0xms.elt.swing.core.Fluent;
 
 public class Layout implements f0xms.elt.core.Fluent {
 
@@ -48,10 +47,10 @@ public class Layout implements f0xms.elt.core.Fluent {
 		gridColumns,
 		gap;
 
-	Fluent fluent;
+	Element element;
 
 	public Layout(Element element) {
-		fluent = new Fluent(element);
+		this.element = element;
 	}
 
 	public Layout() {
@@ -82,42 +81,42 @@ public class Layout implements f0xms.elt.core.Fluent {
 	}
 
 	public Layout spacing(int value) {
-		fluent.handler(SPACING, value);
+		apply(SPACING, value);
 		return this;
 	}
 
 	public Layout border_top(int value) {
-		fluent.handler(BORDER_TOP, value);
+		apply(BORDER_TOP, value);
 		return this;
 	}
 
 	public Layout border_left(int value) {
-		fluent.handler(BORDER_LEFT, value);
+		apply(BORDER_LEFT, value);
 		return this;
 	}
 
 	public Layout border_center(int value) {
-		fluent.handler(BORDER_CENTER, value);
+		apply(BORDER_CENTER, value);
 		return this;
 	}
 
 	public Layout border_right(int value) {
-		fluent.handler(BORDER_RIGHT, value);
+		apply(BORDER_RIGHT, value);
 		return this;
 	}
 
 	public Layout border_bottom(int value) {
-		fluent.handler(BORDER_BOTTOM, value);
+		apply(BORDER_BOTTOM, value);
 		return this;
 	}
 
 	public Layout grid_columns(int value) {
-		fluent.handler(GRID_COLUMNS, value);
+		apply(GRID_COLUMNS, value);
 		return this;
 	}
 
 	public Layout gap(int value) {
-		fluent.handler(GAP, value);
+		apply(GAP, value);
 		return this;
 	}
 
@@ -185,6 +184,11 @@ public class Layout implements f0xms.elt.core.Fluent {
 
 	public void setGap(Integer gap) {
 		this.gap = gap;
+	}
+
+	@Override
+	public Element getElement() {
+		return element;
 	}
 
 }

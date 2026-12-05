@@ -13,7 +13,6 @@ import java.awt.Point;
 import java.awt.Rectangle;
 
 import f0xms.elt.swing.core.Constants;
-import f0xms.elt.swing.core.Fluent;
 import f0xms.elt.swing.core.utils.Dimensions;
 
 public class Dimension implements f0xms.elt.core.Fluent {
@@ -37,10 +36,10 @@ public class Dimension implements f0xms.elt.core.Fluent {
 
 	Dimensions dimensions = new Dimensions();
 
-	Fluent fluent;
+	Element element;
 
 	Dimension(Element element) {
-		fluent = new Fluent(element);
+		this.element = element;
 	}
 
 	public Dimension() {
@@ -70,19 +69,19 @@ public class Dimension implements f0xms.elt.core.Fluent {
 
 	public Dimension bounds(Rectangle value) {
 		dimensions.setBounds(value);
-		fluent.handler(BOUNDS, value);
+		apply(BOUNDS, value);
 		return this;
 	}
 
 	public Dimension location(Point value) {
 		dimensions.setLocation(value);
-		fluent.handler(LOCATION, value);
+		apply(LOCATION, value);
 		return this;
 	}
 
 	public Dimension size(java.awt.Dimension value) {
 		dimensions.setSize(value);
-		fluent.handler(SIZE, value);
+		apply(SIZE, value);
 		return this;
 	}
 
@@ -92,7 +91,7 @@ public class Dimension implements f0xms.elt.core.Fluent {
 
 	public Dimension minimum_size(java.awt.Dimension value) {
 		dimensions.setMinimumSize(value);
-		fluent.handler(MINIMUM_SIZE, value);
+		apply(MINIMUM_SIZE, value);
 		return this;
 	}
 
@@ -102,7 +101,7 @@ public class Dimension implements f0xms.elt.core.Fluent {
 
 	public Dimension preferred_size(java.awt.Dimension value) {
 		dimensions.setPreferredSize(value);
-		fluent.handler(PREFERRED_SIZE, value);
+		apply(PREFERRED_SIZE, value);
 		return this;
 	}
 
@@ -112,12 +111,17 @@ public class Dimension implements f0xms.elt.core.Fluent {
 
 	public Dimension maximum_size(java.awt.Dimension value) {
 		dimensions.setMaximumSize(value);
-		fluent.handler(MAXIMUM_SIZE, value);
+		apply(MAXIMUM_SIZE, value);
 		return this;
 	}
 
 	public Dimension maximum_size(int w, int h) {
 		return maximum_size(new java.awt.Dimension(w, h));
+	}
+
+	@Override
+	public f0xms.elt.core.Element getElement() {
+		return element;
 	}
 
 }

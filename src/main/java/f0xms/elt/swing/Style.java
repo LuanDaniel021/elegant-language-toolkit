@@ -22,7 +22,6 @@ import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 
 import f0xms.elt.swing.core.Constants;
-import f0xms.elt.swing.core.Fluent;
 import f0xms.elt.swing.core.Toolset;
 import f0xms.elt.swing.core.utils.Appearance;
 
@@ -55,10 +54,10 @@ public class Style implements f0xms.elt.core.Fluent {
 
 	private Appearance appearance = new Appearance();
 
-	private Fluent fluent;
+	private Element element;
 
 	public Style(Element element) {
-		fluent = new Fluent(element);
+		this.element = element;
 	}
 
 	public Style() {
@@ -92,7 +91,7 @@ public class Style implements f0xms.elt.core.Fluent {
 
 	public Style cursor(Cursor value) {
 		appearance.setCursor(value);
-		fluent.handler(CURSOR, value);
+		apply(CURSOR, value);
 		return this;
 	}
 
@@ -106,25 +105,25 @@ public class Style implements f0xms.elt.core.Fluent {
 
 	public Style text_align(Integer value) {
 		appearance.setTextAlignment(value);
-		fluent.handler(TEXT_ALIGN, value);
+		apply(TEXT_ALIGN, value);
 		return this;
 	}
 
 	public Style font(Font value) {
 		appearance.setFont(value);
-		fluent.handler(FONT, value);
+		apply(FONT, value);
 		return this;
 	}
 
 	public Style font_name(String value) {
 		appearance.setFontName(value);
-		fluent.handler(FONT_NAME, value);
+		apply(FONT_NAME, value);
 		return this;
 	}
 
 	public Style font_size(int value) {
 		appearance.setFontSize((float) value);
-		fluent.handler(FONT_SIZE, (float) value);
+		apply(FONT_SIZE, (float) value);
 		return this;
 	}
 
@@ -138,19 +137,19 @@ public class Style implements f0xms.elt.core.Fluent {
 
 	public Style font_style(int value) {
 		appearance.setFontStyle(value);
-		fluent.handler(FONT_STYLE, value);
+		apply(FONT_STYLE, value);
 		return this;
 	}
 
 	public Style font_weight(float value) {
 		appearance.setFontWeight(value);
-		fluent.handler(FONT_WEIGHT, value);
+		apply(FONT_WEIGHT, value);
 		return this;
 	}
 
 	public Style background(Color value) {
 		appearance.setBackground(value);
-		fluent.handler(BACKGROUND, value);
+		apply(BACKGROUND, value);
 		return this;
 	}
 
@@ -160,7 +159,7 @@ public class Style implements f0xms.elt.core.Fluent {
 
 	public Style foreground(Color value) {
 		appearance.setForeground(value);
-		fluent.handler(FOREGROUND, value);
+		apply(FOREGROUND, value);
 		return this;
 	}
 
@@ -169,8 +168,8 @@ public class Style implements f0xms.elt.core.Fluent {
 	}
 
 	public Style border(Border value) {
-		fluent.handler(BORDER, value);
 		appearance.setBorder(value);
+		apply(BORDER, value);
 		return this;
 	}
 
@@ -190,4 +189,8 @@ public class Style implements f0xms.elt.core.Fluent {
 		return border(tb, lr, tb, lr);
 	}
 
+	@Override
+	public Element getElement() {
+		return element;
+	}
 }

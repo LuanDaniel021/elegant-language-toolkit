@@ -1,12 +1,23 @@
 
 package f0xms.elt.swing;
 
+import static f0xms.elt.swing.core.Constants.CONTENT;
+import static f0xms.elt.swing.core.Constants.CONTENT_CHILD;
+import static f0xms.elt.swing.core.Constants.CONTENT_CHILDREN;
+import static f0xms.elt.swing.core.Constants.CONTENT_ITEMS;
+import static f0xms.elt.swing.core.Constants.CONTENT_MAXIMUM;
+import static f0xms.elt.swing.core.Constants.CONTENT_MINIMUM;
+import static f0xms.elt.swing.core.Constants.CONTENT_PLACEHOLDER;
+import static f0xms.elt.swing.core.Constants.CONTENT_ROOT;
+import static f0xms.elt.swing.core.Constants.CONTENT_SELECTED;
+import static f0xms.elt.swing.core.Constants.CONTENT_SRC;
+import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
+import static f0xms.elt.swing.core.Constants.CONTENT_VALUE;
+
+import f0xms.elt.core.Fluent;
 import f0xms.elt.swing.core.Constants;
-import f0xms.elt.swing.core.Fluent;
 
-import static f0xms.elt.swing.core.Constants.*;
-
-public class Content extends Fluent {
+public class Content implements Fluent {
 
 	public static final Constants SET = CONTENT,
 		ROOT = CONTENT_ROOT,
@@ -48,8 +59,10 @@ public class Content extends Fluent {
 		minimum,
 		maximum;
 
-	Content(Element element) {
-		super(element);
+	private Element element;
+
+	public Content(Element element) {
+		this.element = element;
 	}
 
 	public Content() {
@@ -77,15 +90,18 @@ public class Content extends Fluent {
 	}
 
 	public Content src(String value) {
-		return handler(SRC, value);
+		apply(SRC, value);
+		return this;
 	}
 
 	public Content text(String value) {
-		return handler(TEXT, value);
+		apply(TEXT, value);
+		return this;
 	}
 
 	public Content placeholder(String value) {
-		return handler(PLACEHOLDER, value);
+		apply(PLACEHOLDER, value);
+		return this;
 	}
 
 	// TODO get/set
@@ -184,6 +200,23 @@ public class Content extends Fluent {
 
 	public void setMaximum(Object maximum) {
 		this.maximum = maximum;
+	}
+
+	@Override
+	public Object[] getValues() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public f0xms.elt.core.Constants[] getKeys() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Element getElement() {
+		return element;
 	}
 
 }
