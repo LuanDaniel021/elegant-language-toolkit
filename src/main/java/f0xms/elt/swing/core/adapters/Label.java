@@ -1,18 +1,18 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core.adapters;
 
 import java.util.function.Consumer;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-import javax.swing.SwingConstants;
 
+import f0xms.elt.swing.Content;
+import f0xms.elt.swing.Element;
+import f0xms.elt.swing.Style;
 import f0xms.elt.swing.core.Prototype;
-import f0xms.elt.swing.domain.Content;
-import f0xms.elt.swing.domain.Style;
 
-final class Label extends Element implements f0xms.elt.core.Adapter {
-
+public final class Label extends Element implements f0xms.elt.core.Adapter
+{
 	public static final Prototype<JLabel> PROTOTYPE = new Prototype<JLabel>();
 
 	static {
@@ -41,11 +41,11 @@ final class Label extends Element implements f0xms.elt.core.Adapter {
 
 	private static void setIcon(JLabel jComponent, Object value) {
 		ImageIcon val = null;
-		
+
 		if (value instanceof ImageIcon) {
 			val = (ImageIcon) value;
 		}
-		
+
 		if (value instanceof String) {
 			val = new ImageIcon((String) value);
 		}
@@ -54,24 +54,7 @@ final class Label extends Element implements f0xms.elt.core.Adapter {
 	}
 
 	static void jLabelSetTextAlign(JLabel jComponent, Object value) {
-		String val = (String) value;
-
-		String align = val.toLowerCase();
-		int horizontal;
-		if ("left".equals(align)) {
-			horizontal = SwingConstants.LEFT;
-		}
-		else if ("center".equals(align)) {
-			horizontal = SwingConstants.CENTER;
-		}
-		else if ("right".equals(align)) {
-			horizontal = SwingConstants.RIGHT;
-		}
-		else {
-			throw new IllegalArgumentException("Unsupported text alignment: " + value);
-		}
-
-		jComponent.setHorizontalAlignment(horizontal);
+		jComponent.setHorizontalAlignment((Integer) value);
 	}
 
 }

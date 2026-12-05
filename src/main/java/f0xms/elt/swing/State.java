@@ -1,5 +1,5 @@
 
-package f0xms.elt.swing.domain;
+package f0xms.elt.swing;
 
 import static f0xms.elt.swing.core.Constants.STATE;
 import static f0xms.elt.swing.core.Constants.STATE_AUTOSCROLLS;
@@ -9,12 +9,12 @@ import static f0xms.elt.swing.core.Constants.STATE_FOCUSABLE;
 import static f0xms.elt.swing.core.Constants.STATE_OPAQUE;
 import static f0xms.elt.swing.core.Constants.STATE_VISIBLE;
 
-import f0xms.elt.swing.Element;
+import f0xms.elt.core.Element;
 import f0xms.elt.swing.core.Constants;
-import f0xms.elt.swing.core.Domain;
-import f0xms.elt.swing.utils.States;
+import f0xms.elt.swing.core.Fluent;
+import f0xms.elt.swing.core.utils.States;
 
-public class State extends Domain {
+public class State implements f0xms.elt.core.Fluent {
 
 	public static final Constants SET = STATE,
 		ENABLED = STATE_ENABLED,
@@ -35,20 +35,22 @@ public class State extends Domain {
 
 	private States states = new States();
 
+	Fluent fluent;
+
 	public State(Element element) {
-		super(element);
+		fluent = new Fluent(element);
 	}
 
 	public State() {
-		super(null);
+		this(null);
 	}
 
 	public static State to(Element element) {
 		return new State(element);
 	}
 
-	public static Object[] valuesOf(State state) {
-		States states = state.states;
+	@Override
+	public Object[] getValues() {
 		return new Object[] {
 			states.getEnabled(),
 			states.getVisible(),
@@ -59,39 +61,44 @@ public class State extends Domain {
 		};
 	}
 
+	@Override
+	public Constants[] getKeys() {
+		return KEYS;
+	}
+
 	public State enabled(boolean value) {
 		states.setEnabled(value);
-		handler(ENABLED, value);
+		fluent.handler(ENABLED, value);
 		return this;
 	}
 
 	public State visible(boolean value) {
 		states.setVisible(value);
-		handler(VISIBLE, value);
+		fluent.handler(VISIBLE, value);
 		return this;
 	}
 
 	public State FOCUSABLE(boolean value) {
 		states.setFocusable(value);
-		handler(FOCUSABLE, value);
+		fluent.handler(FOCUSABLE, value);
 		return this;
 	}
 
 	public State opaque(boolean value) {
 		states.setOpaque(value);
-		handler(OPAQUE, value);
+		fluent.handler(OPAQUE, value);
 		return this;
 	}
 
 	public State double_buffered(boolean value) {
 		states.setDoubleBuffered(value);
-		handler(DOUBLE_BUFFERED, value);
+		fluent.handler(DOUBLE_BUFFERED, value);
 		return this;
 	}
 
-	public State AUTOSCROLLS(boolean value) {
+	public State autoscrolls(boolean value) {
 		states.setAutoscrolls(value);
-		handler(AUTOSCROLLS, value);
+		fluent.handler(AUTOSCROLLS, value);
 		return this;
 	}
 

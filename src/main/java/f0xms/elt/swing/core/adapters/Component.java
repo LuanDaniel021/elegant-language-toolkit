@@ -1,5 +1,5 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core.adapters;
 
 import java.awt.Color;
 import java.awt.Cursor;
@@ -19,7 +19,7 @@ import f0xms.elt.swing.core.Prototype;
 
 import static f0xms.elt.swing.core.Constants.*;
 
-public class Component {
+public class Component implements f0xms.elt.core.Adapter {
 
 	public static void setup(Prototype<? extends JComponent> prototype) {
 		prototype.put(ELEMENT_NAME, Component::jComponentSetName);
@@ -47,8 +47,6 @@ public class Component {
 		prototype.put(DIMENSIONS_PREFERRED_SIZE, Component::jComponentSetPreferedSize);
 		prototype.put(DIMENSIONS_MAXIMUM_SIZE, Component::jComponentSetMaximunSize);
 		prototype.put(DIMENSIONS_MINIMUM_SIZE, Component::jComponentSetMinimunSize);
-
-		prototype.put(LAYOUT, Component::jComponentSetLayout);
 
 		prototype.put(TOOLTIP_TEXT, Component::jComponentSetTooltipText);
 

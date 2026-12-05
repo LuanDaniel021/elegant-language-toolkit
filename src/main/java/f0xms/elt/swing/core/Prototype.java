@@ -6,19 +6,22 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 
 import f0xms.elt.core.Constants;
-import f0xms.elt.swing.domain.Style;
+import f0xms.elt.core.Fluent;
+import f0xms.elt.swing.Dimension;
+import f0xms.elt.swing.Layout;
+import f0xms.elt.swing.Style;
 
-public class Prototype<T> {
+public class Prototype<T> implements f0xms.elt.core.Prototype<T> {
 
-	private final Map<Constants, BiConsumer<T, Object>> handlers;
+	private final Map<Constants, BiConsumer<T, Object>> handlers = new HashMap<>();
 
 	public Prototype() {
-		this.handlers = new HashMap<>();
-
-		handlers.put(Style.SET, this::setStyle);
-
+		handlers.put(Dimension.SET, this::setter);
+		handlers.put(Layout.SET, this::setter);
+		handlers.put(Style.SET, this::setter);
 	}
 
+	@Override
 	public void put(Constants key, BiConsumer<T, Object> value) {
 		if (key == null || value == null) {
 			throw new IllegalArgumentException("Key and handler cannot be null.");
@@ -26,17 +29,19 @@ public class Prototype<T> {
 		this.handlers.put(key, value);
 	}
 
+	@Override
 	public BiConsumer<T, Object> get(Constants key) {
 		return this.handlers.get(key);
 	}
 
-	private void setStyle(T jComponent, Object value) {
+	private void setter(T jComponent, Object value) {
+		Fluent fluent = (Fluent) value;
 
-		Object[] values = Style.valuesOf((Style) value);
+		Object[] values = fluent.getValues();
 
-		for (int idx = 0; idx < Style.KEYS.length; idx++) {
+		for (int idx = 0; idx < fluent.getKeys().length; idx++) {
 
-			Constants key = Style.KEYS[idx];
+			Constants key = fluent.getKeys()[idx];
 
 			if (get(key) != null) {
 

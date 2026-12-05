@@ -1,5 +1,5 @@
 
-package f0xms.elt.swing.utils;
+package f0xms.elt.swing.core.utils;
 
 public class Alignment {
 

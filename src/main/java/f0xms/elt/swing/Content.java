@@ -1,13 +1,12 @@
 
-package f0xms.elt.swing.domain;
+package f0xms.elt.swing;
 
-import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Constants;
-import f0xms.elt.swing.core.Domain;
+import f0xms.elt.swing.core.Fluent;
 
 import static f0xms.elt.swing.core.Constants.*;
 
-public class Content extends Domain {
+public class Content extends Fluent {
 
 	public static final Constants SET = CONTENT,
 		ROOT = CONTENT_ROOT,

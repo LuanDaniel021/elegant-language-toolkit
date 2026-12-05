@@ -1,5 +1,5 @@
 
-package f0xms.elt.swing.domain;
+package f0xms.elt.swing;
 
 import static f0xms.elt.swing.core.Constants.STYLE;
 import static f0xms.elt.swing.core.Constants.STYLE_BACKGROUND;
@@ -21,14 +21,12 @@ import java.awt.Insets;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 
-import f0xms.elt.swing.Element;
-import f0xms.elt.swing.Toolset;
 import f0xms.elt.swing.core.Constants;
-import f0xms.elt.swing.core.Domain;
-import f0xms.elt.swing.utils.Appearance;
-import f0xms.elt.swing.utils.Utils;
+import f0xms.elt.swing.core.Fluent;
+import f0xms.elt.swing.core.Toolset;
+import f0xms.elt.swing.core.utils.Appearance;
 
-public class Style {
+public class Style implements f0xms.elt.core.Fluent {
 
 	public static final Constants SET = STYLE,
 		CURSOR = STYLE_CURSOR,
@@ -56,11 +54,11 @@ public class Style {
 	};
 
 	private Appearance appearance = new Appearance();
-	
-	private Domain domain;
+
+	private Fluent fluent;
 
 	public Style(Element element) {
-		domain = new Domain( element );
+		fluent = new Fluent(element);
 	}
 
 	public Style() {
@@ -71,8 +69,8 @@ public class Style {
 		return new Style(element);
 	}
 
-	public static Object[] valuesOf(Style style) {
-		Appearance appearance = style.appearance;
+	@Override
+	public Object[] getValues() {
 		return new Object[] {
 			appearance.getCursor(),
 			appearance.getTextAlignment(),
@@ -87,41 +85,46 @@ public class Style {
 		};
 	}
 
+	@Override
+	public Constants[] getKeys() {
+		return KEYS;
+	}
+
 	public Style cursor(Cursor value) {
 		appearance.setCursor(value);
-		domain.handler(CURSOR, value);
+		fluent.handler(CURSOR, value);
 		return this;
 	}
-	
+
 	public Style cursor(int value) {
-		return cursor( Cursor.getPredefinedCursor(value) );
+		return cursor(Cursor.getPredefinedCursor(value));
 	}
-	
+
 	public Style text_align(String value) {
-		return text_align(Utils.TEXT_ALIGN.get(value.trim().toLowerCase()));
+		return text_align(Toolset.getSwingConstant(value));
 	}
-	
+
 	public Style text_align(Integer value) {
 		appearance.setTextAlignment(value);
-		domain.handler(TEXT_ALIGN, value);
+		fluent.handler(TEXT_ALIGN, value);
 		return this;
 	}
 
 	public Style font(Font value) {
 		appearance.setFont(value);
-		domain.handler(FONT, value);
+		fluent.handler(FONT, value);
 		return this;
 	}
-	
+
 	public Style font_name(String value) {
 		appearance.setFontName(value);
-		domain.handler(FONT_NAME, value);
+		fluent.handler(FONT_NAME, value);
 		return this;
 	}
 
 	public Style font_size(int value) {
 		appearance.setFontSize((float) value);
-		domain.handler(FONT_SIZE, (float) value);
+		fluent.handler(FONT_SIZE, (float) value);
 		return this;
 	}
 
@@ -130,43 +133,43 @@ public class Style {
 	}
 
 	public Style font_style(String value) {
-		return font_style(Utils.FONT_STYLE.get(value.trim().toLowerCase()));
+		return font_style(Toolset.getSwingConstant(value));
 	}
 
-	public Style font_style(Integer value) {
+	public Style font_style(int value) {
 		appearance.setFontStyle(value);
-		domain.handler(FONT_STYLE, value);
+		fluent.handler(FONT_STYLE, value);
 		return this;
 	}
 
 	public Style font_weight(float value) {
 		appearance.setFontWeight(value);
-		domain.handler(FONT_WEIGHT, value);
+		fluent.handler(FONT_WEIGHT, value);
 		return this;
 	}
 
 	public Style background(Color value) {
 		appearance.setBackground(value);
-		domain.handler(BACKGROUND, value);
+		fluent.handler(BACKGROUND, value);
 		return this;
 	}
 
 	public Style background(String value) {
-		return background(Toolset.util.parseColor(value));
+		return background(Toolset.getColor(value));
 	}
 
 	public Style foreground(Color value) {
 		appearance.setForeground(value);
-		domain.handler(FOREGROUND, value);
+		fluent.handler(FOREGROUND, value);
 		return this;
 	}
 
 	public Style foreground(String value) {
-		return foreground(Toolset.util.parseColor(value));
+		return foreground(Toolset.getColor(value));
 	}
 
 	public Style border(Border value) {
-		domain.handler(BORDER, value);
+		fluent.handler(BORDER, value);
 		appearance.setBorder(value);
 		return this;
 	}
@@ -184,7 +187,7 @@ public class Style {
 	}
 
 	public Style border(int tb, int lr) {
-		return border(tb, tb, lr, lr);
+		return border(tb, lr, tb, lr);
 	}
 
 }

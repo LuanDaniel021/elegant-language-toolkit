@@ -82,9 +82,7 @@ public enum Constants implements f0xms.elt.core.Constants {
 	// Layout
 
 	LAYOUT,
-	LAYOUT_BORDER,
-	LAYOUT_GRID,
-	LAYOUT_FLOW,
+	LAYOUT_MANAGER,
 	LAYOUT_SPACING,
 	LAYOUT_BORDER_TOP,
 	LAYOUT_BORDER_LEFT,

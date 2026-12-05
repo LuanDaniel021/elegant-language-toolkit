@@ -1,17 +1,17 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core.adapters;
 
 import java.awt.Color;
 import java.awt.Graphics;
 import java.util.function.Consumer;
 
 import javax.swing.JTextField;
-import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
+import f0xms.elt.swing.Content;
+import f0xms.elt.swing.Element;
+import f0xms.elt.swing.Style;
 import f0xms.elt.swing.core.Prototype;
-import f0xms.elt.swing.domain.Content;
-import f0xms.elt.swing.domain.Style;
 
 public final class Input extends Element implements f0xms.elt.core.Adapter {
 
@@ -40,7 +40,7 @@ public final class Input extends Element implements f0xms.elt.core.Adapter {
 	}
 
 	private static void setText(PlaceholderField jComponent, Object value) {
-		jComponent.setText((String)value);
+		jComponent.setText((String) value);
 	}
 
 	private static void setPlaceholder(PlaceholderField field, Object value) {
@@ -76,24 +76,7 @@ public final class Input extends Element implements f0xms.elt.core.Adapter {
 	}
 
 	private static void jTextFieldtSetTextAlign(JTextField jComponent, Object value) {
-		String val = (String) value;
-
-		String align = val.toLowerCase();
-		int horizontal;
-		if ("left".equals(align)) {
-			horizontal = SwingConstants.LEFT;
-		}
-		else if ("center".equals(align)) {
-			horizontal = SwingConstants.CENTER;
-		}
-		else if ("right".equals(align)) {
-			horizontal = SwingConstants.RIGHT;
-		}
-		else {
-			throw new IllegalArgumentException("Unsupported text alignment: " + value);
-		}
-
-		jComponent.setHorizontalAlignment(horizontal);
+		jComponent.setHorizontalAlignment((Integer) value);
 	}
 
 }

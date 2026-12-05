@@ -1,6 +1,10 @@
 
 package f0xms.elt.swing;
 
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.LayoutManager;
 import java.lang.reflect.InvocationTargetException;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
@@ -9,6 +13,19 @@ import java.util.function.Supplier;
 import javax.swing.SwingUtilities;
 
 import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.core.adapters.Button;
+import f0xms.elt.swing.core.adapters.CheckBox;
+import f0xms.elt.swing.core.adapters.ComboBox;
+import f0xms.elt.swing.core.adapters.Frame;
+import f0xms.elt.swing.core.adapters.Input;
+import f0xms.elt.swing.core.adapters.Label;
+import f0xms.elt.swing.core.adapters.Panel;
+import f0xms.elt.swing.core.adapters.Password;
+import f0xms.elt.swing.core.adapters.ProgressBar;
+import f0xms.elt.swing.core.adapters.RadioButton;
+import f0xms.elt.swing.core.adapters.Slider;
+import f0xms.elt.swing.core.adapters.Spinner;
+import f0xms.elt.swing.core.adapters.TextArea;
 
 public final class Factory {
 
@@ -35,7 +52,7 @@ public final class Factory {
 
 	public static Element Element(Supplier<Element> sup) {
 		if (SwingUtilities.isEventDispatchThread()) {
-			return create(sup);
+			return sup.get();
 		}
 
 		AtomicReference<Element> result = new AtomicReference<Element>();
@@ -45,7 +62,7 @@ public final class Factory {
 		try {
 			SwingUtilities.invokeAndWait(() -> {
 				try {
-					result.set(create(sup));
+					result.set(sup.get());
 				}
 				catch (RuntimeException exception) {
 					failure.set(exception);
@@ -65,10 +82,6 @@ public final class Factory {
 		}
 
 		return result.get();
-	}
-
-	private static Element create(Supplier<Element> sup) {
-		return sup.get();
 	}
 
 	public static Element Frame() {
@@ -122,12 +135,55 @@ public final class Factory {
 		});
 	}
 
+	public static Element Panel(LayoutManager layout, Consumer<Element> setup, Element... elements) {
+		return Element(() -> new Panel(layout, setup, elements));
+	}
+
 	public static Element Panel(Consumer<Element> setup, Element... elements) {
-		return Element(() -> new Panel(setup, elements));
+		return FlowPanel(setup, elements);
 	}
 
 	public static Element Panel(Consumer<Element> setup) {
 		return Panel(setup, new Element[0]);
+	}
+
+	public static Element BorderPanel(Consumer<Element> setup, Element... elements) {
+		return Panel(new BorderLayout(), setup, elements);
+	}
+
+	public static Element BorderPanel(Consumer<Element> setup) {
+		return BorderPanel(setup, new Element[0]);
+	}
+
+	public static Element BorderPanel(Element... elements) {
+		return BorderPanel(root -> {
+		}, elements);
+	}
+
+	public static Element GridPanel(Consumer<Element> setup, Element... elements) {
+		return Panel(new GridLayout(), setup, elements);
+	}
+
+	public static Element GridPanel(Consumer<Element> setup) {
+		return GridPanel(setup, new Element[0]);
+	}
+
+	public static Element GridPanel(Element... elements) {
+		return GridPanel(root -> {
+		}, elements);
+	}
+
+	public static Element FlowPanel(Consumer<Element> setup, Element... elements) {
+		return Panel(new FlowLayout(), setup, elements);
+	}
+
+	public static Element FlowPanel(Consumer<Element> setup) {
+		return FlowPanel(setup, new Element[0]);
+	}
+
+	public static Element FlowPanel(Element... elements) {
+		return FlowPanel(root -> {
+		}, elements);
 	}
 
 	public static Element Panel(Element... elements) {

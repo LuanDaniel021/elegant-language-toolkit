@@ -1,16 +1,17 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core.adapters;
 
 import java.util.function.Consumer;
 
 import javax.swing.JTextArea;
 
+import f0xms.elt.swing.Content;
+import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
-import f0xms.elt.swing.domain.Content;
 
-final class TextArea extends Element implements f0xms.elt.core.Adapter {
+public final class TextArea extends Element implements f0xms.elt.core.Adapter {
 
-	static final Prototype<JTextArea> PROTOTYPE = new Prototype<JTextArea>();
+	public static final Prototype<JTextArea> PROTOTYPE = new Prototype<JTextArea>();
 
 	static {
 
@@ -26,13 +27,7 @@ final class TextArea extends Element implements f0xms.elt.core.Adapter {
 	}
 
 	public static void setText(JTextArea jComponent, Object value) {
-		String val = Toolset.util.asString(value);
-		if (val != null) {
-			jComponent.setText(val);
-		}
-		else {
-			jComponent.setText("");
-		}
+		jComponent.setText(value == null ? "" : (String) value);
 	}
 
 }

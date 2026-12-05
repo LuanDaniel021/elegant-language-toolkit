@@ -1,6 +1,8 @@
 
 package f0xms.elt.core;
 
-public interface Target<T> {
+public interface Target {
+
+	Object getRoot();
 
 }

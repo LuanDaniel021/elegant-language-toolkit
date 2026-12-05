@@ -1,15 +1,16 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core.adapters;
 
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
+import f0xms.elt.swing.Content;
+import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
-import f0xms.elt.swing.domain.Content;
 
 public final class Spinner extends Element implements f0xms.elt.core.Adapter {
 
-	static final Prototype<JSpinner> PROTOTYPE = new Prototype<JSpinner>();
+	public static final Prototype<JSpinner> PROTOTYPE = new Prototype<JSpinner>();
 
 	static {
 

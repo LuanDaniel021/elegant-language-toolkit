@@ -1,5 +1,5 @@
 
-package f0xms.elt.swing.domain;
+package f0xms.elt.swing;
 
 import static f0xms.elt.swing.core.Constants.LAYOUT;
 import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_BOTTOM;
@@ -10,18 +10,15 @@ import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER_TOP;
 import static f0xms.elt.swing.core.Constants.LAYOUT_GAP;
 import static f0xms.elt.swing.core.Constants.LAYOUT_GRID_COLUMNS;
 import static f0xms.elt.swing.core.Constants.LAYOUT_SPACING;
+import static f0xms.elt.swing.core.Constants.LAYOUT_MANAGER;
 
-import java.awt.LayoutManager;
-
-import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Constants;
-import f0xms.elt.swing.core.Domain;
+import f0xms.elt.swing.core.Fluent;
 
-public class Layout extends Domain {
-
-	public LayoutManager layout;
+public class Layout implements f0xms.elt.core.Fluent {
 
 	public static final Constants SET = LAYOUT,
+		MANAGER = LAYOUT_MANAGER,
 		SPACING = LAYOUT_SPACING,
 		BORDER_TOP = LAYOUT_BORDER_TOP,
 		BORDER_LEFT = LAYOUT_BORDER_LEFT,
@@ -51,8 +48,10 @@ public class Layout extends Domain {
 		gridColumns,
 		gap;
 
+	Fluent fluent;
+
 	public Layout(Element element) {
-		super(element);
+		fluent = new Fluent(element);
 	}
 
 	public Layout() {
@@ -63,49 +62,63 @@ public class Layout extends Domain {
 		return new Layout(element);
 	}
 
-	public static Object[] valuesOf(Layout layout) {
+	@Override
+	public Object[] getValues() {
 		return new Object[] {
-			layout.getSpacing(),
-			layout.getBorderTop(),
-			layout.getBorderLeft(),
-			layout.getBorderCenter(),
-			layout.getBorderRight(),
-			layout.getBorderBottom(),
-			layout.getGridColumns(),
-			layout.getGap(),
+			getSpacing(),
+			getBorderTop(),
+			getBorderLeft(),
+			getBorderCenter(),
+			getBorderRight(),
+			getBorderBottom(),
+			getGridColumns(),
+			getGap(),
 		};
 	}
 
+	@Override
+	public Constants[] getKeys() {
+		return KEYS;
+	}
+
 	public Layout spacing(int value) {
-		return handler(SPACING, value);
+		fluent.handler(SPACING, value);
+		return this;
 	}
 
 	public Layout border_top(int value) {
-		return handler(BORDER_TOP, value);
+		fluent.handler(BORDER_TOP, value);
+		return this;
 	}
 
 	public Layout border_left(int value) {
-		return handler(BORDER_LEFT, value);
+		fluent.handler(BORDER_LEFT, value);
+		return this;
 	}
 
 	public Layout border_center(int value) {
-		return handler(BORDER_CENTER, value);
+		fluent.handler(BORDER_CENTER, value);
+		return this;
 	}
 
 	public Layout border_right(int value) {
-		return handler(BORDER_RIGHT, value);
+		fluent.handler(BORDER_RIGHT, value);
+		return this;
 	}
 
 	public Layout border_bottom(int value) {
-		return handler(BORDER_BOTTOM, value);
+		fluent.handler(BORDER_BOTTOM, value);
+		return this;
 	}
 
 	public Layout grid_columns(int value) {
-		return handler(GRID_COLUMNS, value);
+		fluent.handler(GRID_COLUMNS, value);
+		return this;
 	}
 
 	public Layout gap(int value) {
-		return handler(GAP, value);
+		fluent.handler(GAP, value);
+		return this;
 	}
 
 	// TODO get/set

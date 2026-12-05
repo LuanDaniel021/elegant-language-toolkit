@@ -1,13 +1,14 @@
 
 package f0xms.elt.swing.core;
 
-import f0xms.elt.swing.Element;
+import f0xms.elt.core.Constants;
+import f0xms.elt.core.Element;
 
-public class Domain implements f0xms.elt.core.Domain {
+public class Fluent {
 
 	protected final Element element;
 
-	public Domain(Element element) {
+	public Fluent(Element element) {
 		this.element = element;
 	}
 

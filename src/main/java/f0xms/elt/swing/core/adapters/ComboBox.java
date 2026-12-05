@@ -1,16 +1,17 @@
 
-package f0xms.elt.swing;
+package f0xms.elt.swing.core.adapters;
 
 import java.util.function.Consumer;
 
 import javax.swing.JComboBox;
 
+import f0xms.elt.swing.Content;
+import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
-import f0xms.elt.swing.domain.Content;
 
-final class ComboBox extends Element implements f0xms.elt.core.Adapter {
+public final class ComboBox extends Element implements f0xms.elt.core.Adapter {
 
-	static final Prototype<JComboBox<Object>> PROTOTYPE = new Prototype<JComboBox<Object>>();
+	public static final Prototype<JComboBox<Object>> PROTOTYPE = new Prototype<JComboBox<Object>>();
 
 	static {
 		Component.setup(PROTOTYPE);

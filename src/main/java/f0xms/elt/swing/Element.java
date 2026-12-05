@@ -12,9 +12,10 @@ import java.util.function.Consumer;
 
 import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.core.Toolset;
 
-public class Element implements f0xms.elt.core.Element
-{
+public class Element implements f0xms.elt.core.Element, f0xms.elt.core.Target {
+
 	public static final Constants SET = ELEMENT,
 		ID = ELEMENT_ID,
 		TYPE = ELEMENT_TYPE,
@@ -60,6 +61,7 @@ public class Element implements f0xms.elt.core.Element
 		return prototype;
 	}
 
+	@Override
 	public Object getRoot() {
 		return root;
 	}
