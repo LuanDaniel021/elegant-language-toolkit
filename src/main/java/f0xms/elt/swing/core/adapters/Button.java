@@ -8,29 +8,24 @@ import javax.swing.JButton;
 
 import f0xms.elt.swing.Content;
 import f0xms.elt.swing.Element;
-import f0xms.elt.swing.Style;
 import f0xms.elt.swing.core.Prototype;
+
+import static f0xms.elt.swing.core.Constants.*;
 
 public final class Button extends Element implements f0xms.elt.core.Adapter {
 
-	public static final Prototype<JButton> PROTOTYPE = new Prototype<JButton>();
+	public static final Prototype<JButton> PROTOTYPE = Component.setup(new Prototype<JButton>());
 
 	static {
-
-		Component.setup(PROTOTYPE);
-
-		PROTOTYPE.put(Style.TEXT_ALIGN, Button::jButtonSetTextAlign);
-
+		PROTOTYPE.put(STYLE_TEXT_ALIGN, Button::jButtonSetTextAlign);
 		PROTOTYPE.put(Content.TEXT, Button::setText);
-
 	}
 
 	public Button(String value, Consumer<Element> setup) {
 		super(
 			PROTOTYPE, root -> {
-				root.set(Style.FONT_STYLE, Font.PLAIN);
-				Style.to(root)
-					.font_style(0);
+				root.set(STYLE_FONT_STYLE, Font.PLAIN);
+				root.set(Content.TEXT, value);
 			}, setup
 		);
 
