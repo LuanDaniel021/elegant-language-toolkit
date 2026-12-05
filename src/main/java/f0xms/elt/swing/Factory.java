@@ -3,6 +3,7 @@ package f0xms.elt.swing;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.lang.reflect.InvocationTargetException;
@@ -18,6 +19,7 @@ import f0xms.elt.swing.core.adapters.Bottom;
 import f0xms.elt.swing.core.adapters.Button;
 import f0xms.elt.swing.core.adapters.Center;
 import f0xms.elt.swing.core.adapters.CheckBox;
+import f0xms.elt.swing.core.adapters.Column;
 import f0xms.elt.swing.core.adapters.ComboBox;
 import f0xms.elt.swing.core.adapters.Frame;
 import f0xms.elt.swing.core.adapters.Input;
@@ -33,7 +35,6 @@ import f0xms.elt.swing.core.adapters.Slider;
 import f0xms.elt.swing.core.adapters.Spinner;
 import f0xms.elt.swing.core.adapters.TextArea;
 import f0xms.elt.swing.core.adapters.Top;
-import f0xms.elt.swing.core.adapters.Column;
 
 public final class Factory {
 
@@ -163,6 +164,10 @@ public final class Factory {
 	public static Element Panel(Consumer<Element> setup) {
 		return Panel(setup, new Element[0]);
 	}
+	
+	public static Element Panel(Element... elements) {
+		return Panel(null, elements);
+	}
 
 	public static Element BorderPanel(Consumer<Element> setup, Element... elements) {
 		return Panel(new BorderLayout(), setup, elements);
@@ -173,8 +178,7 @@ public final class Factory {
 	}
 
 	public static Element BorderPanel(Element... elements) {
-		return BorderPanel(root -> {
-		}, elements);
+		return BorderPanel(null, elements);
 	}
 
 	public static Element GridPanel(Consumer<Element> setup, Element... elements) {
@@ -186,8 +190,19 @@ public final class Factory {
 	}
 
 	public static Element GridPanel(Element... elements) {
-		return GridPanel(root -> {
-		}, elements);
+		return GridPanel(null, elements);
+	}
+	
+	public static Element GridBagLayout(Consumer<Element> setup, Element... elements) {
+		return Panel(new GridBagLayout(), setup, elements);
+	}
+
+	public static Element GridBagLayout(Consumer<Element> setup) {
+		return GridBagLayout(setup, new Element[0]);
+	}
+
+	public static Element GridBagLayout(Element... elements) {
+		return GridBagLayout(null, elements);
 	}
 
 	public static Element FlowPanel(Consumer<Element> setup, Element... elements) {
@@ -199,13 +214,7 @@ public final class Factory {
 	}
 
 	public static Element FlowPanel(Element... elements) {
-		return FlowPanel(root -> {
-		}, elements);
-	}
-
-	public static Element Panel(Element... elements) {
-		return Panel(root -> {
-		}, elements);
+		return FlowPanel(null, elements);
 	}
 
 	public static Element Password(String value, Consumer<Element> setup) {
