@@ -10,7 +10,6 @@ import java.util.function.Supplier;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -20,18 +19,18 @@ import javax.swing.JSlider;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 
-import f0xms.elt.swing.Element;
 import f0xms.elt.swing.Factory;
 import f0xms.elt.swing.core.adapters.Input;
 import f0xms.elt.swing.core.adapters.Spinner;
 
 public final class Toolset {
 
-	private static final Map<Prototype<?>, Supplier<JComponent>> COMPONENTS = new HashMap<>();
+	public static final Map<Prototype<?>, Supplier<?>> COMPONENTS = new HashMap<>();
 
 	public static final Map<String, Integer> INTEGER_CONSTANTS = new HashMap<>();
 
 	static {
+		COMPONENTS.put(Factory.FRAME, JFrame::new);
 		COMPONENTS.put(Factory.PANEL, JPanel::new);
 		COMPONENTS.put(Factory.LABEL, JLabel::new);
 		COMPONENTS.put(Factory.BUTTON, JButton::new);
@@ -66,55 +65,15 @@ public final class Toolset {
 		return getSwingConstant(key);
 	}
 
-	@SuppressWarnings("unchecked")
-	public static <T> T make(Element element) {
-		if (element == null) {
-			throw new IllegalArgumentException("Cannot render a null element.");
-		}
-
-		Prototype<?> prototype = element.getPrototype();
-
-		if (prototype == Factory.FRAME) {
-			JFrame frame = new JFrame();
-			return (T) frame;
-		}
-
-		Supplier<JComponent> supplier = COMPONENTS.get(prototype);
-
-		if (supplier == null) {
-			throw new IllegalArgumentException(
-				"No Swing renderer registered for prototype: " + prototype.getClass().getSimpleName()
-			);
-		}
-
-		JComponent component = supplier.get();
-
-		return (T) component;
-	}
-
-	public String asString(Object value) {
-		Object val = value;
-
-		if (val == null) {
-			return "";
-		}
-
-		return val.toString();
-	}
-
-	public Integer asInteger(Object value) {
-		String str = asString(value);
-
-		if (str.isEmpty()) {
-			return 0;
-		}
-
-		return Integer.parseInt(str);
+	public static Supplier<?> getSwingComponent(Prototype<?> key) {
+		return COMPONENTS.get(key);
 	}
 
 	public static Color getColor(String value) {
 		String val = value == null ? "" : value;
+
 		String color = val.trim();
+
 		if (color.matches("#[0-9a-fA-F]{3}")) {
 			String red = color.substring(1, 2);
 			String green = color.substring(2, 3);
@@ -126,7 +85,11 @@ public final class Toolset {
 			return Color.decode(color);
 		}
 
-		switch (color.toLowerCase()) {
+		return getColorWithName(color);
+	}
+
+	public static Color getColorWithName(String value) {
+		switch (value.toLowerCase()) {
 			case "black":
 				return Color.BLACK;
 			case "white":
@@ -149,8 +112,9 @@ public final class Toolset {
 			case "magenta":
 				return Color.MAGENTA;
 			default:
-				throw new IllegalArgumentException("Unsupported color: " + color);
+				throw new IllegalArgumentException("Unsupported color: " + value);
 		}
+
 	}
 
 }

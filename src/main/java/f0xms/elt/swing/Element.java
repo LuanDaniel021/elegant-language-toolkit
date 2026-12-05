@@ -9,6 +9,7 @@ import static f0xms.elt.swing.core.Constants.ELEMENT_TYPE;
 
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Prototype;
@@ -22,9 +23,9 @@ public class Element implements f0xms.elt.core.Element, f0xms.elt.core.Target {
 		NAME = ELEMENT_NAME,
 		CLASS = ELEMENT_CLASS;
 
-	private final Object root;
-
 	private final Prototype<?> prototype;
+
+	private final Object root;
 
 	@SafeVarargs
 	public Element(Prototype<?> prototype, Consumer<Element>... setups) {
@@ -33,9 +34,17 @@ public class Element implements f0xms.elt.core.Element, f0xms.elt.core.Target {
 			throw new IllegalArgumentException("Prototype cannot be null.");
 		}
 
+		Supplier<?> supplier = Toolset.getSwingComponent(prototype);
+
+		if (supplier == null) {
+			throw new IllegalArgumentException(
+				"No Swing renderer registered for prototype."
+			);
+		}
+
 		this.prototype = prototype;
 
-		this.root = Toolset.make(this);
+		this.root = supplier.get();
 
 		for (Consumer<Element> setup : setups) {
 			if (setup != null) {
@@ -46,19 +55,15 @@ public class Element implements f0xms.elt.core.Element, f0xms.elt.core.Target {
 	}
 
 	@Override
+	@SuppressWarnings("unchecked")
 	public void set(Constants key, Object value) {
 
-		@SuppressWarnings("unchecked")
 		BiConsumer<Object, Object> handler = (BiConsumer<Object, Object>) prototype.get(key);
 
 		if (handler != null) {
 			handler.accept(getRoot(), value);
 		}
 
-	}
-
-	public Prototype<?> getPrototype() {
-		return prototype;
 	}
 
 	@Override

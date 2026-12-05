@@ -1,11 +1,14 @@
 
 package f0xms.elt.swing.core;
 
+import static f0xms.elt.swing.core.Constants.DIMENSION;
+import static f0xms.elt.swing.core.Constants.LAYOUT;
+import static f0xms.elt.swing.core.Constants.STATE;
+import static f0xms.elt.swing.core.Constants.STYLE;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-
-import static f0xms.elt.swing.core.Constants.*;
 
 import f0xms.elt.core.Constants;
 import f0xms.elt.core.Fluent;
@@ -39,9 +42,11 @@ public class Prototype<T> implements f0xms.elt.core.Prototype<T> {
 
 		Object[] values = fluent.getValues();
 
-		for (int idx = 0; idx < fluent.getKeys().length; idx++) {
+		Constants[] keys = fluent.getKeys();
 
-			Constants key = fluent.getKeys()[idx];
+		for (int idx = 0; idx < keys.length; idx++) {
+
+			Constants key = keys[idx];
 
 			if (get(key) != null) {
 
@@ -56,7 +61,6 @@ public class Prototype<T> implements f0xms.elt.core.Prototype<T> {
 			}
 
 		}
-
 	}
 
 }
