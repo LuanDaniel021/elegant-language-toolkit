@@ -2,6 +2,7 @@
 package f0xms.elt.swing.core.adapters;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.util.function.Consumer;
 
@@ -31,7 +32,7 @@ public final class Input extends Element implements f0xms.elt.core.Adapter {
 	public Input(Object value, Consumer<Element> setup) {
 		super(PROTOTYPE,
 			root -> {
-				root.set(Style.FONT_STYLE, "PLAIN");
+				root.set(Style.FONT_STYLE, Font.PLAIN);
 				root.set(Content.TEXT, value);
 				root.set(Content.PLACEHOLDER, null);
 			}, setup

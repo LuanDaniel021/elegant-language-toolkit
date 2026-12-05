@@ -84,6 +84,7 @@ public enum Constants implements f0xms.elt.core.Constants {
 	LAYOUT,
 	LAYOUT_MANAGER,
 	LAYOUT_SPACING,
+	LAYOUT_BORDER,
 	LAYOUT_BORDER_TOP,
 	LAYOUT_BORDER_LEFT,
 	LAYOUT_BORDER_CENTER,

@@ -13,23 +13,30 @@ import java.util.function.Supplier;
 import javax.swing.SwingUtilities;
 
 import f0xms.elt.swing.core.Prototype;
+import f0xms.elt.swing.core.adapters.Bottom;
 import f0xms.elt.swing.core.adapters.Button;
+import f0xms.elt.swing.core.adapters.Center;
 import f0xms.elt.swing.core.adapters.CheckBox;
 import f0xms.elt.swing.core.adapters.ComboBox;
 import f0xms.elt.swing.core.adapters.Frame;
 import f0xms.elt.swing.core.adapters.Input;
 import f0xms.elt.swing.core.adapters.Label;
+import f0xms.elt.swing.core.adapters.Left;
 import f0xms.elt.swing.core.adapters.Panel;
 import f0xms.elt.swing.core.adapters.Password;
 import f0xms.elt.swing.core.adapters.ProgressBar;
 import f0xms.elt.swing.core.adapters.RadioButton;
+import f0xms.elt.swing.core.adapters.Right;
+import f0xms.elt.swing.core.adapters.Row;
 import f0xms.elt.swing.core.adapters.Slider;
 import f0xms.elt.swing.core.adapters.Spinner;
 import f0xms.elt.swing.core.adapters.TextArea;
+import f0xms.elt.swing.core.adapters.Top;
+import f0xms.elt.swing.core.adapters.Column;
 
 public final class Factory {
 
-	public static final Prototype<?> Empty = null,
+	public static final Prototype<?> EMPTY = null,
 		FRAME = Frame.PROTOTYPE,
 		PANEL = Panel.PROTOTYPE,
 		LABEL = Label.PROTOTYPE,
@@ -43,6 +50,7 @@ public final class Factory {
 		SLIDER = Slider.PROTOTYPE,
 		PROGRESS_BAR = ProgressBar.PROTOTYPE,
 		SPINNER = Spinner.PROTOTYPE,
+		COLUMN = null,
 		MENU = null,
 		MENU_ITEM = null,
 		SEPARATOR = null;
@@ -82,6 +90,13 @@ public final class Factory {
 		}
 
 		return result.get();
+	}
+
+	public static Element Element(Element element) {
+		return Element(
+			() -> new Element(element)
+		);
+
 	}
 
 	public static Element Frame() {
@@ -135,7 +150,7 @@ public final class Factory {
 		});
 	}
 
-	public static Element Panel(LayoutManager layout, Consumer<Element> setup, Element... elements) {
+	public static Element Panel(Class<? extends LayoutManager> layout, Consumer<Element> setup, Element... elements) {
 		return Element(() -> new Panel(layout, setup, elements));
 	}
 
@@ -148,7 +163,7 @@ public final class Factory {
 	}
 
 	public static Element BorderPanel(Consumer<Element> setup, Element... elements) {
-		return Panel(new BorderLayout(), setup, elements);
+		return Panel(BorderLayout.class, setup, elements);
 	}
 
 	public static Element BorderPanel(Consumer<Element> setup) {
@@ -161,7 +176,7 @@ public final class Factory {
 	}
 
 	public static Element GridPanel(Consumer<Element> setup, Element... elements) {
-		return Panel(new GridLayout(), setup, elements);
+		return Panel(GridLayout.class, setup, elements);
 	}
 
 	public static Element GridPanel(Consumer<Element> setup) {
@@ -174,7 +189,7 @@ public final class Factory {
 	}
 
 	public static Element FlowPanel(Consumer<Element> setup, Element... elements) {
-		return Panel(new FlowLayout(), setup, elements);
+		return Panel(FlowLayout.class, setup, elements);
 	}
 
 	public static Element FlowPanel(Consumer<Element> setup) {
@@ -271,4 +286,55 @@ public final class Factory {
 		throw new UnsupportedOperationException("Separator is not implemented yet.");
 	}
 
+	public static Element Column(Row... elements) {
+		return Element(() -> null);
+	}
+	
+	public static Element Column(Element... elements) {
+		return Element(() -> new Column(elements) );
+	}
+
+	public static Element Row(Element... elements) {
+		return Element(() -> null);
+	}
+
+	public static Element Top(Consumer<Element> setup, Element element) {
+		return Element(() -> new Top(setup, element));
+	}
+
+	public static Element Top(Element element) {
+		return Top(null, element);
+	}
+
+	public static Element Left(Consumer<Element> setup, Element element) {
+		return Element(() -> new Left(setup, element));
+	}
+
+	public static Element Left(Element element) {
+		return Left(null, element);
+	}
+
+	public static Element Center(Consumer<Element> setup, Element element) {
+		return Element(() -> new Center(setup, element));
+	}
+
+	public static Element Center(Element element) {
+		return Center(null, element);
+	}
+	
+	public static Element Right(Consumer<Element> setup, Element element) {
+		return Element(() -> new Right(setup, element));
+	}
+
+	public static Element Right(Element element) {
+		return Right(null, element);
+	}
+	
+	public static Element Bottom(Consumer<Element> setup, Element element) {
+		return Element(() -> new Bottom(setup, element));
+	}
+
+	public static Element Bottom(Element element) {
+		return Bottom(null, element);
+	}
 }

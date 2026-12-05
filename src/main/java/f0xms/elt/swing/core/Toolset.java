@@ -1,8 +1,12 @@
 
 package f0xms.elt.swing.core;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.LayoutManager;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -25,11 +29,20 @@ import f0xms.elt.swing.core.adapters.Spinner;
 
 public final class Toolset {
 
+	public static final Map<Class<? extends LayoutManager>, Supplier<LayoutManager>> LAYOUTS = new HashMap<>();
+	
 	public static final Map<Prototype<?>, Supplier<?>> COMPONENTS = new HashMap<>();
 
 	public static final Map<String, Integer> INTEGER_CONSTANTS = new HashMap<>();
 
 	static {
+		
+		LAYOUTS.put(FlowLayout.class, FlowLayout::new);
+		LAYOUTS.put(GridLayout.class, GridLayout::new);
+		LAYOUTS.put(BorderLayout.class, BorderLayout::new);
+		
+		COMPONENTS.put(Factory.EMPTY, () -> null);
+		
 		COMPONENTS.put(Factory.FRAME, JFrame::new);
 		COMPONENTS.put(Factory.PANEL, JPanel::new);
 		COMPONENTS.put(Factory.LABEL, JLabel::new);
@@ -57,6 +70,10 @@ public final class Toolset {
 	private Toolset() {
 	}
 
+	public static Supplier<LayoutManager> getLayoutManager(Class<?> key) {
+		return LAYOUTS.get(key);
+	}
+	
 	public static Integer getSwingConstant(String key) {
 		return INTEGER_CONSTANTS.get(key.trim().toLowerCase());
 	}

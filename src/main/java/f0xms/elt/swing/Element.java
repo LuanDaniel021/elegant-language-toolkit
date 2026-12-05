@@ -30,9 +30,9 @@ public class Element implements f0xms.elt.core.Element, f0xms.elt.core.Target {
 	@SafeVarargs
 	public Element(Prototype<?> prototype, Consumer<Element>... setups) {
 
-		if (prototype == null) {
-			throw new IllegalArgumentException("Prototype cannot be null.");
-		}
+//		if (prototype == null) {
+//			throw new IllegalArgumentException("Prototype cannot be null.");
+//		}
 
 		Supplier<?> supplier = Toolset.getSwingComponent(prototype);
 
@@ -45,6 +45,21 @@ public class Element implements f0xms.elt.core.Element, f0xms.elt.core.Target {
 		this.prototype = prototype;
 
 		this.root = supplier.get();
+
+		for (Consumer<Element> setup : setups) {
+			if (setup != null) {
+				setup.accept(this);
+			}
+		}
+
+	}
+
+	@SafeVarargs
+	public Element(Element element, Consumer<Element>... setups) {
+
+		this.prototype = element.prototype;
+
+		this.root = element.root;
 
 		for (Consumer<Element> setup : setups) {
 			if (setup != null) {

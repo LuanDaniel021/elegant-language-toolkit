@@ -1,6 +1,7 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import java.awt.Font;
 import java.util.function.Consumer;
 
 import javax.swing.ImageIcon;
@@ -28,7 +29,7 @@ public final class Label extends Element implements f0xms.elt.core.Adapter {
 	public Label(String value, Consumer<Element> setup) {
 		super(PROTOTYPE,
 			root -> {
-				root.set(Style.FONT_STYLE, "PLAIN");
+				root.set(Style.FONT_STYLE, Font.PLAIN);
 				root.set(Content.TEXT, value);
 			},
 			setup

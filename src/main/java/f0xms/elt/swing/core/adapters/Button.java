@@ -1,6 +1,7 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import java.awt.Font;
 import java.util.function.Consumer;
 
 import javax.swing.JButton;
@@ -27,7 +28,7 @@ public final class Button extends Element implements f0xms.elt.core.Adapter {
 	public Button(String value, Consumer<Element> setup) {
 		super(
 			PROTOTYPE, root -> {
-				root.set(Content.TEXT, value);
+				root.set(Style.FONT_STYLE, Font.PLAIN);
 				Style.to(root)
 					.font_style(0);
 			}, setup

@@ -15,13 +15,14 @@ import java.util.Map;
 import javax.swing.JComponent;
 import javax.swing.border.Border;
 
+import f0xms.elt.swing.Layout;
 import f0xms.elt.swing.core.Prototype;
 
 import static f0xms.elt.swing.core.Constants.*;
 
 public class Component implements f0xms.elt.core.Adapter {
 
-	public static void setup(Prototype<? extends JComponent> prototype) {
+	public static <T extends JComponent> Prototype<T> setup(Prototype<T> prototype) {
 		prototype.put(ELEMENT_NAME, Component::jComponentSetName);
 
 		prototype.put(STATE_ENABLED, Component::jComponentSetEnabled);
@@ -52,6 +53,10 @@ public class Component implements f0xms.elt.core.Adapter {
 
 		prototype.put(ALIGNMENT_X, Component::jComponentSetAlignmentX);
 		prototype.put(ALIGNMENT_Y, Component::jComponentSetAlignmentY);
+
+		prototype.put(Layout.MANAGER, Component::jComponentSetLayout);
+
+		return prototype;
 	}
 
 	public static void jComponentSetName(JComponent jComponent, Object value) {
