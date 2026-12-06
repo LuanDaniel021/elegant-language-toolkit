@@ -1,23 +1,28 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
+
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 
+import f0xms.elt.core.Constants;
 import f0xms.elt.swing.Content;
 import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
 
-public final class Frame extends Element {
+public final class Frame extends Prototype<JFrame> {
 
-	public static final Prototype<JFrame> PROTOTYPE = new Prototype<>();
+	public static final Map<Constants, BiConsumer<JFrame, Object>> HANDLERS = new HashMap<>();
 
 	static {
-		PROTOTYPE.put(Content.ROOT, Frame::setRoot);
+		HANDLERS.put(Content.ROOT, Frame::setRoot);
 	}
 
 	public Frame() {
-		super(PROTOTYPE);
+		super( new JFrame(), HANDLERS );
 	}
 
 	public static void setRoot(Object frame, Object obj) {

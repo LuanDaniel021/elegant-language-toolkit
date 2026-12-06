@@ -13,6 +13,7 @@ import java.awt.Point;
 import java.awt.Rectangle;
 
 import f0xms.elt.swing.core.Constants;
+import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.core.utils.Dimensions;
 
 public class Dimension implements f0xms.elt.core.Fluent {
@@ -120,8 +121,8 @@ public class Dimension implements f0xms.elt.core.Fluent {
 	}
 
 	@Override
-	public f0xms.elt.core.Element getElement() {
-		return element;
+	public Prototype<?> getPrototype() {
+		return element.getPrototype();
 	}
 
 }

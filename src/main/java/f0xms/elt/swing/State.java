@@ -9,8 +9,8 @@ import static f0xms.elt.swing.core.Constants.STATE_FOCUSABLE;
 import static f0xms.elt.swing.core.Constants.STATE_OPAQUE;
 import static f0xms.elt.swing.core.Constants.STATE_VISIBLE;
 
-import f0xms.elt.core.Element;
 import f0xms.elt.swing.core.Constants;
+import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.core.utils.States;
 
 public class State implements f0xms.elt.core.Fluent {
@@ -102,8 +102,8 @@ public class State implements f0xms.elt.core.Fluent {
 	}
 
 	@Override
-	public Element getElement() {
-		return this.element;
+	public Prototype<?> getPrototype() {
+		return element.getPrototype();
 	}
 
 }

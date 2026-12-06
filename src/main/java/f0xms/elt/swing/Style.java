@@ -22,6 +22,7 @@ import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 
 import f0xms.elt.swing.core.Constants;
+import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.core.Toolset;
 import f0xms.elt.swing.core.utils.Appearance;
 
@@ -61,7 +62,7 @@ public class Style implements f0xms.elt.core.Fluent {
 	}
 
 	public Style() {
-		this(null);
+		this( new Element(null ) );
 	}
 
 	public static Style to(Element element) {
@@ -190,7 +191,7 @@ public class Style implements f0xms.elt.core.Fluent {
 	}
 
 	@Override
-	public Element getElement() {
-		return element;
+	public Prototype<?> getPrototype() {
+		return element.getPrototype();
 	}
 }

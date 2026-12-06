@@ -1,30 +1,31 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import javax.swing.JCheckBox;
 
+import f0xms.elt.core.Constants;
 import f0xms.elt.swing.Content;
-import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
 
-public final class CheckBox extends Element {
+public final class CheckBox extends Prototype<JCheckBox> {
 
-	public static final Prototype<JCheckBox> PROTOTYPE = new Prototype<JCheckBox>();
+	public static final Map<Constants, BiConsumer<JCheckBox, Object>> HANDLERS = new HashMap<>();
 
 	static {
-		Component.setup(PROTOTYPE);
+		Component.setup(new Prototype<JCheckBox>(null, HANDLERS));
 
-		PROTOTYPE.put(Content.TEXT, CheckBox::setText);
+		HANDLERS.put(Content.TEXT, CheckBox::setText);
 
-		PROTOTYPE.put(Content.SELECTED, CheckBox::setSelected);
+		HANDLERS.put(Content.SELECTED, CheckBox::setSelected);
 	}
 
-	public CheckBox(String value, Consumer<Element> setup) {
-		super(
-			PROTOTYPE, root -> root.set(Content.TEXT, value), setup
-		);
+	public CheckBox(String value, Consumer<?> setup) {
+		super( new JCheckBox( value ), HANDLERS );
 	}
 
 	private static void setText(JCheckBox jComponent, Object value) {

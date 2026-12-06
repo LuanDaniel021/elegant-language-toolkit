@@ -7,12 +7,11 @@ public interface Fluent {
 
 	Constants[] getKeys();
 
-	Element getElement();
+	Prototype<?> getPrototype();
 
 	default void apply(Constants key, Object value) {
-		Element element = getElement();
-		if (element != null) {
-			element.set(key, value);
+		if ( getPrototype() != null ) {
+			getPrototype().set(key, value);
 		}
 	}
 

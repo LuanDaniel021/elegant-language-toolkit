@@ -1,6 +1,8 @@
 
 package f0xms.elt.swing;
 
+import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER;
+
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
@@ -11,59 +13,34 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 
 import f0xms.elt.swing.core.Prototype;
-import f0xms.elt.swing.core.Toolset;
-import f0xms.elt.swing.core.adapters.Bottom;
 import f0xms.elt.swing.core.adapters.Button;
-import f0xms.elt.swing.core.adapters.Center;
 import f0xms.elt.swing.core.adapters.CheckBox;
 import f0xms.elt.swing.core.adapters.Column;
 import f0xms.elt.swing.core.adapters.ComboBox;
 import f0xms.elt.swing.core.adapters.Frame;
-import f0xms.elt.swing.core.adapters.TextField;
 import f0xms.elt.swing.core.adapters.Label;
-import f0xms.elt.swing.core.adapters.Left;
 import f0xms.elt.swing.core.adapters.Panel;
 import f0xms.elt.swing.core.adapters.Password;
 import f0xms.elt.swing.core.adapters.ProgressBar;
 import f0xms.elt.swing.core.adapters.RadioButton;
-import f0xms.elt.swing.core.adapters.Right;
 import f0xms.elt.swing.core.adapters.Row;
 import f0xms.elt.swing.core.adapters.Slider;
 import f0xms.elt.swing.core.adapters.Spinner;
 import f0xms.elt.swing.core.adapters.TextArea;
-import f0xms.elt.swing.core.adapters.Top;
+import f0xms.elt.swing.core.adapters.TextField;
 
 public final class Factory {
-
-	public static final Prototype<?> EMPTY = Toolset.EMPTY,
-		FRAME = Toolset.FRAME,
-		PANEL = Toolset.PANEL,
-		LABEL = Toolset.LABEL,
-		INPUT = Toolset.TEXT_FIELD,
-		BUTTON = Toolset.BUTTON,
-		PASSWORD = Toolset.PASSWORD,
-		TEXT_AREA = Toolset.TEXT_AREA,
-		CHECK_BOX = Toolset.CHECK_BOX,
-		RADIO_BUTTON = Toolset.RADIO_BUTTON,
-		COMBO_BOX = Toolset.COMBO_BOX,
-		SLIDER = Toolset.SLIDER,
-		PROGRESS_BAR = Toolset.PROGRESS_BAR,
-		SPINNER = Toolset.SPINNER,
-		COLUMN = Toolset.COLUMN,
-		ROW = Toolset.ROW,
-		MENU = Toolset.MENU,
-		MENU_ITEM = Toolset.MENU_ITEM,
-		SEPARATOR = Toolset.SEPARATOR;
 
 	private Factory() {
 	}
 
-	public static Element Element(Supplier<Element> sup) {
+	public static Element Element(Supplier<Prototype<?>> supplier) {
 		if (SwingUtilities.isEventDispatchThread()) {
-			return sup.get();
+			return Element( supplier.get() );
 		}
 
 		AtomicReference<Element> result = new AtomicReference<Element>();
@@ -73,7 +50,7 @@ public final class Factory {
 		try {
 			SwingUtilities.invokeAndWait(() -> {
 				try {
-					result.set(sup.get());
+					result.set( Element(supplier.get()) );
 				}
 				catch (RuntimeException exception) {
 					failure.set(exception);
@@ -94,12 +71,9 @@ public final class Factory {
 
 		return result.get();
 	}
-
-	public static Element Element(Element element) {
-		return Element(
-			() -> new Element(element)
-		);
-
+	
+	public static Element Element(Prototype<?> prototype) {
+		return new Element(prototype);
 	}
 
 	public static Element Frame() {
@@ -302,7 +276,7 @@ public final class Factory {
 	}
 
 	public static Element Column(Element... elements) {
-		return Element(() -> new Column(elements));
+		return new Column(elements);
 	}
 
 	public static Element Row(Element... elements) {
@@ -310,7 +284,13 @@ public final class Factory {
 	}
 
 	public static Element Top(Consumer<Element> setup, Element element) {
-		return Element(() -> new Top(setup, element));
+		((JComponent) element.getRoot()).putClientProperty(LAYOUT_BORDER, BorderLayout.NORTH);
+
+		if (setup != null) {
+			setup.accept(element);
+		}
+
+		return element;
 	}
 
 	public static Element Top(Element element) {
@@ -318,7 +298,13 @@ public final class Factory {
 	}
 
 	public static Element Left(Consumer<Element> setup, Element element) {
-		return Element(() -> new Left(setup, element));
+		((JComponent) element.getRoot()).putClientProperty(LAYOUT_BORDER, BorderLayout.WEST);
+
+		if (setup != null) {
+			setup.accept(element);
+		}
+
+		return element;
 	}
 
 	public static Element Left(Element element) {
@@ -326,7 +312,13 @@ public final class Factory {
 	}
 
 	public static Element Center(Consumer<Element> setup, Element element) {
-		return Element(() -> new Center(setup, element));
+		((JComponent) element.getRoot()).putClientProperty(LAYOUT_BORDER, BorderLayout.CENTER);
+
+		if (setup != null) {
+			setup.accept(element);
+		}
+
+		return element;
 	}
 
 	public static Element Center(Element element) {
@@ -334,7 +326,13 @@ public final class Factory {
 	}
 
 	public static Element Right(Consumer<Element> setup, Element element) {
-		return Element(() -> new Right(setup, element));
+		((JComponent) element.getRoot()).putClientProperty(LAYOUT_BORDER, BorderLayout.EAST);
+
+		if (setup != null) {
+			setup.accept(element);
+		}
+
+		return element;
 	}
 
 	public static Element Right(Element element) {
@@ -342,7 +340,14 @@ public final class Factory {
 	}
 
 	public static Element Bottom(Consumer<Element> setup, Element element) {
-		return Element(() -> new Bottom(setup, element));
+
+		((JComponent) element.getRoot()).putClientProperty(LAYOUT_BORDER, BorderLayout.SOUTH);
+
+		if (setup != null) {
+			setup.accept(element);
+		}
+
+		return element;
 	}
 
 	public static Element Bottom(Element element) {

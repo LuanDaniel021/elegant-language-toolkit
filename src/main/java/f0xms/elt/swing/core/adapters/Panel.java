@@ -10,53 +10,54 @@ import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.LayoutManager;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
+import f0xms.elt.core.Constants;
 import f0xms.elt.swing.Element;
 import f0xms.elt.swing.Layout;
-import f0xms.elt.swing.core.Constants;
 import f0xms.elt.swing.core.Prototype;
 
-public final class Panel extends Element {
+public final class Panel extends Prototype<JPanel> {
 
-	public static final Prototype<JPanel> PROTOTYPE = Component.setup(new Prototype<JPanel>());
+	public static final Map<Constants, BiConsumer<JPanel, Object>> HANDLERS = new HashMap<>();
 
-	public Panel(LayoutManager manager, Consumer<Element> setup, Element... elements) {
-		super(PROTOTYPE,
-			panel -> {
+	static {
+		Component.setup(new Prototype<JPanel>(null, HANDLERS));
+	}
 
-				JPanel jPanel = (JPanel) panel.getRoot();
+	public Panel(LayoutManager manager, Consumer<?> setup, Element... elements) {
 
-				panel.set(Layout.MANAGER, manager);
+		super(new JPanel(manager), HANDLERS);
 
-				if (manager == null) PANEL(jPanel, elements);
-				else {
+		JPanel jPanel = getRoot();
+		
+		if (manager == null) _add(jPanel, elements);
+		else {
 
-					if (manager instanceof FlowLayout) {
-						FlowLayout(jPanel, elements);
-					}
+			if (manager instanceof FlowLayout) {
+				FlowLayout(jPanel, elements);
+			}
 
-					if (manager instanceof GridLayout) {
-						GridLayout(jPanel, elements);
-					}
+			if (manager instanceof GridLayout) {
+				GridLayout(jPanel, elements);
+			}
 
-					if (manager instanceof GridBagLayout) {
-						GridBagLayout(jPanel, elements);
-					}
+			if (manager instanceof GridBagLayout) {
+				GridBagLayout(jPanel, elements);
+			}
 
-					if (manager instanceof BorderLayout) {
-						BorderLayout(jPanel, elements);
-					}
+			if (manager instanceof BorderLayout) {
+				BorderLayout(jPanel, elements);
+			}
 
-				}
-
-			},
-			setup
-		);
+		}
 	}
 
 	private static void BorderLayout(Container container, Element... elements) {
@@ -69,13 +70,13 @@ public final class Panel extends Element {
 
 			JComponent child = (JComponent) element.getRoot();
 
-			container.add(child, child.getClientProperty(Constants.LAYOUT_BORDER));
+			container.add(child, child.getClientProperty(Layout.BORDER));
 		}
 
 	}
 
 	private static void FlowLayout(Container container, Element... elements) {
-		PANEL(container, elements);
+		_add(container, elements);
 	}
 
 	protected static void GridLayout(Container container, Element... elements) {
@@ -207,7 +208,8 @@ public final class Panel extends Element {
 		}
 	}
 
-	private static void PANEL(Container container, Element... elements) {
+	// provisorio
+	private static void _add(Container container, Element... elements) {
 
 		for (Element element : elements) {
 
@@ -220,7 +222,7 @@ public final class Panel extends Element {
 
 				Column column = (Column) element;
 
-				PANEL(container, column.elements);
+				_add(container, column.elements);
 
 			}
 		}

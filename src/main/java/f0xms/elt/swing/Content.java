@@ -15,6 +15,7 @@ import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
 import static f0xms.elt.swing.core.Constants.CONTENT_VALUE;
 
 import f0xms.elt.core.Fluent;
+import f0xms.elt.core.Prototype;
 import f0xms.elt.swing.core.Constants;
 
 public class Content implements Fluent {
@@ -214,9 +215,8 @@ public class Content implements Fluent {
 		return null;
 	}
 
-	@Override
-	public Element getElement() {
-		return element;
+	public Prototype<?> getPrototype() {
+		return element.getPrototype();
 	}
 
 }

@@ -2,38 +2,37 @@
 package f0xms.elt.swing.core.adapters;
 
 import java.awt.Font;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
+import f0xms.elt.core.Constants;
 import f0xms.elt.swing.Content;
 import f0xms.elt.swing.Element;
 import f0xms.elt.swing.Style;
 import f0xms.elt.swing.core.Prototype;
 
-public final class Label extends Element {
+public final class Label extends Prototype<JLabel> {
 
-	public static final Prototype<JLabel> PROTOTYPE = new Prototype<JLabel>();
+	public static final Map<Constants, BiConsumer<JLabel, Object>> HANDLERS = new HashMap<>();
 
 	static {
-		Component.setup(PROTOTYPE);
+		Component.setup(new Prototype<JLabel>(null, HANDLERS));
 
-		PROTOTYPE.put(Style.TEXT_ALIGN, Label::jLabelSetTextAlign);
+		HANDLERS.put(Style.TEXT_ALIGN, Label::jLabelSetTextAlign);
 
-		PROTOTYPE.put(Content.TEXT, Label::setText);
+		HANDLERS.put(Content.TEXT, Label::setText);
 
-		PROTOTYPE.put(Content.SRC, Label::setIcon);
+		HANDLERS.put(Content.SRC, Label::setIcon);
 	}
 
 	public Label(String value, Consumer<Element> setup) {
-		super(PROTOTYPE,
-			root -> {
-				root.set(Style.FONT_STYLE, Font.PLAIN);
-				root.set(Content.TEXT, value);
-			},
-			setup
-		);
+		super(new JLabel(value), HANDLERS );
+		set(Style.FONT_STYLE, Font.PLAIN);
 	}
 
 	private static void setText(JLabel jComponent, Object value) {

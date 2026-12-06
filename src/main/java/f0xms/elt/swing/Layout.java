@@ -11,13 +11,16 @@ import static f0xms.elt.swing.core.Constants.LAYOUT_GAP;
 import static f0xms.elt.swing.core.Constants.LAYOUT_GRID_COLUMNS;
 import static f0xms.elt.swing.core.Constants.LAYOUT_MANAGER;
 import static f0xms.elt.swing.core.Constants.LAYOUT_SPACING;
+import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER;
 
 import f0xms.elt.swing.core.Constants;
+import f0xms.elt.swing.core.Prototype;
 
 public class Layout implements f0xms.elt.core.Fluent {
 
 	public static final Constants SET = LAYOUT,
 		MANAGER = LAYOUT_MANAGER,
+		BORDER = LAYOUT_BORDER,
 		SPACING = LAYOUT_SPACING,
 		BORDER_TOP = LAYOUT_BORDER_TOP,
 		BORDER_LEFT = LAYOUT_BORDER_LEFT,
@@ -187,8 +190,8 @@ public class Layout implements f0xms.elt.core.Fluent {
 	}
 
 	@Override
-	public Element getElement() {
-		return element;
+	public Prototype<?> getPrototype() {
+		return element.getPrototype();
 	}
 
 }
