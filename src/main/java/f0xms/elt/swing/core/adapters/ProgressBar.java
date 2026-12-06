@@ -9,7 +9,7 @@ import f0xms.elt.swing.Content;
 import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
 
-public final class ProgressBar extends Element implements f0xms.elt.core.Adapter {
+public final class ProgressBar extends Element {
 
 	public static final Prototype<JProgressBar> PROTOTYPE = new Prototype<JProgressBar>();
 

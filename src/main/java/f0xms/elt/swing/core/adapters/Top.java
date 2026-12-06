@@ -10,7 +10,7 @@ import f0xms.elt.swing.Element;
 
 import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER;
 
-public class Top extends Element implements f0xms.elt.core.Adapter {
+public class Top extends Element {
 
 	public Top(Consumer<Element> setups, Element element) {
 		super(element,

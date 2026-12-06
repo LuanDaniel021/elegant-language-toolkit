@@ -20,7 +20,7 @@ import f0xms.elt.swing.core.Prototype;
 
 import static f0xms.elt.swing.core.Constants.*;
 
-public class Component implements f0xms.elt.core.Adapter {
+public class Component {
 
 	public static <T extends JComponent> Prototype<T> setup(Prototype<T> prototype) {
 		prototype.put(ELEMENT_NAME, Component::jComponentSetName);

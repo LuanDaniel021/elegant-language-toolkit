@@ -15,7 +15,7 @@ import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.core.Toolset;
 
-public class Element implements f0xms.elt.core.Element, f0xms.elt.core.Target {
+public class Element implements f0xms.elt.core.Element {
 
 	public static final Constants SET = ELEMENT,
 		ID = ELEMENT_ID,

@@ -10,7 +10,7 @@ import javax.swing.JComponent;
 
 import f0xms.elt.swing.Element;
 
-public class Center extends Element implements f0xms.elt.core.Adapter {
+public class Center extends Element {
 
 	public Center(Consumer<Element> setups, Element element) {
 		super(element,

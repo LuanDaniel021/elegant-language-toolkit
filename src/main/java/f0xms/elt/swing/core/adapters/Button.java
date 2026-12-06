@@ -12,7 +12,7 @@ import f0xms.elt.swing.core.Prototype;
 
 import static f0xms.elt.swing.core.Constants.*;
 
-public final class Button extends Element implements f0xms.elt.core.Adapter {
+public final class Button extends Element {
 
 	public static final Prototype<JButton> PROTOTYPE = Component.setup(new Prototype<JButton>());
 

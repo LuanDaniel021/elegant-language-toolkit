@@ -8,7 +8,7 @@ import f0xms.elt.swing.Content;
 import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
 
-public final class Spinner extends Element implements f0xms.elt.core.Adapter {
+public final class Spinner extends Element {
 
 	public static final Prototype<JSpinner> PROTOTYPE = new Prototype<JSpinner>();
 

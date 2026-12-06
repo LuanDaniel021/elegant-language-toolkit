@@ -12,7 +12,7 @@ import f0xms.elt.swing.Element;
 import f0xms.elt.swing.Style;
 import f0xms.elt.swing.core.Prototype;
 
-public final class Label extends Element implements f0xms.elt.core.Adapter {
+public final class Label extends Element {
 
 	public static final Prototype<JLabel> PROTOTYPE = new Prototype<JLabel>();
 

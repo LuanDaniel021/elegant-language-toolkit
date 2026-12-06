@@ -9,7 +9,7 @@ import javax.swing.JComponent;
 import f0xms.elt.swing.Element;
 import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER;
 
-public class Left extends Element implements f0xms.elt.core.Adapter {
+public class Left extends Element {
 
 	public Left(Consumer<Element> setups, Element element) {
 		super(element,

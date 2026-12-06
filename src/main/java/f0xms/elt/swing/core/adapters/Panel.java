@@ -21,7 +21,7 @@ import f0xms.elt.swing.Layout;
 import f0xms.elt.swing.core.Constants;
 import f0xms.elt.swing.core.Prototype;
 
-public final class Panel extends Element implements f0xms.elt.core.Adapter {
+public final class Panel extends Element {
 
 	public static final Prototype<JPanel> PROTOTYPE = Component.setup(new Prototype<JPanel>());
 

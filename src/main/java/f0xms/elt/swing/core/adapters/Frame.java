@@ -8,7 +8,7 @@ import f0xms.elt.swing.Content;
 import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
 
-public final class Frame extends Element implements f0xms.elt.core.Adapter {
+public final class Frame extends Element {
 
 	public static final Prototype<JFrame> PROTOTYPE = new Prototype<>();
 

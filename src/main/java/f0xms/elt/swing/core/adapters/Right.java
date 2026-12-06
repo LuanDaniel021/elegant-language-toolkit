@@ -10,7 +10,7 @@ import javax.swing.JComponent;
 
 import f0xms.elt.swing.Element;
 
-public class Right extends Element implements f0xms.elt.core.Adapter {
+public class Right extends Element {
 
 	public Right(Consumer<Element> setups, Element element) {
 		super(element,
