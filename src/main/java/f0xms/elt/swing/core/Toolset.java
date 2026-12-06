@@ -17,13 +17,13 @@ import javax.swing.JProgressBar;
 import javax.swing.JRadioButton;
 import javax.swing.JSlider;
 import javax.swing.JTextArea;
+import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import f0xms.elt.swing.core.adapters.Button;
 import f0xms.elt.swing.core.adapters.CheckBox;
 import f0xms.elt.swing.core.adapters.ComboBox;
 import f0xms.elt.swing.core.adapters.Frame;
-import f0xms.elt.swing.core.adapters.Input;
 import f0xms.elt.swing.core.adapters.Label;
 import f0xms.elt.swing.core.adapters.Panel;
 import f0xms.elt.swing.core.adapters.Password;
@@ -32,6 +32,7 @@ import f0xms.elt.swing.core.adapters.RadioButton;
 import f0xms.elt.swing.core.adapters.Slider;
 import f0xms.elt.swing.core.adapters.Spinner;
 import f0xms.elt.swing.core.adapters.TextArea;
+import f0xms.elt.swing.core.adapters.TextField;
 
 public final class Toolset {
 
@@ -39,7 +40,7 @@ public final class Toolset {
 		FRAME = Frame.PROTOTYPE,
 		PANEL = Panel.PROTOTYPE,
 		LABEL = Label.PROTOTYPE,
-		INPUT = Input.PROTOTYPE,
+		TEXT_FIELD = TextField.PROTOTYPE,
 		BUTTON = Button.PROTOTYPE,
 		PASSWORD = Password.PROTOTYPE,
 		TEXT_AREA = TextArea.PROTOTYPE,
@@ -67,7 +68,7 @@ public final class Toolset {
 		COMPONENTS.put(PANEL, JPanel::new);
 		COMPONENTS.put(LABEL, JLabel::new);
 		COMPONENTS.put(BUTTON, JButton::new);
-		COMPONENTS.put(INPUT, Input.PlaceholderField::new);
+		COMPONENTS.put(TEXT_FIELD, JTextField::new);
 		COMPONENTS.put(PASSWORD, javax.swing.JPasswordField::new);
 		COMPONENTS.put(TEXT_AREA, JTextArea::new);
 		COMPONENTS.put(CHECK_BOX, JCheckBox::new);

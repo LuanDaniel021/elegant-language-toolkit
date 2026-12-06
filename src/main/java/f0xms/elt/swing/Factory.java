@@ -22,7 +22,7 @@ import f0xms.elt.swing.core.adapters.CheckBox;
 import f0xms.elt.swing.core.adapters.Column;
 import f0xms.elt.swing.core.adapters.ComboBox;
 import f0xms.elt.swing.core.adapters.Frame;
-import f0xms.elt.swing.core.adapters.Input;
+import f0xms.elt.swing.core.adapters.TextField;
 import f0xms.elt.swing.core.adapters.Label;
 import f0xms.elt.swing.core.adapters.Left;
 import f0xms.elt.swing.core.adapters.Panel;
@@ -42,7 +42,7 @@ public final class Factory {
 		FRAME = Toolset.FRAME,
 		PANEL = Toolset.PANEL,
 		LABEL = Toolset.LABEL,
-		INPUT = Toolset.INPUT,
+		INPUT = Toolset.TEXT_FIELD,
 		BUTTON = Toolset.BUTTON,
 		PASSWORD = Toolset.PASSWORD,
 		TEXT_AREA = Toolset.TEXT_AREA,
@@ -124,7 +124,7 @@ public final class Factory {
 	}
 
 	public static Element Input(String value, Consumer<Element> setup) {
-		return Element(() -> new Input(value, setup));
+		return Element(() -> new TextField(value, setup));
 	}
 
 	public static Element Input(Consumer<Element> setup) {
