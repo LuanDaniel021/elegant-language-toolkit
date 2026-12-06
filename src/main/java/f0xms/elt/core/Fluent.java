@@ -10,9 +10,9 @@ public interface Fluent {
 	Element getElement();
 
 	default void apply(Constants key, Object value) {
-		Element target = getElement();
-		if (target != null) {
-			target.set(key, value);
+		Element element = getElement();
+		if (element != null) {
+			element.set(key, value);
 		}
 	}
 

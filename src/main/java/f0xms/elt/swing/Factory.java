@@ -164,7 +164,7 @@ public final class Factory {
 	public static Element Panel(Consumer<Element> setup) {
 		return Panel(setup, new Element[0]);
 	}
-	
+
 	public static Element Panel(Element... elements) {
 		return Panel(null, elements);
 	}
@@ -192,17 +192,17 @@ public final class Factory {
 	public static Element GridPanel(Element... elements) {
 		return GridPanel(null, elements);
 	}
-	
-	public static Element GridBagLayout(Consumer<Element> setup, Element... elements) {
+
+	public static Element GridBagPanel(Consumer<Element> setup, Element... elements) {
 		return Panel(new GridBagLayout(), setup, elements);
 	}
 
-	public static Element GridBagLayout(Consumer<Element> setup) {
-		return GridBagLayout(setup, new Element[0]);
+	public static Element GridBagPanel(Consumer<Element> setup) {
+		return GridBagPanel(setup, new Element[0]);
 	}
 
-	public static Element GridBagLayout(Element... elements) {
-		return GridBagLayout(null, elements);
+	public static Element GridBagPanel(Element... elements) {
+		return GridBagPanel(null, elements);
 	}
 
 	public static Element FlowPanel(Consumer<Element> setup, Element... elements) {

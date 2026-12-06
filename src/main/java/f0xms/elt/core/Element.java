@@ -6,5 +6,5 @@ public interface Element {
 	void set(Constants key, Object value);
 
 	Object getRoot();
-	
+
 }
