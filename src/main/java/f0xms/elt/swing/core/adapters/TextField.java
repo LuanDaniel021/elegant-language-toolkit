@@ -31,11 +31,11 @@ public final class TextField extends Prototype<JTextField> {
 	}
 
 	private static void setText(JTextField jComponent, Object value) {
-		jComponent.setText((String) value);
+		jComponent.setText(value == null ? "" : (String) value);
 	}
 
 	private static void setTextAlign(JTextField jComponent, Object value) {
-		jComponent.setHorizontalAlignment((Integer) value);
+		jComponent.setHorizontalAlignment(value == null ? javax.swing.JTextField.LEADING : (Integer) value);
 	}
 
 }
