@@ -66,8 +66,8 @@ public final class Dimensions extends Fluent<Dimensions> {
 		this((Prototype<?>) null);
 	}
 
-	public static States to(Element el) {
-		return new States(el.getPrototype());
+	public static Dimensions to(Element el) {
+		return new Dimensions(el.getPrototype());
 	}
 
 	public Dimensions bounds(Rectangle value) {

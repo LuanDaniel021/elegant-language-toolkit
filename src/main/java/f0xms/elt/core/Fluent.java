@@ -13,20 +13,18 @@ public interface Fluent<T> {
 	@SuppressWarnings("unchecked")
 	default T setValueWithKey(Constants key, Object value) {
 		T self = (T) this;
-
-		getMethod(key)
-			.accept(
-				self,
-				value
-			);
-
+		if (getMethod(key) != null)
+			getMethod(key)
+				.accept(
+					self,
+					value
+				);
 		if (getPrototype() != null)
 			getPrototype()
 				.accept(
 					key,
 					value
 				);
-
 		return self;
 	}
 

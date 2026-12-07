@@ -73,7 +73,7 @@ public class Contents extends f0xms.elt.swing.core.Fluent<Contents> {
 		return setValueWithKey(ITEMS, value);
 	}
 
-	public Contents maximun(int value) {
+	public Contents maximum(int value) {
 		return setValueWithKey(MAXIMUM, value);
 	}
 
