@@ -32,15 +32,15 @@ public final class ProgressBar extends Prototype<JProgressBar> {
 	}
 
 	private static void setMinimum(JProgressBar jComponent, Object value) {
-		jComponent.setMinimum((Integer) value);
+		jComponent.setMinimum(value == null ? 0 : (Integer) value);
 	}
 
 	private static void setMaximum(JProgressBar jComponent, Object value) {
-		jComponent.setMaximum((Integer) value);
+		jComponent.setMaximum(value == null ? 100 : (Integer) value);
 	}
 
 	private static void setValue(JProgressBar jComponent, Object value) {
-		jComponent.setValue((Integer) value);
+		jComponent.setValue(value == null ? jComponent.getMinimum() : (Integer) value);
 	}
 
 }
