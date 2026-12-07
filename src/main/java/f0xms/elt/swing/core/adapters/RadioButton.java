@@ -33,7 +33,7 @@ public final class RadioButton extends Prototype<JRadioButton> {
 	}
 
 	private static void setSelected(JRadioButton jComponent, Object value) {
-		jComponent.setSelected((Boolean) value);
+		jComponent.setSelected(value != null && (Boolean) value);
 	}
 
 }
