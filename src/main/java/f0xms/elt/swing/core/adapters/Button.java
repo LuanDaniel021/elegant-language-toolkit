@@ -35,7 +35,7 @@ public final class Button extends Prototype<JButton> {
 	}
 
 	static void setTextAlign(JButton jComponent, Object value) {
-		jComponent.setHorizontalAlignment(value == null ? javax.swing.SwingConstants.LEADING : (Integer) value);
+		jComponent.setHorizontalAlignment(value == null ? javax.swing.SwingConstants.CENTER : (Integer) value);
 	}
 
 }
