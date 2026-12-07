@@ -21,6 +21,7 @@ import org.junit.Test;
 
 import f0xms.elt.swing.core.Constants;
 import f0xms.elt.swing.core.Fonts;
+import f0xms.elt.swing.core.SwingStyles;
 
 public class AdapterResetTest {
 
@@ -49,8 +50,12 @@ public class AdapterResetTest {
         element.set(Constants.STYLE_FOREGROUND, null);
         element.set(Constants.STYLE_BORDER, null);
 
-        assertNull(label.getForeground());
-        assertNull(label.getBorder());
+        assertEquals(SwingStyles.getDefaultForeground(label), label.getForeground());
+        assertEquals(SwingStyles.getDefaultBorder(label), label.getBorder());
+
+        label.setBackground(Color.RED);
+        element.set(Constants.STYLE_BACKGROUND, null);
+        assertEquals(SwingStyles.getDefaultBackground(label), label.getBackground());
     }
 
     @Test
