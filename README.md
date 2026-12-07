@@ -101,7 +101,7 @@ import static f0xms.elt.swing.Factory.*;
 
 Element title = Label("Welcome");
 Element action = Button("Continue");
-Element input = Input();
+Element input = TextField();
 Element content = Panel(title, input, action);
 ```
 
@@ -196,12 +196,12 @@ Adapters connect ELT properties to Swing components. Common behavior is reused w
 
 The factory currently provides constructors for:
 
-- **Basic controls:** `Label`, `Button`, `Input`, `Password`, `TextArea`
+- **Basic controls:** `Label`, `Button`, `TextField`, `Password`, `TextArea`
 - **Selection and value controls:** `CheckBox`, `RadioButton`, `ComboBox`, `Slider`, `Spinner`, `ProgressBar`
 - **Containers:** `Panel`, `BorderPanel`, `FlowPanel`, `GridPanel`, `GridBagPanel`
 - **Window root:** `Frame`
 
-Some factory methods are present but not implemented yet. In particular, `Menu`, `MenuItem` and `Separator` currently throw `UnsupportedOperationException`. `Row` and some `Column` construction paths are also unfinished.
+Some factory methods are present but not implemented yet. `Row` and some `Column` construction paths are still unfinished.
 
 ## Build and tests
 
