@@ -1,0 +1,113 @@
+package f0xms.elt.swing;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import java.awt.Color;
+import java.awt.Dimension;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JProgressBar;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+
+import org.junit.Test;
+
+import f0xms.elt.swing.core.Constants;
+
+public class AdapterResetTest {
+
+    @Test
+    public void nullTextClearsTextComponents() {
+        Element label = Factory.Label("Text");
+        Element button = Factory.Button("Text");
+        Element field = Factory.TextField("Text");
+
+        label.set(Constants.CONTENT_TEXT, null);
+        button.set(Constants.CONTENT_TEXT, null);
+        field.set(Constants.CONTENT_TEXT, null);
+
+        assertEquals("", ((JLabel) label.getRoot()).getText());
+        assertEquals("", ((JButton) button.getRoot()).getText());
+        assertEquals("", ((JTextField) field.getRoot()).getText());
+    }
+
+    @Test
+    public void nullStyleRestoresInheritedSwingValues() {
+        Element element = Factory.Label("Styled");
+        JLabel label = (JLabel) element.getRoot();
+
+        label.setForeground(Color.RED);
+        label.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+        element.set(Constants.STYLE_FOREGROUND, null);
+        element.set(Constants.STYLE_BORDER, null);
+
+        assertNull(label.getForeground());
+        assertNull(label.getBorder());
+    }
+
+    @Test
+    public void nullStateRestoresDefaultBooleanValues() {
+        Element element = Factory.Button("Enabled");
+        JButton button = (JButton) element.getRoot();
+
+        button.setEnabled(false);
+        button.setFocusable(false);
+        element.set(Constants.STATE_ENABLED, null);
+        element.set(Constants.STATE_FOCUSABLE, null);
+
+        assertTrue(button.isEnabled());
+        assertTrue(button.isFocusable());
+    }
+
+    @Test
+    public void nullAlignmentRestoresComponentDefault() {
+        Element label = Factory.Label("Aligned");
+        JLabel rendered = (JLabel) label.getRoot();
+
+        rendered.setHorizontalAlignment(SwingConstants.RIGHT);
+        label.set(Constants.STYLE_TEXT_ALIGNMENT, null);
+
+        assertEquals(SwingConstants.CENTER, rendered.getHorizontalAlignment());
+    }
+
+    @Test
+    public void nullItemsClearsComboBox() {
+        Element element = Factory.ComboBox("A", "B");
+        JComboBox<?> combo = (JComboBox<?>) element.getRoot();
+
+        element.set(Constants.CONTENT_ITEMS, null);
+
+        assertEquals(0, combo.getItemCount());
+        assertNull(combo.getSelectedItem());
+    }
+
+    @Test
+    public void nullNumericValuesRestoreRangeDefaults() {
+        Element element = Factory.ProgressBar(0, 200);
+        JProgressBar bar = (JProgressBar) element.getRoot();
+
+        element.set(Constants.CONTENT_MINIMUM, null);
+        element.set(Constants.CONTENT_MAXIMUM, null);
+        element.set(Constants.CONTENT_VALUE, null);
+
+        assertEquals(0, bar.getMinimum());
+        assertEquals(100, bar.getMaximum());
+        assertEquals(0, bar.getValue());
+    }
+
+    @Test
+    public void nullPreferredSizeClearsExplicitSize() {
+        Element element = Factory.Label("Size");
+        JLabel label = (JLabel) element.getRoot();
+
+        element.set(Constants.DIMENSION_PREFERRED_SIZE, new Dimension(100, 40));
+        element.set(Constants.DIMENSION_PREFERRED_SIZE, null);
+
+        assertFalse(label.isPreferredSizeSet());
+    }
+}
