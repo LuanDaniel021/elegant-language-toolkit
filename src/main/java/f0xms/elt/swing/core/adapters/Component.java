@@ -94,7 +94,7 @@ public class Component {
     }
 
     public static void jComponentSetFocusable(JComponent component, Object value) {
-        component.setFocusable(value != null && (Boolean) value);
+        component.setFocusable(value == null || (Boolean) value);
     }
 
     public static void jComponentSetOpaque(JComponent component, Object value) {
