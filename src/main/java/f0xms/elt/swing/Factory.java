@@ -25,8 +25,6 @@ import f0xms.elt.swing.core.adapters.Frame;
 import f0xms.elt.swing.core.adapters.Label;
 import f0xms.elt.swing.core.adapters.Menu;
 import f0xms.elt.swing.core.adapters.MenuItem;
-import f0xms.elt.swing.core.adapters.Menu;
-import f0xms.elt.swing.core.adapters.MenuItem;
 import f0xms.elt.swing.core.adapters.Panel;
 import f0xms.elt.swing.core.adapters.Password;
 import f0xms.elt.swing.core.adapters.ProgressBar;
@@ -35,7 +33,6 @@ import f0xms.elt.swing.core.adapters.Row;
 import f0xms.elt.swing.core.adapters.Separator;
 import f0xms.elt.swing.core.adapters.Slider;
 import f0xms.elt.swing.core.adapters.Spinner;
-import f0xms.elt.swing.core.adapters.Separator;
 import f0xms.elt.swing.core.adapters.TextArea;
 import f0xms.elt.swing.core.adapters.TextField;
 
@@ -115,21 +112,21 @@ public final class Factory {
 		return Label("");
 	}
 
-	public static Element Input(String value, Consumer<Element> setup) {
+	public static Element TextField(String value, Consumer<Element> setup) {
 		return Element(() -> new TextField(value), setup);
 	}
 
-	public static Element Input(Consumer<Element> setup) {
-		return Input("", setup);
+	public static Element TextField(Consumer<Element> setup) {
+		return TextField("", setup);
 	}
 
-	public static Element Input(String value) {
-		return Input(value, root -> {
+	public static Element TextField(String value) {
+		return TextField(value, root -> {
 		});
 	}
 
-	public static Element Input() {
-		return Input("");
+	public static Element TextField() {
+		return TextField("");
 	}
 
 	public static Element Button(String value, Consumer<Element> setup) {
