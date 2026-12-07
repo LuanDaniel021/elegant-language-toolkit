@@ -154,7 +154,7 @@ import f0xms.elt.swing.Layouts;
 
 Element content = Panel(
     Label("Name"),
-    Input()
+    TextField()
 );
 
 Layouts.to(content)
