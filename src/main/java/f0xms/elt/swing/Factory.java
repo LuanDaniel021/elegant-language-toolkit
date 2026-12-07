@@ -23,11 +23,14 @@ import f0xms.elt.swing.core.adapters.Column;
 import f0xms.elt.swing.core.adapters.ComboBox;
 import f0xms.elt.swing.core.adapters.Frame;
 import f0xms.elt.swing.core.adapters.Label;
+import f0xms.elt.swing.core.adapters.Menu;
+import f0xms.elt.swing.core.adapters.MenuItem;
 import f0xms.elt.swing.core.adapters.Panel;
 import f0xms.elt.swing.core.adapters.Password;
 import f0xms.elt.swing.core.adapters.ProgressBar;
 import f0xms.elt.swing.core.adapters.RadioButton;
 import f0xms.elt.swing.core.adapters.Row;
+import f0xms.elt.swing.core.adapters.Separator;
 import f0xms.elt.swing.core.adapters.Slider;
 import f0xms.elt.swing.core.adapters.Spinner;
 import f0xms.elt.swing.core.adapters.TextArea;
@@ -271,16 +274,16 @@ public final class Factory {
 		return Element(() -> new Spinner());
 	}
 
-	public static Element Menu(String value, Object... labels) {
-		throw new UnsupportedOperationException("Menu is not implemented yet.");
+	public static Element Menu(String value, Object... items) {
+		return Element(() -> new Menu(value, items));
 	}
 
 	public static Element MenuItem(String value) {
-		throw new UnsupportedOperationException("MenuItem is not implemented yet.");
+		return Element(() -> new MenuItem(value));
 	}
 
 	public static Element Separator() {
-		throw new UnsupportedOperationException("Separator is not implemented yet.");
+		return Element(() -> new Separator());
 	}
 
 	public static Element Column(Row... elements) {
