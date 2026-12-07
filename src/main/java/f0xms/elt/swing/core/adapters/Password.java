@@ -1,15 +1,15 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import javax.swing.JPasswordField;
 
 import f0xms.elt.core.Constants;
-import f0xms.elt.swing.Content;
 import f0xms.elt.swing.core.Prototype;
 
 public final class Password extends Prototype<JPasswordField> {
@@ -21,11 +21,11 @@ public final class Password extends Prototype<JPasswordField> {
 
 		//		PROTOTYPE.put(Style.TEXT_ALIGN, Input::jTextFieldSetTextAlign);
 
-		HANDLERS.put(Content.TEXT, Password::setText);
+		HANDLERS.put(CONTENT_TEXT, Password::setText);
 	}
 
-	public Password(String value, Consumer<?> setup) {
-		super( new JPasswordField(value), HANDLERS );
+	public Password(String value) {
+		super(new JPasswordField(value), HANDLERS);
 	}
 
 	private static void setText(JPasswordField jComponent, Object value) {

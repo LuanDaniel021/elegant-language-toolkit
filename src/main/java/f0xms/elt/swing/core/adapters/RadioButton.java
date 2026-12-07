@@ -1,16 +1,16 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.CONTENT_SELECTED;
+import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import javax.swing.JRadioButton;
 
 import f0xms.elt.core.Constants;
-import f0xms.elt.swing.Content;
-import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
 
 public final class RadioButton extends Prototype<JRadioButton> {
@@ -19,13 +19,13 @@ public final class RadioButton extends Prototype<JRadioButton> {
 
 	static {
 		Component.setup(new Prototype<JRadioButton>(null, HANDLERS));
-		HANDLERS.put(Content.TEXT, RadioButton::setText);
-		HANDLERS.put(Content.SELECTED, RadioButton::setSelected);
+		HANDLERS.put(CONTENT_TEXT, RadioButton::setText);
+		HANDLERS.put(CONTENT_SELECTED, RadioButton::setSelected);
 	}
 
-	public RadioButton(String value, Consumer<Element> setup) {
-		super( new JRadioButton(value), HANDLERS);
-		
+	public RadioButton(String value) {
+		super(new JRadioButton(value), HANDLERS);
+
 	}
 
 	private static void setText(JRadioButton jComponent, Object value) {

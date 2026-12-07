@@ -9,7 +9,7 @@ public class Column extends Element {
 
 	public Column(Element... elements) {
 
-		super( null );
+		super(null, null);
 
 		this.elements = elements;
 

@@ -1,17 +1,18 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
+import static f0xms.elt.swing.core.Constants.STYLE_FONT_STYLE;
+import static f0xms.elt.swing.core.Constants.STYLE_TEXT_ALIGNMENT;
+
 import java.awt.Font;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import javax.swing.JTextField;
 
 import f0xms.elt.core.Constants;
-import f0xms.elt.swing.Content;
-import f0xms.elt.swing.Style;
 import f0xms.elt.swing.core.Prototype;
 
 public final class TextField extends Prototype<JTextField> {
@@ -20,13 +21,13 @@ public final class TextField extends Prototype<JTextField> {
 
 	static {
 		Component.setup(new Prototype<JTextField>(null, HANDLERS));
-		HANDLERS.put(Style.TEXT_ALIGN, TextField::setTextAlign);
-		HANDLERS.put(Content.TEXT, TextField::setText);
+		HANDLERS.put(STYLE_TEXT_ALIGNMENT, TextField::setTextAlign);
+		HANDLERS.put(CONTENT_TEXT, TextField::setText);
 	}
 
-	public TextField(String value, Consumer<?> setup) {
-		super( new JTextField(value), HANDLERS);
-		set(Style.FONT_STYLE, Font.PLAIN);
+	public TextField(String value) {
+		super(new JTextField(value), HANDLERS);
+		accept(STYLE_FONT_STYLE, Font.PLAIN);
 	}
 
 	private static void setText(JTextField jComponent, Object value) {

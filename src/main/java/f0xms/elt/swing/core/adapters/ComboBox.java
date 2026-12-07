@@ -1,15 +1,16 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.CONTENT_ITEMS;
+import static f0xms.elt.swing.core.Constants.CONTENT_VALUE;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import javax.swing.JComboBox;
 
 import f0xms.elt.core.Constants;
-import f0xms.elt.swing.Content;
 import f0xms.elt.swing.core.Prototype;
 
 public final class ComboBox extends Prototype<JComboBox<Object>> {
@@ -18,12 +19,12 @@ public final class ComboBox extends Prototype<JComboBox<Object>> {
 
 	static {
 		Component.setup(new Prototype<JComboBox<Object>>(null, HANDLERS));
-		HANDLERS.put(Content.ITEMS, ComboBox::setItems);
-		HANDLERS.put(Content.VALUE, ComboBox::setValue);
+		HANDLERS.put(CONTENT_ITEMS, ComboBox::setItems);
+		HANDLERS.put(CONTENT_VALUE, ComboBox::setValue);
 	}
 
-	public ComboBox(Object[] items, Consumer<?> setup) {
-		super( new JComboBox<Object>(items), HANDLERS );
+	public ComboBox(Object[] items) {
+		super(new JComboBox<Object>(items), HANDLERS);
 	}
 
 	private static void setItems(JComboBox<Object> combo, Object value) {

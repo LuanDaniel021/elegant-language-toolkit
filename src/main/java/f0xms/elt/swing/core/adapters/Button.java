@@ -3,13 +3,12 @@ package f0xms.elt.swing.core.adapters;
 
 import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
 import static f0xms.elt.swing.core.Constants.STYLE_FONT_STYLE;
-import static f0xms.elt.swing.core.Constants.STYLE_TEXT_ALIGN;
+import static f0xms.elt.swing.core.Constants.STYLE_TEXT_ALIGNMENT;
 
 import java.awt.Font;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import javax.swing.JButton;
 
@@ -22,13 +21,13 @@ public final class Button extends Prototype<JButton> {
 
 	static {
 		Component.setup(new Prototype<JButton>(null, HANDLERS));
-		HANDLERS.put(STYLE_TEXT_ALIGN, Button::setTextAlign);
+		HANDLERS.put(STYLE_TEXT_ALIGNMENT, Button::setTextAlign);
 		HANDLERS.put(CONTENT_TEXT, Button::setText);
 	}
 
-	public Button(String value, Consumer<?> setup) {
+	public Button(String value) {
 		super(new JButton(value), HANDLERS);
-		set(STYLE_FONT_STYLE, Font.PLAIN);
+		accept(STYLE_FONT_STYLE, Font.PLAIN);
 	}
 
 	private static void setText(JButton jComponent, Object value) {

@@ -38,9 +38,9 @@ public final class Factory {
 	private Factory() {
 	}
 
-	public static Element Element(Supplier<Prototype<?>> supplier) {
+	public static Element Element(Supplier<Prototype<?>> supplier, Consumer<Element> setup) {
 		if (SwingUtilities.isEventDispatchThread()) {
-			return Element( supplier.get() );
+			return Element(supplier.get(), setup);
 		}
 
 		AtomicReference<Element> result = new AtomicReference<Element>();
@@ -50,7 +50,7 @@ public final class Factory {
 		try {
 			SwingUtilities.invokeAndWait(() -> {
 				try {
-					result.set( Element(supplier.get()) );
+					result.set(Element(supplier.get(), setup));
 				}
 				catch (RuntimeException exception) {
 					failure.set(exception);
@@ -71,17 +71,29 @@ public final class Factory {
 
 		return result.get();
 	}
-	
+
+	public static Element Element(Supplier<Prototype<?>> supplier) {
+		return Element(supplier, null);
+	}
+
+	public static Element Element(Prototype<?> prototype, Consumer<Element> setup) {
+		return new Element(prototype, setup);
+	}
+
 	public static Element Element(Prototype<?> prototype) {
-		return new Element(prototype);
+		return new Element(prototype, null);
+	}
+
+	public static Element Element(Element element) {
+		return Element(element.getPrototype());
 	}
 
 	public static Element Frame() {
-		return Element(() -> new Frame());
+		return Element(() -> new Frame(), null);
 	}
 
 	public static Element Label(String value, Consumer<Element> setup) {
-		return Element(() -> new Label(value, setup));
+		return Element(() -> new Label(value), setup);
 	}
 
 	public static Element Label(Consumer<Element> setup) {
@@ -98,7 +110,7 @@ public final class Factory {
 	}
 
 	public static Element Input(String value, Consumer<Element> setup) {
-		return Element(() -> new TextField(value, setup));
+		return Element(() -> new TextField(value), setup);
 	}
 
 	public static Element Input(Consumer<Element> setup) {
@@ -115,7 +127,7 @@ public final class Factory {
 	}
 
 	public static Element Button(String value, Consumer<Element> setup) {
-		return Element(() -> new Button(value, setup));
+		return Element(() -> new Button(value), setup);
 	}
 
 	public static Element Button(Consumer<Element> setup) {
@@ -128,7 +140,7 @@ public final class Factory {
 	}
 
 	public static Element Panel(LayoutManager layout, Consumer<Element> setup, Element... elements) {
-		return Element(() -> new Panel(layout, setup, elements));
+		return Element(() -> new Panel(layout, elements), setup);
 	}
 
 	public static Element Panel(Consumer<Element> setup, Element... elements) {
@@ -192,7 +204,7 @@ public final class Factory {
 	}
 
 	public static Element Password(String value, Consumer<Element> setup) {
-		return Element(() -> new Password(value, setup));
+		return Element(() -> new Password(value), setup);
 	}
 
 	public static Element Password(String value) {
@@ -204,7 +216,7 @@ public final class Factory {
 	}
 
 	public static Element TextArea(String value, Consumer<Element> setup) {
-		return Element(() -> new TextArea(value, setup));
+		return Element(() -> new TextArea(value), setup);
 	}
 
 	public static Element TextArea(String value) {
@@ -216,7 +228,7 @@ public final class Factory {
 	}
 
 	public static Element CheckBox(String value, Consumer<Element> setup) {
-		return Element(() -> new CheckBox(value, setup));
+		return Element(() -> new CheckBox(value), setup);
 	}
 
 	public static Element CheckBox(String value) {
@@ -224,7 +236,7 @@ public final class Factory {
 	}
 
 	public static Element RadioButton(String value, Consumer<Element> setup) {
-		return Element(() -> new RadioButton(value, setup));
+		return Element(() -> new RadioButton(value), setup);
 	}
 
 	public static Element RadioButton(String value) {
@@ -232,7 +244,7 @@ public final class Factory {
 	}
 
 	public static Element ComboBox(Object[] items, Consumer<Element> setup) {
-		return Element(() -> new ComboBox(items, setup));
+		return Element(() -> new ComboBox(items), setup);
 	}
 
 	public static Element ComboBox(Object... items) {
@@ -240,7 +252,7 @@ public final class Factory {
 	}
 
 	public static Element Slider(int minimum, int maximum, int value, Consumer<Element> setup) {
-		return Element(() -> new Slider(minimum, maximum, value, setup));
+		return Element(() -> new Slider(minimum, maximum, value), setup);
 	}
 
 	public static Element Slider(int minimum, int maximum) {
@@ -248,7 +260,7 @@ public final class Factory {
 	}
 
 	public static Element ProgressBar(int minimum, int maximum, int value, Consumer<Element> setup) {
-		return Element(() -> new ProgressBar(minimum, maximum, value, setup));
+		return Element(() -> new ProgressBar(minimum, maximum, value), setup);
 	}
 
 	public static Element ProgressBar(int minimum, int maximum) {

@@ -1,6 +1,8 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.CONTENT_VALUE;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
@@ -9,7 +11,6 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
 import f0xms.elt.core.Constants;
-import f0xms.elt.swing.Content;
 import f0xms.elt.swing.core.Prototype;
 
 public final class Spinner extends Prototype<JSpinner> {
@@ -18,7 +19,7 @@ public final class Spinner extends Prototype<JSpinner> {
 
 	static {
 		Component.setup(new Prototype<JSpinner>(null, HANDLERS));
-		HANDLERS.put(Content.VALUE, Spinner::setValue);
+		HANDLERS.put(CONTENT_VALUE, Spinner::setValue);
 	}
 
 	public Spinner() {

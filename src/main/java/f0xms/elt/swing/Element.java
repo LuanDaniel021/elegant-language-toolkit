@@ -1,11 +1,7 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.core.Constants.ELEMENT;
-import static f0xms.elt.swing.core.Constants.ELEMENT_CLASS;
-import static f0xms.elt.swing.core.Constants.ELEMENT_ID;
 import static f0xms.elt.swing.core.Constants.ELEMENT_NAME;
-import static f0xms.elt.swing.core.Constants.ELEMENT_TYPE;
 
 import java.util.function.Consumer;
 
@@ -14,45 +10,25 @@ import f0xms.elt.swing.core.Prototype;
 
 public class Element {
 
-	public static final Constants SET = ELEMENT,
-		ID = ELEMENT_ID,
-		TYPE = ELEMENT_TYPE,
-		NAME = ELEMENT_NAME,
-		CLASS = ELEMENT_CLASS;
+	public static final Constants NAME = ELEMENT_NAME;
 
 	private final Prototype<?> prototype;
 
-	@SafeVarargs
-	protected Element(Prototype<?> prototype, Consumer<Element>... setups) {
-
+	protected Element(Prototype<?> prototype, Consumer<Element> setup) {
 		this.prototype = prototype;
-
-		for (Consumer<Element> setup : setups) {
-			if (setup != null) {
-				setup.accept(this);
-			}
+		if (setup != null) {
+			setup.accept(this);
 		}
-
-	}
-	
-	protected Element(Prototype<?> prototype) {
-		this( prototype, r -> {} );
 	}
 
-	@SafeVarargs
-	public Element(Element element, Consumer<Element>... setups) {
-		this( element.prototype, setups );
+	public void set(Constants key, Object value) {
+		prototype.accept(key, value);
 	}
 
-	
-	public void set( Constants key, Object value ) {
-		prototype.set(key, value);
-	}
-	
 	Prototype<?> getPrototype() {
 		return prototype;
 	}
-	
+
 	public Object getRoot() {
 		return prototype.getRoot();
 	}

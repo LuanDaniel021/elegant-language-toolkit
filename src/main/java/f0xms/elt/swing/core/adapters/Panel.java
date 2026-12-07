@@ -1,6 +1,8 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER;
+
 import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.FlowLayout;
@@ -14,14 +16,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
 import f0xms.elt.core.Constants;
 import f0xms.elt.swing.Element;
-import f0xms.elt.swing.Layout;
 import f0xms.elt.swing.core.Prototype;
 
 public final class Panel extends Prototype<JPanel> {
@@ -32,12 +32,12 @@ public final class Panel extends Prototype<JPanel> {
 		Component.setup(new Prototype<JPanel>(null, HANDLERS));
 	}
 
-	public Panel(LayoutManager manager, Consumer<?> setup, Element... elements) {
+	public Panel(LayoutManager manager, Element... elements) {
 
 		super(new JPanel(manager), HANDLERS);
 
 		JPanel jPanel = getRoot();
-		
+
 		if (manager == null) _add(jPanel, elements);
 		else {
 
@@ -70,7 +70,7 @@ public final class Panel extends Prototype<JPanel> {
 
 			JComponent child = (JComponent) element.getRoot();
 
-			container.add(child, child.getClientProperty(Layout.BORDER));
+			container.add(child, child.getClientProperty(LAYOUT_BORDER));
 		}
 
 	}

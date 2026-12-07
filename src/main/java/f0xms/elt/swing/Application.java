@@ -1,8 +1,11 @@
 
 package f0xms.elt.swing;
 
+import static f0xms.elt.swing.Factory.Frame;
+
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.util.function.Function;
 
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
@@ -11,49 +14,53 @@ public interface Application {
 
 	public void start(Element frame);
 
-	public static JFrame invoke(Window window) {
+	public static void invoke(Window window) {
+
 		if (window == null) {
-
 			throw new IllegalArgumentException("Window cannot be null.");
-
 		}
-
-		Element frm = window.getFrame();
-
-		Object object = frm.getRoot();
-
-		JFrame frame = (JFrame) object;
 
 		SwingUtilities.invokeLater(
 			() -> {
+				Function<Element, Application> application = window.getApplication();
+
+				Element frame = Frame();
+				
+				Application app = application.apply( frame );
+
+				if (app == null) {
+					throw new IllegalStateException("Application supplier returned null.");
+				}
+
+				JFrame jFrame = (JFrame) frame.getRoot();
 
 				// Identificação
 
-				frame.setTitle(window.getTitle());
+				jFrame.setTitle(window.getTitle());
 
-				frame.setName(window.getName());
+				jFrame.setName(window.getName());
 
-				frame.setIconImage(window.getIcon());
+				jFrame.setIconImage(window.getIcon());
 
 				// Dimensões
 
-				frame.setSize(window.getWidth(), window.getHeight());
+				jFrame.setSize(window.getWidth(), window.getHeight());
 
-				frame.setMinimumSize(
+				jFrame.setMinimumSize(
 					new Dimension(
 						window.getMinWidth(),
 						window.getMinHeight()
 					)
 				);
 
-				frame.setMaximumSize(
+				jFrame.setMaximumSize(
 					new Dimension(
 						window.getMaxWidth(),
 						window.getMaxHeight()
 					)
 				);
 
-				frame.setPreferredSize(
+				jFrame.setPreferredSize(
 					new Dimension(
 						window.getPrefWidth(),
 						window.getPrefHeight()
@@ -62,54 +69,53 @@ public interface Application {
 
 				// Posição
 
-				frame.setLocation(
+				jFrame.setLocation(
 					window.getLocationX(),
 					window.getLocationY()
 				);
 
 				// Comportamento
 
-				frame.setDefaultCloseOperation(
+				jFrame.setDefaultCloseOperation(
 					window.getDefaultCloseOperation()
 				);
 
-				frame.setResizable(window.isResizable());
+				jFrame.setResizable(window.isResizable());
 
-				frame.setAlwaysOnTop(window.isAlwaysOnTop());
+				jFrame.setAlwaysOnTop(window.isAlwaysOnTop());
 
-				frame.setFocusable(window.isFocusable());
+				jFrame.setFocusable(window.isFocusable());
 
-				frame.setFocusableWindowState(window.isFocusableWindowState());
+				jFrame.setFocusableWindowState(window.isFocusableWindowState());
 
-				frame.setAutoRequestFocus(window.isAutoRequestFocus());
+				jFrame.setAutoRequestFocus(window.isAutoRequestFocus());
 
-				frame.setEnabled(window.isEnabled());
+				jFrame.setEnabled(window.isEnabled());
 
 				// Estado da janela
 
-				frame.setExtendedState(window.getExtendedState());
+				jFrame.setExtendedState(window.getExtendedState());
 
-				frame.setUndecorated(window.isUndecorated());
+				jFrame.setUndecorated(window.isUndecorated());
 
-				frame.setOpacity(window.getOpacity());
+				jFrame.setOpacity(window.getOpacity());
 
 				// Aparência
 
-				frame.setCursor(Cursor.getDefaultCursor());
+				jFrame.setCursor(Cursor.getDefaultCursor());
 
 				// Renderização e exibição
 
-				frame.pack();
+				jFrame.pack();
 
-				frame.setLocationRelativeTo(
+				jFrame.setLocationRelativeTo(
 					window.getLocationRelativeTo()
 				);
 
-				frame.setVisible(window.isVisible());
+				jFrame.setVisible(window.isVisible());
 			}
 		);
 
-		return frame;
 	}
 
 }

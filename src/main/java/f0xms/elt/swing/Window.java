@@ -1,26 +1,26 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.Factory.Frame;
-
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.image.BufferedImage;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 import javax.swing.JFrame;
 
 public class Window {
 
-	private final Element frame;
-
-	private String title = "",
+	private String
+		title = "",
 		name = "";
 
-	private int defaultCloseOperation = JFrame.EXIT_ON_CLOSE,
+	private int
+		defaultCloseOperation = JFrame.EXIT_ON_CLOSE,
 		extendedState = JFrame.NORMAL;
 
-	private int locationX = 0,
+	private int 
+		locationX = 0,
 		locationY = 0,
 		width = 0,
 		height = 0,
@@ -33,7 +33,8 @@ public class Window {
 
 	private float opacity = 1.0f;
 
-	private boolean resizable = true,
+	private boolean
+		resizable = true,
 		alwaysOnTop = false,
 		focusable = true,
 		focusableWindowState = true,
@@ -48,26 +49,27 @@ public class Window {
 
 	private BufferedImage icon = null;
 
-	public Window(Element frame) {
-		this.frame = frame;
+	private final Function<Element, Application> application;
+
+	public Window(Function<Element, Application> application) {
+		this.application = application;
 	}
 
 	public static Window to(Supplier<Application> supplier) {
+
 		if (supplier == null) {
 			throw new IllegalArgumentException("Application supplier cannot be null.");
 		}
 
-		Window window = new Window(Frame());
+		return new Window(
+			(frame) -> {
+				Application app = supplier.get();
 
-		Application app = supplier.get();
+				app.start(frame);
 
-		if (app == null) {
-			throw new IllegalStateException("Application supplier returned null.");
-		}
-
-		app.start(window.getFrame());
-
-		return window;
+				return app;
+			}
+		);
 	}
 
 	public Window title(String value) {
@@ -226,10 +228,6 @@ public class Window {
 	}
 
 	// TODO get / set
-
-	public Element getFrame() {
-		return frame;
-	}
 
 	public String getTitle() {
 		return title;
@@ -437,6 +435,10 @@ public class Window {
 
 	public void setIcon(BufferedImage icon) {
 		this.icon = icon;
+	}
+
+	public Function<Element, Application> getApplication() {
+		return application;
 	}
 
 }

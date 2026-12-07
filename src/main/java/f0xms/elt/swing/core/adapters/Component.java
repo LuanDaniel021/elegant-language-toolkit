@@ -1,6 +1,33 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.CONTENT_TOOLTIP_TEXT;
+import static f0xms.elt.swing.core.Constants.DIMENSION_BOUNDS;
+import static f0xms.elt.swing.core.Constants.DIMENSION_LOCATION;
+import static f0xms.elt.swing.core.Constants.DIMENSION_MAXIMUM_SIZE;
+import static f0xms.elt.swing.core.Constants.DIMENSION_MINIMUM_SIZE;
+import static f0xms.elt.swing.core.Constants.DIMENSION_PREFERRED_SIZE;
+import static f0xms.elt.swing.core.Constants.DIMENSION_SIZE;
+import static f0xms.elt.swing.core.Constants.ELEMENT_NAME;
+import static f0xms.elt.swing.core.Constants.LAYOUT_ALIGNMENT_X;
+import static f0xms.elt.swing.core.Constants.LAYOUT_ALIGNMENT_Y;
+import static f0xms.elt.swing.core.Constants.LAYOUT_MANAGER;
+import static f0xms.elt.swing.core.Constants.STATE_AUTOSCROLLS;
+import static f0xms.elt.swing.core.Constants.STATE_DOUBLE_BUFFERED;
+import static f0xms.elt.swing.core.Constants.STATE_ENABLED;
+import static f0xms.elt.swing.core.Constants.STATE_FOCUSABLE;
+import static f0xms.elt.swing.core.Constants.STATE_OPAQUE;
+import static f0xms.elt.swing.core.Constants.STATE_VISIBLE;
+import static f0xms.elt.swing.core.Constants.STYLE_BACKGROUND;
+import static f0xms.elt.swing.core.Constants.STYLE_BORDER;
+import static f0xms.elt.swing.core.Constants.STYLE_CURSOR;
+import static f0xms.elt.swing.core.Constants.STYLE_FONT;
+import static f0xms.elt.swing.core.Constants.STYLE_FONT_NAME;
+import static f0xms.elt.swing.core.Constants.STYLE_FONT_SIZE;
+import static f0xms.elt.swing.core.Constants.STYLE_FONT_STYLE;
+import static f0xms.elt.swing.core.Constants.STYLE_FONT_WEIGHT;
+import static f0xms.elt.swing.core.Constants.STYLE_FOREGROUND;
+
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -15,10 +42,7 @@ import java.util.Map;
 import javax.swing.JComponent;
 import javax.swing.border.Border;
 
-import f0xms.elt.swing.Layout;
 import f0xms.elt.swing.core.Prototype;
-
-import static f0xms.elt.swing.core.Constants.*;
 
 public class Component {
 
@@ -42,19 +66,19 @@ public class Component {
 		prototype.put(STYLE_BORDER, Component::jComponentSetBorder);
 		prototype.put(STYLE_CURSOR, Component::jComponentSetCursor);
 
-		prototype.put(DIMENSIONS_BOUNDS, Component::jComponentSetBounds);
-		prototype.put(DIMENSIONS_LOCATION, Component::jComponentSetLocation);
-		prototype.put(DIMENSIONS_SIZE, Component::jComponentSetSize);
-		prototype.put(DIMENSIONS_PREFERRED_SIZE, Component::jComponentSetPreferedSize);
-		prototype.put(DIMENSIONS_MAXIMUM_SIZE, Component::jComponentSetMaximunSize);
-		prototype.put(DIMENSIONS_MINIMUM_SIZE, Component::jComponentSetMinimunSize);
+		prototype.put(DIMENSION_BOUNDS, Component::jComponentSetBounds);
+		prototype.put(DIMENSION_LOCATION, Component::jComponentSetLocation);
+		prototype.put(DIMENSION_SIZE, Component::jComponentSetSize);
+		prototype.put(DIMENSION_PREFERRED_SIZE, Component::jComponentSetPreferedSize);
+		prototype.put(DIMENSION_MAXIMUM_SIZE, Component::jComponentSetMaximunSize);
+		prototype.put(DIMENSION_MINIMUM_SIZE, Component::jComponentSetMinimunSize);
 
-		prototype.put(TOOLTIP_TEXT, Component::jComponentSetTooltipText);
+		prototype.put(CONTENT_TOOLTIP_TEXT, Component::jComponentSetTooltipText);
 
-		prototype.put(ALIGNMENT_X, Component::jComponentSetAlignmentX);
-		prototype.put(ALIGNMENT_Y, Component::jComponentSetAlignmentY);
+		prototype.put(LAYOUT_ALIGNMENT_X, Component::jComponentSetAlignmentX);
+		prototype.put(LAYOUT_ALIGNMENT_Y, Component::jComponentSetAlignmentY);
 
-		prototype.put(Layout.MANAGER, Component::jComponentSetLayout);
+		prototype.put(LAYOUT_MANAGER, Component::jComponentSetLayout);
 
 		return prototype;
 	}

@@ -1,15 +1,15 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import javax.swing.JTextArea;
 
 import f0xms.elt.core.Constants;
-import f0xms.elt.swing.Content;
 import f0xms.elt.swing.core.Prototype;
 
 public final class TextArea extends Prototype<JTextArea> {
@@ -18,11 +18,11 @@ public final class TextArea extends Prototype<JTextArea> {
 
 	static {
 		Component.setup(new Prototype<JTextArea>(null, HANDLERS));
-		HANDLERS.put(Content.TEXT, TextArea::setText);
+		HANDLERS.put(CONTENT_TEXT, TextArea::setText);
 	}
 
-	public TextArea(String value, Consumer<?> setup) {
-		super( new JTextArea(value), HANDLERS );
+	public TextArea(String value) {
+		super(new JTextArea(value), HANDLERS);
 	}
 
 	public static void setText(JTextArea jComponent, Object value) {

@@ -8,11 +8,7 @@ public enum Constants implements f0xms.elt.core.Constants {
 
 	// Component Identity
 
-	ELEMENT,      // : Element
-	ELEMENT_ID,   // : STRING
 	ELEMENT_NAME, // : STRING
-	ELEMENT_TYPE, // : STRING
-	ELEMENT_CLASS,// : STRING
 
 	// State
 
@@ -27,23 +23,12 @@ public enum Constants implements f0xms.elt.core.Constants {
 	// Dimensions
 
 	DIMENSION,
-	DIMENSIONS_BOUNDS, 			// : RECTANGLE
-	DIMENSIONS_LOCATION, 		// : POINT
-	DIMENSIONS_SIZE, 			// : DIMENSION
-	DIMENSIONS_MINIMUM_SIZE, 	// : DIMENSION
-	DIMENSIONS_PREFERRED_SIZE, 	// : DIMENSION
-	DIMENSIONS_MAXIMUM_SIZE, 	// : DIMENSION
-
-	// Tooltip
-
-	TOOLTIP_TEXT, // : STRING
-
-	// Alignment
-
-	ALIGNMENT_X, 	// : FLOAT
-	ALIGNMENT_Y, 	// : FLOAT
-
-	// --- 
+	DIMENSION_BOUNDS, 			// : RECTANGLE
+	DIMENSION_LOCATION, 		// : POINT
+	DIMENSION_SIZE, 			// : DIMENSION
+	DIMENSION_MINIMUM_SIZE, 	// : DIMENSION
+	DIMENSION_PREFERRED_SIZE, 	// : DIMENSION
+	DIMENSION_MAXIMUM_SIZE, 	// : DIMENSION
 
 	// Content
 
@@ -59,6 +44,8 @@ public enum Constants implements f0xms.elt.core.Constants {
 	CONTENT_ITEMS,
 	CONTENT_MINIMUM,
 	CONTENT_MAXIMUM,
+	
+	CONTENT_TOOLTIP_TEXT, // : STRING
 
 	// Appearance
 
@@ -69,7 +56,7 @@ public enum Constants implements f0xms.elt.core.Constants {
 	STYLE_CURSOR, 		// : CURSOR
 
 	STYLE,
-	STYLE_TEXT_ALIGN,
+	STYLE_TEXT_ALIGNMENT,
 	STYLE_FONT_NAME,
 	STYLE_FONT_SIZE,
 	STYLE_TEXT_COLOR,
@@ -92,4 +79,6 @@ public enum Constants implements f0xms.elt.core.Constants {
 	LAYOUT_BORDER_BOTTOM,
 	LAYOUT_GRID_COLUMNS,
 	LAYOUT_GAP,
+	LAYOUT_ALIGNMENT_X, 	// : FLOAT
+	LAYOUT_ALIGNMENT_Y, 	// : FLOAT
 }

@@ -1,18 +1,37 @@
 
 package f0xms.elt.core;
 
-public interface Fluent {
+import java.util.Map;
+import java.util.function.BiConsumer;
 
-	Object[] getValues();
-
-	Constants[] getKeys();
+public interface Fluent<T> {
 
 	Prototype<?> getPrototype();
 
-	default void apply(Constants key, Object value) {
-		if ( getPrototype() != null ) {
-			getPrototype().set(key, value);
-		}
+	Map<Constants, BiConsumer<T, Object>> getMethods();
+
+	@SuppressWarnings("unchecked")
+	default T setValueWithKey(Constants key, Object value) {
+		T self = (T) this;
+
+		getMethod(key)
+			.accept(
+				self,
+				value
+			);
+
+		if (getPrototype() != null)
+			getPrototype()
+				.accept(
+					key,
+					value
+				);
+
+		return self;
+	}
+
+	default BiConsumer<T, Object> getMethod(Constants key) {
+		return getMethods().get(key);
 	}
 
 }

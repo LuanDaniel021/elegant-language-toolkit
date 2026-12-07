@@ -26,39 +26,37 @@ public interface Prototype<T> {
 		return getHandlers().get(key);
 	}
 
-	default void setter(T comp, Object value) {
-		Fluent fluent = (Fluent) value;
-
-		Object[] values = fluent.getValues();
-
-		Constants[] keys = fluent.getKeys();
-
-		for (int idx = 0; idx < keys.length; idx++) {
-
-			Constants key = keys[idx];
-
-			if (get(key) != null) {
-
-				Object val = values[idx];
-
-				if (val != null)
-
-					get(key)
-
-						.accept(comp, val);
-
-			}
-
-		}
-	}
-
-	default void set(Constants key, Object value) {
+	default void accept(Constants key, Object value) {
 
 		BiConsumer<T, Object> handler = get(key);
 
 		if (handler != null) {
 			handler.accept(getRoot(), value);
 		}
+
+	}
+
+	default void setter(T comp, Object fluent) {
+
+		((Fluent<?>) fluent).getMethods()
+
+			.forEach(
+
+				(key, val) -> {
+
+					if (get(key) != null) {
+
+						if (val != null)
+
+							get(key)
+
+								.accept(comp, val);
+
+					}
+
+				}
+
+			);
 
 	}
 

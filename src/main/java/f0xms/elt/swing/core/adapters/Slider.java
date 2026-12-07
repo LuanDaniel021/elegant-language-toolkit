@@ -1,16 +1,17 @@
 
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.Constants.CONTENT_MAXIMUM;
+import static f0xms.elt.swing.core.Constants.CONTENT_MINIMUM;
+import static f0xms.elt.swing.core.Constants.CONTENT_VALUE;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import javax.swing.JSlider;
 
 import f0xms.elt.core.Constants;
-import f0xms.elt.swing.Content;
-import f0xms.elt.swing.Element;
 import f0xms.elt.swing.core.Prototype;
 
 public final class Slider extends Prototype<JSlider> {
@@ -20,13 +21,13 @@ public final class Slider extends Prototype<JSlider> {
 	static {
 		Component.setup(new Prototype<JSlider>(null, HANDLERS));
 
-		HANDLERS.put(Content.MINIMUM, Slider::setMinimum);
-		HANDLERS.put(Content.MAXIMUM, Slider::setMaximum);
-		HANDLERS.put(Content.VALUE, Slider::setValue);
+		HANDLERS.put(CONTENT_MINIMUM, Slider::setMinimum);
+		HANDLERS.put(CONTENT_MAXIMUM, Slider::setMaximum);
+		HANDLERS.put(CONTENT_VALUE, Slider::setValue);
 
 	}
 
-	public Slider(int minimum, int maximum, int value, Consumer<Element> setup) {
+	public Slider(int minimum, int maximum, int value) {
 		super(new JSlider(minimum, maximum, value), HANDLERS);
 	}
 
