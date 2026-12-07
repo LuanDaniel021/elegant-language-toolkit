@@ -27,15 +27,12 @@ import static f0xms.elt.swing.core.Constants.STYLE_FONT_STYLE;
 import static f0xms.elt.swing.core.Constants.STYLE_FONT_WEIGHT;
 import static f0xms.elt.swing.core.Constants.STYLE_FOREGROUND;
 
-import java.awt.Color;
-import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.LayoutManager;
 import java.awt.Point;
 import java.awt.Rectangle;
 
 import javax.swing.JComponent;
-import javax.swing.border.Border;
 
 import f0xms.elt.swing.core.Fonts;
 import f0xms.elt.swing.core.SwingStyles;
