@@ -10,6 +10,9 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuItem;
+import javax.swing.JSeparator;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JProgressBar;
@@ -76,8 +79,31 @@ public class ElementTest {
 		assertNotNull(rendered.getBorder());
 	}
 
-	@Test(expected = UnsupportedOperationException.class)
-	public void unsupportedMenuFailsExplicitly() {
-		Factory.Menu("File");
+	@Test
+	public void factoryCreatesMenuComponents() {
+		Element menu = Factory.Menu("File", "New", "Open");
+		Element item = Factory.MenuItem("Save");
+		Element separator = Factory.Separator();
+
+		assertTrue(menu.getRoot() instanceof JMenu);
+		assertTrue(item.getRoot() instanceof JMenuItem);
+		assertTrue(separator.getRoot() instanceof JSeparator);
+		assertEquals(2, ((JMenu) menu.getRoot()).getItemCount());
+	}
+
+	@Test
+	public void menuAcceptsExistingElementItems() {
+		Element item = Factory.MenuItem("Exit");
+		Element menu = Factory.Menu("File", item, Factory.Separator());
+
+		JMenu rendered = (JMenu) menu.getRoot();
+		assertEquals(2, rendered.getMenuComponentCount());
+		assertSame(item.getRoot(), rendered.getMenuComponent(0));
+		assertTrue(rendered.getMenuComponent(1) instanceof JSeparator);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void menuRejectsUnsupportedItems() {
+		Factory.Menu("File", Integer.valueOf(10));
 	}
 }
