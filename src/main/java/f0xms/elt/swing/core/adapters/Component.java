@@ -34,13 +34,11 @@ import java.awt.Font;
 import java.awt.LayoutManager;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.font.TextAttribute;
-import java.util.HashMap;
-import java.util.Map;
 
 import javax.swing.JComponent;
 import javax.swing.border.Border;
 
+import f0xms.elt.swing.core.Fonts;
 import f0xms.elt.swing.core.Prototype;
 
 public class Component {
@@ -118,7 +116,7 @@ public class Component {
     }
 
     public static void jComponentSetFont(JComponent component, Object value) {
-        component.setFont((Font) value);
+        Fonts.setFont(component, value);
     }
 
     public static void jComponentSetBorder(JComponent component, Object value) {
@@ -170,37 +168,18 @@ public class Component {
     }
 
     static void jComponentSetFontName(JComponent component, Object value) {
-        if (value == null) {
-            component.setFont(null);
-            return;
-        }
-        Font current = component.getFont();
-        component.setFont(new Font((String) value, current.getStyle(), current.getSize()));
+        Fonts.setName(component, (String) value);
     }
 
     static void jComponentSetFontSize(JComponent component, Object value) {
-        if (value == null) {
-            component.setFont(null);
-            return;
-        }
-        component.setFont(component.getFont().deriveFont((Float) value));
+        Fonts.setSize(component, (Float) value);
     }
 
     static void jComponentSetFontStyle(JComponent component, Object value) {
-        if (value == null) {
-            component.setFont(null);
-            return;
-        }
-        component.setFont(component.getFont().deriveFont((Integer) value));
+        Fonts.setStyle(component, (Integer) value);
     }
 
     static void jComponentSetFontWeight(JComponent component, Object value) {
-        if (value == null) {
-            component.setFont(null);
-            return;
-        }
-        Map<TextAttribute, Float> attributes = new HashMap<>();
-        attributes.put(TextAttribute.WEIGHT, (Float) value);
-        component.setFont(component.getFont().deriveFont(attributes));
+        Fonts.setWeight(component, (Float) value);
     }
 }
