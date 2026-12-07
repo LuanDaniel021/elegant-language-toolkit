@@ -38,6 +38,7 @@ import javax.swing.JComponent;
 import javax.swing.border.Border;
 
 import f0xms.elt.swing.core.Fonts;
+import f0xms.elt.swing.core.SwingStyles;
 import f0xms.elt.swing.core.Prototype;
 
 public class Component {
@@ -107,11 +108,11 @@ public class Component {
     }
 
     public static void jComponentSetFreground(JComponent component, Object value) {
-        component.setForeground((Color) value);
+        SwingStyles.setForeground(component, value);
     }
 
     public static void jComponentSetBackground(JComponent component, Object value) {
-        component.setBackground((Color) value);
+        SwingStyles.setBackground(component, value);
     }
 
     public static void jComponentSetFont(JComponent component, Object value) {
@@ -119,11 +120,11 @@ public class Component {
     }
 
     public static void jComponentSetBorder(JComponent component, Object value) {
-        component.setBorder((Border) value);
+        SwingStyles.setBorder(component, value);
     }
 
     public static void jComponentSetCursor(JComponent component, Object value) {
-        component.setCursor((Cursor) value);
+        SwingStyles.setCursor(component, value);
     }
 
     public static void jComponentSetBounds(JComponent component, Object value) {
