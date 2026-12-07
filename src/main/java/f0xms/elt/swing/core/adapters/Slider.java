@@ -32,15 +32,15 @@ public final class Slider extends Prototype<JSlider> {
 	}
 
 	private static void setMinimum(JSlider jComponent, Object value) {
-		jComponent.setMinimum((Integer) value);
+		jComponent.setMinimum(value == null ? 0 : (Integer) value);
 	}
 
 	private static void setMaximum(JSlider jComponent, Object value) {
-		jComponent.setMaximum((Integer) value);
+		jComponent.setMaximum(value == null ? 100 : (Integer) value);
 	}
 
 	private static void setValue(JSlider jComponent, Object value) {
-		jComponent.setValue((Integer) value);
+		jComponent.setValue(value == null ? 50 : (Integer) value);
 	}
 
 }
