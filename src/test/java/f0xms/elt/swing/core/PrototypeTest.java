@@ -6,7 +6,6 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.fail;
 
 import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicReference;
 
 import javax.swing.JLabel;
 
@@ -21,7 +20,7 @@ public class PrototypeTest {
         JLabel label = new JLabel();
         Prototype<JLabel> prototype = new Prototype<JLabel>(label, new HashMap<Constants, java.util.function.BiConsumer<JLabel, Object>>());
 
-        prototype.put(f0xms.elt.swing.core.Constants.CONTENT_TEXT, JLabel::setText);
+        prototype.put(f0xms.elt.swing.core.Constants.CONTENT_TEXT, (component, value) -> component.setText((String) value));
         prototype.accept(f0xms.elt.swing.core.Constants.CONTENT_TEXT, "ELT");
 
         assertEquals("ELT", label.getText());
@@ -43,7 +42,7 @@ public class PrototypeTest {
         JLabel label = new JLabel();
         Prototype<JLabel> prototype = new Prototype<JLabel>(label, new HashMap<Constants, java.util.function.BiConsumer<JLabel, Object>>());
 
-        java.util.function.BiConsumer<JLabel, Object> handler = JLabel::setText;
+        java.util.function.BiConsumer<JLabel, Object> handler = (component, value) -> component.setText((String) value);
         prototype.put(f0xms.elt.swing.core.Constants.CONTENT_TEXT, handler);
 
         assertSame(handler, prototype.get(f0xms.elt.swing.core.Constants.CONTENT_TEXT));
@@ -55,7 +54,7 @@ public class PrototypeTest {
         Prototype<JLabel> prototype = new Prototype<JLabel>(new JLabel(), new HashMap<Constants, java.util.function.BiConsumer<JLabel, Object>>());
 
         try {
-            prototype.put(null, JLabel::setText);
+            prototype.put(null, (component, value) -> component.setText((String) value));
             fail("Expected IllegalArgumentException");
         }
         catch (IllegalArgumentException expected) {
