@@ -34,6 +34,6 @@ public final class CheckBox extends Prototype<JCheckBox> {
 	}
 
 	private static void setSelected(JCheckBox jComponent, Object value) {
-		jComponent.setSelected((Boolean) value);
+		jComponent.setSelected(value != null && (Boolean) value);
 	}
 }
