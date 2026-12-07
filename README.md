@@ -14,6 +14,7 @@ Instead of configuring every Swing component through a long sequence of setters,
 - [Creating an application](#creating-an-application)
 - [Creating elements](#creating-elements)
 - [Configuring properties](#configuring-properties)
+- [Java object compatibility](#java-object-compatibility)
 - [Core concepts](#core-concepts)
 - [Available components](#available-components)
 - [Build and tests](#build-and-tests)
@@ -163,6 +164,65 @@ Layouts.to(content)
 ```
 
 The available properties depend on the element's adapter. A property is applied when the corresponding adapter provides a handler for it.
+
+## Java object compatibility
+
+ELT does not require every property to be represented as a string. Its fluent domains accept the corresponding Java and Swing objects directly whenever an object overload is available.
+
+For example, colors can be provided as either a string or a `java.awt.Color`:
+
+```java
+import java.awt.Color;
+
+Element panel = Panel();
+
+Styles.to(panel)
+    .background(new Color(30, 40, 50))
+    .foreground(Color.WHITE);
+
+// The string overload is also available:
+Styles.to(panel)
+    .background("#1E2832")
+    .foreground("#FFFFFF");
+```
+
+The string form is a convenience for color values. It is converted to a `Color`; it does not mean that the property itself is limited to strings.
+
+Other properties accept native Java objects too:
+
+```java
+import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.Dimension;
+import java.awt.Point;
+import java.awt.Rectangle;
+import javax.swing.border.EmptyBorder;
+
+Element content = Panel();
+
+Styles.to(content)
+    .font(new Font("Dialog", Font.BOLD, 16))
+    .border(new EmptyBorder(12, 16, 12, 16))
+    .cursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+Dimensions.to(content)
+    .preferred_size(new Dimension(320, 180))
+    .location(new Point(20, 30))
+    .bounds(new Rectangle(20, 30, 320, 180));
+```
+
+The same object-based approach is available through the generic property operation when the element supports that property:
+
+```java
+import java.awt.Color;
+
+Element title = Label("Welcome");
+
+title.set(Styles.FOREGROUND, Color.BLUE);
+title.set(Styles.FONT, new Font("Dialog", Font.PLAIN, 18));
+```
+
+The accepted type depends on the property handler registered by the element's adapter. ELT forwards the object to that handler, which applies it to the underlying Swing component. This keeps compatibility with normal Java/Swing types while allowing the fluent API to provide convenient overloads.
 
 ## Core concepts
 
