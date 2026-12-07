@@ -11,16 +11,13 @@ import javax.swing.JFrame;
 
 public class Window {
 
-	private String
-		title = "",
+	private String title = "",
 		name = "";
 
-	private int
-		defaultCloseOperation = JFrame.EXIT_ON_CLOSE,
+	private int defaultCloseOperation = JFrame.EXIT_ON_CLOSE,
 		extendedState = JFrame.NORMAL;
 
-	private int 
-		locationX = 0,
+	private int locationX = 0,
 		locationY = 0,
 		width = 0,
 		height = 0,
@@ -33,8 +30,7 @@ public class Window {
 
 	private float opacity = 1.0f;
 
-	private boolean
-		resizable = true,
+	private boolean resizable = true,
 		alwaysOnTop = false,
 		focusable = true,
 		focusableWindowState = true,

@@ -44,7 +44,7 @@ public enum Constants implements f0xms.elt.core.Constants {
 	CONTENT_ITEMS,
 	CONTENT_MINIMUM,
 	CONTENT_MAXIMUM,
-	
+
 	CONTENT_TOOLTIP_TEXT, // : STRING
 
 	// Appearance

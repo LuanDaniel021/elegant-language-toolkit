@@ -37,20 +37,19 @@ public interface Prototype<T> {
 	}
 
 	default void setter(T comp, Object fluent) {
-
-		((Fluent<?>) fluent).getMethods()
+		((Fluent<?>) fluent).getValues()
 
 			.forEach(
 
-				(key, val) -> {
+				(key, value) -> {
 
 					if (get(key) != null) {
 
-						if (val != null)
+						if (value != null)
 
 							get(key)
 
-								.accept(comp, val);
+								.accept(comp, value);
 
 					}
 

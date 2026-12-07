@@ -22,7 +22,7 @@ import f0xms.elt.swing.core.Prototype;
 
 public final class Dimensions extends Fluent<Dimensions> {
 
-	private static final Map<Constants, BiConsumer<Dimensions, Object>> HANDLERS = new HashMap<>();
+	private static final Map<Constants, BiConsumer<Dimensions, Object>> map = new HashMap<>();
 
 	//@formatter:off
 	public static Constants SET = DIMENSION,
@@ -33,12 +33,12 @@ public final class Dimensions extends Fluent<Dimensions> {
 		PREFERRED_SIZE = DIMENSION_PREFERRED_SIZE,
 		SIZE           = DIMENSION_SIZE;
 	static {
-		HANDLERS.put(DIMENSION_BOUNDS,         ( dimension, value ) -> dimension.bounds        = (Rectangle) value);
-		HANDLERS.put(DIMENSION_LOCATION,       ( dimension, value ) -> dimension.location      = (Point)     value);
-		HANDLERS.put(DIMENSION_MAXIMUM_SIZE,   ( dimension, value ) -> dimension.maximumSize   = (Dimension) value);
-		HANDLERS.put(DIMENSION_MINIMUM_SIZE,   ( dimension, value ) -> dimension.minimumSize   = (Dimension) value);
-		HANDLERS.put(DIMENSION_PREFERRED_SIZE, ( dimension, value ) -> dimension.preferredSize = (Dimension) value);
-		HANDLERS.put(DIMENSION_SIZE,           ( dimension, value ) -> dimension.size          = (Dimension) value );
+		map.put(BOUNDS,         ( dimension, value ) -> dimension.bounds        = (Rectangle) value);
+		map.put(LOCATION,       ( dimension, value ) -> dimension.location      = (Point)     value);
+		map.put(MAXIMUM_SIZE,   ( dimension, value ) -> dimension.maximumSize   = (Dimension) value);
+		map.put(MINIMUM_SIZE,   ( dimension, value ) -> dimension.minimumSize   = (Dimension) value);
+		map.put(PREFERRED_SIZE, ( dimension, value ) -> dimension.preferredSize = (Dimension) value);
+		map.put(SIZE,           ( dimension, value ) -> dimension.size          = (Dimension) value);
 	}
 	//@formatter:on
 
@@ -55,7 +55,7 @@ public final class Dimensions extends Fluent<Dimensions> {
 	protected Dimension size;
 
 	Dimensions(Prototype<?> prototype) {
-		super(HANDLERS, prototype);
+		super(map, prototype);
 	}
 
 	public Dimensions(Element element) {
@@ -108,5 +108,18 @@ public final class Dimensions extends Fluent<Dimensions> {
 
 	public Dimensions size(int w, int h) {
 		return size(new Dimension(w, h));
+	}
+
+	//@formatter:off
+	@Override
+	public Map<Constants, Object> getValues() {
+		Map<Constants, Object> map = new HashMap<>();
+		map.put(DIMENSION_BOUNDS,         bounds       );
+		map.put(DIMENSION_LOCATION,       location     );
+		map.put(DIMENSION_MAXIMUM_SIZE,   maximumSize  );
+		map.put(DIMENSION_MINIMUM_SIZE,   minimumSize  );
+		map.put(DIMENSION_PREFERRED_SIZE, preferredSize);
+		map.put(DIMENSION_SIZE,           size         );
+		return map;
 	}
 }

@@ -19,7 +19,7 @@ import f0xms.elt.swing.core.Prototype;
 
 public final class States extends Fluent<States> {
 
-	private static final Map<Constants, BiConsumer<States, Object>> HANDLERS = new HashMap<>();
+	private static final Map<Constants, BiConsumer<States, Object>> map = new HashMap<>();
 
 	//@formatter:off
 	public static final Constants SET = STATE,
@@ -31,12 +31,12 @@ public final class States extends Fluent<States> {
 		VISIBLE         = STATE_VISIBLE;
 		;
 	static {
-		HANDLERS.put(AUTOSCROLLS,     ( state, value ) -> state.autoscrolls    = (Boolean) value);
-		HANDLERS.put(DOUBLE_BUFFERED, ( state, value ) -> state.doubleBuffered = (Boolean) value);
-		HANDLERS.put(ENABLED,         ( state, value ) -> state.enabled        = (Boolean) value);
-		HANDLERS.put(FOCUSABLE,       ( state, value ) -> state.focusable      = (Boolean) value);
-		HANDLERS.put(OPAQUE,          ( state, value ) -> state.opaque         = (Boolean) value);
-		HANDLERS.put(VISIBLE,         ( state, value ) -> state.visible        = (Boolean) value);
+		map.put(AUTOSCROLLS,     ( state, value ) -> state.autoscrolls    = (Boolean) value);
+		map.put(DOUBLE_BUFFERED, ( state, value ) -> state.doubleBuffered = (Boolean) value);
+		map.put(ENABLED,         ( state, value ) -> state.enabled        = (Boolean) value);
+		map.put(FOCUSABLE,       ( state, value ) -> state.focusable      = (Boolean) value);
+		map.put(OPAQUE,          ( state, value ) -> state.opaque         = (Boolean) value);
+		map.put(VISIBLE,         ( state, value ) -> state.visible        = (Boolean) value);
 	}
 	//@formatter:on
 
@@ -53,7 +53,7 @@ public final class States extends Fluent<States> {
 	protected Boolean visible;
 
 	States(Prototype<?> prototype) {
-		super(HANDLERS, prototype);
+		super(map, prototype);
 	}
 
 	public States(Element element) {
@@ -90,6 +90,19 @@ public final class States extends Fluent<States> {
 
 	public States visible(boolean value) {
 		return setValueWithKey(VISIBLE, value);
+	}
+
+	//@formatter:off
+	@Override
+	public Map<Constants, Object> getValues() {
+		Map<Constants, Object> map = new HashMap<>();
+		map.put(AUTOSCROLLS,     autoscrolls   );
+		map.put(DOUBLE_BUFFERED, doubleBuffered);
+		map.put(ENABLED,         enabled       );
+		map.put(FOCUSABLE,       focusable     );
+		map.put(OPAQUE,          opaque        );
+		map.put(VISIBLE,         visible       );
+		return map;
 	}
 
 }

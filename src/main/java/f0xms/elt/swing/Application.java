@@ -25,8 +25,8 @@ public interface Application {
 				Function<Element, Application> application = window.getApplication();
 
 				Element frame = Frame();
-				
-				Application app = application.apply( frame );
+
+				Application app = application.apply(frame);
 
 				if (app == null) {
 					throw new IllegalStateException("Application supplier returned null.");

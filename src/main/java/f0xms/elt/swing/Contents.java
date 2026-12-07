@@ -93,4 +93,17 @@ public class Contents extends f0xms.elt.swing.core.Fluent<Contents> {
 		return setValueWithKey(TEXT, value);
 	}
 
+	//@formatter:off
+	@Override
+	public Map<Constants, Object> getValues() {
+		Map<Constants, Object> map = new HashMap<>();
+		map.put(CONTENT_ITEMS,    items   );
+		map.put(CONTENT_MAXIMUM,  maximum );
+		map.put(CONTENT_MINIMUM,  minimum );
+		map.put(CONTENT_SELECTED, selected);
+		map.put(CONTENT_SRC,      src     );
+		map.put(CONTENT_TEXT,     text    );
+		return map;
+	}
+
 }

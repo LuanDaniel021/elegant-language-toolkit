@@ -19,7 +19,7 @@ import f0xms.elt.swing.core.Prototype;
 
 public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 
-	private static final Map<Constants, BiConsumer<Layouts, Object>> HANDLERS = new HashMap<>();
+	private static final Map<Constants, BiConsumer<Layouts, Object>> map = new HashMap<>();
 
 	//@formatter:off
 	public static final Constants SET = LAYOUT,
@@ -31,11 +31,11 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 		GRID_COLUMNS = LAYOUT_GRID_COLUMNS,
 		SPACING      = LAYOUT_SPACING;
 	static {
-		HANDLERS.put(ALIGNMENT_X,  ( layout, value ) -> layout.alignmentX  = (Float)   value);
-		HANDLERS.put(ALIGNMENT_Y,  ( layout, value ) -> layout.alignmentY  = (Float)   value);
-		HANDLERS.put(GAP,          ( layout, value ) -> layout.gap         = (Integer) value);
-		HANDLERS.put(GRID_COLUMNS, ( layout, value ) -> layout.gridColumns = (Integer) value);
-		HANDLERS.put(SPACING,      ( layout, value ) -> layout.spacing     = (Integer) value);
+		map.put(ALIGNMENT_X,  ( layout, value ) -> layout.alignmentX  = (Float)   value);
+		map.put(ALIGNMENT_Y,  ( layout, value ) -> layout.alignmentY  = (Float)   value);
+		map.put(GAP,          ( layout, value ) -> layout.gap         = (Integer) value);
+		map.put(GRID_COLUMNS, ( layout, value ) -> layout.gridColumns = (Integer) value);
+		map.put(SPACING,      ( layout, value ) -> layout.spacing     = (Integer) value);
 	}
 	//@formatter:on
 
@@ -50,7 +50,7 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 	protected Integer spacing;
 
 	Layouts(Prototype<?> prototype) {
-		super(HANDLERS, prototype);
+		super(map, prototype);
 	}
 
 	public Layouts(Element element) {
@@ -84,4 +84,17 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 	public Layouts spacing(int value) {
 		return setValueWithKey(SPACING, value);
 	}
+
+	//@formatter:off
+	@Override
+	public Map<Constants, Object> getValues() {
+		Map<Constants, Object> map = new HashMap<>();
+		map.put(ALIGNMENT_X,  alignmentX );
+		map.put(ALIGNMENT_Y,  alignmentY );
+		map.put(GAP,          gap        );
+		map.put(GRID_COLUMNS, gridColumns);
+		map.put(SPACING,      spacing    );
+		return map;
+	}
+
 }

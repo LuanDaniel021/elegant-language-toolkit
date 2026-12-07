@@ -31,7 +31,7 @@ import f0xms.elt.swing.core.Toolset;
 
 public final class Styles extends Fluent<Styles> {
 
-	private static final Map<Constants, BiConsumer<Styles, Object>> HANDLERS = new HashMap<>();
+	private static final Map<Constants, BiConsumer<Styles, Object>> map = new HashMap<>();
 
 	//@formatter:off
 	public static final Constants SET = STYLE,
@@ -46,16 +46,16 @@ public final class Styles extends Fluent<Styles> {
 		FOREGROUND      = STYLE_FOREGROUND,
 		TEXT_ALIGNMENT  = STYLE_TEXT_ALIGNMENT;
 	static {
-		HANDLERS.put(BACKGROUND,     ( style, value ) -> style.background    = (Color)   value);
-		HANDLERS.put(BORDER,         ( style, value ) -> style.border        = (Border)  value);
-		HANDLERS.put(CURSOR,         ( style, value ) -> style.cursor        = (Cursor)  value);
-		HANDLERS.put(FONT,           ( style, value ) -> style.font          = (Font)    value);
-		HANDLERS.put(FONT_NAME,      ( style, value ) -> style.fontName      = (String)  value);
-		HANDLERS.put(FONT_SIZE,      ( style, value ) -> style.fontSize      = (Float)   value);
-		HANDLERS.put(FONT_STYLE,     ( style, value ) -> style.fontStyle     = (Integer) value);
-		HANDLERS.put(FONT_WEIGHT,    ( style, value ) -> style.fontWeight    = (Float)   value);
-		HANDLERS.put(FOREGROUND,     ( style, value ) -> style.foreground    = (Color)   value);
-		HANDLERS.put(TEXT_ALIGNMENT, ( style, value ) -> style.textAlignment = (Integer) value);
+		map.put(BACKGROUND,     ( style, value ) -> style.background    = (Color)   value);
+		map.put(BORDER,         ( style, value ) -> style.border        = (Border)  value);
+		map.put(CURSOR,         ( style, value ) -> style.cursor        = (Cursor)  value);
+		map.put(FONT,           ( style, value ) -> style.font          = (Font)    value);
+		map.put(FONT_NAME,      ( style, value ) -> style.fontName      = (String)  value);
+		map.put(FONT_SIZE,      ( style, value ) -> style.fontSize      = (Float)   value);
+		map.put(FONT_STYLE,     ( style, value ) -> style.fontStyle     = (Integer) value);
+		map.put(FONT_WEIGHT,    ( style, value ) -> style.fontWeight    = (Float)   value);
+		map.put(FOREGROUND,     ( style, value ) -> style.foreground    = (Color)   value);
+		map.put(TEXT_ALIGNMENT, ( style, value ) -> style.textAlignment = (Integer) value);
 	}
 	//@formatter:on
 
@@ -80,7 +80,7 @@ public final class Styles extends Fluent<Styles> {
 	protected Integer textAlignment;
 
 	Styles(Prototype<?> prototype) {
-		super(HANDLERS, prototype);
+		super(map, prototype);
 	}
 
 	public Styles(Element element) {
@@ -169,6 +169,23 @@ public final class Styles extends Fluent<Styles> {
 
 	public Styles text_alignment(Integer value) {
 		return setValueWithKey(TEXT_ALIGNMENT, value);
+	}
+
+	//@formatter:off
+	@Override
+	public Map<Constants, Object> getValues() {
+		Map<Constants, Object> map = new HashMap<>();
+		map.put(BACKGROUND,     background   );
+		map.put(BORDER,         border       );
+		map.put(CURSOR,         cursor       );
+		map.put(FONT,           font         );
+		map.put(FONT_NAME,      fontName     );
+		map.put(FONT_SIZE,      fontSize     );
+		map.put(FONT_STYLE,     fontStyle    );
+		map.put(FONT_WEIGHT,    fontWeight   );
+		map.put(FOREGROUND,     foreground   );
+		map.put(TEXT_ALIGNMENT, textAlignment);
+		return map;
 	}
 
 }
