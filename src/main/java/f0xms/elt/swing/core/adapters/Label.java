@@ -37,7 +37,7 @@ public final class Label extends Prototype<JLabel> {
 	}
 
 	private static void setText(JLabel jComponent, Object value) {
-		jComponent.setText((String) value);
+		jComponent.setText(value == null ? "" : (String) value);
 	}
 
 	private static void setIcon(JLabel jComponent, Object value) {
@@ -55,7 +55,7 @@ public final class Label extends Prototype<JLabel> {
 	}
 
 	static void jLabelSetTextAlign(JLabel jComponent, Object value) {
-		jComponent.setHorizontalAlignment((Integer) value);
+		jComponent.setHorizontalAlignment(value == null ? javax.swing.SwingConstants.LEADING : (Integer) value);
 	}
 
 }
