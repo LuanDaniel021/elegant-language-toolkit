@@ -27,7 +27,7 @@ public final class Spinner extends Prototype<JSpinner> {
 	}
 
 	private static void setValue(JSpinner spinner, Object value) {
-		if (!(value instanceof Number)) {
+		if (value == null) { spinner.setValue(0); return; }\n\t\tif (!(value instanceof Number)) {
 			throw new IllegalArgumentException("Spinner value must be a number.");
 		}
 		spinner.setValue(value);
