@@ -30,7 +30,7 @@ public class ElementTest {
 	public void factoryCreatesSwingComponents() {
 		assertTrue(Factory.Label("Label").getRoot() instanceof JLabel);
 		assertTrue(Factory.Button("Button").getRoot() instanceof JButton);
-		assertTrue(Factory.Input().getRoot() instanceof JTextField);
+		assertTrue(Factory.TextField().getRoot() instanceof JTextField);
 		assertTrue(Factory.Panel().getRoot() instanceof JPanel);
 	}
 
