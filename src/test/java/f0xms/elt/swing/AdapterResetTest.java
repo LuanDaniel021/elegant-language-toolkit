@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -14,10 +15,12 @@ import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 
 import org.junit.Test;
 
 import f0xms.elt.swing.core.Constants;
+import f0xms.elt.swing.core.Fonts;
 
 public class AdapterResetTest {
 
