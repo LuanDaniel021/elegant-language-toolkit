@@ -3,6 +3,7 @@ package f0xms.elt.swing;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import java.awt.Color;
@@ -15,7 +16,6 @@ import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.UIManager;
 
 import org.junit.Test;
 
@@ -113,4 +113,42 @@ public class AdapterResetTest {
 
         assertFalse(label.isPreferredSizeSet());
     }
+    @Test
+    public void nullFontPropertiesRestoreSwingThemeDefaults() {
+        Element element = Factory.Label("Font");
+        JLabel label = (JLabel) element.getRoot();
+        Font defaults = Fonts.getDefault(label);
+
+        element.set(Constants.STYLE_FONT_SIZE, 24f);
+        assertEquals(24f, label.getFont().getSize2D(), 0f);
+        element.set(Constants.STYLE_FONT_SIZE, null);
+        assertEquals(defaults.getSize2D(), label.getFont().getSize2D(), 0f);
+
+        element.set(Constants.STYLE_FONT_NAME, "Monospaced");
+        assertEquals("Monospaced", label.getFont().getName());
+        element.set(Constants.STYLE_FONT_NAME, null);
+        assertEquals(defaults.getName(), label.getFont().getName());
+
+        element.set(Constants.STYLE_FONT_STYLE, Font.BOLD);
+        assertEquals(Font.BOLD, label.getFont().getStyle());
+        element.set(Constants.STYLE_FONT_STYLE, null);
+        assertEquals(defaults.getStyle(), label.getFont().getStyle());
+
+        element.set(Constants.STYLE_FONT, null);
+        assertNotNull(label.getFont());
+        assertEquals(defaults, label.getFont());
+    }
+
+    @Test
+    public void fontPropertiesCanBeAppliedAfterNullFont() {
+        Element element = Factory.Label("Font");
+        JLabel label = (JLabel) element.getRoot();
+
+        element.set(Constants.STYLE_FONT, null);
+        element.set(Constants.STYLE_FONT_SIZE, 19f);
+
+        assertNotNull(label.getFont());
+        assertEquals(19f, label.getFont().getSize2D(), 0f);
+    }
 }
+
