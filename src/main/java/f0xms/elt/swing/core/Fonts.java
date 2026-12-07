@@ -69,8 +69,8 @@ public final class Fonts {
         return font == null ? getDefault(component) : font;
     }
 
-    public static void setFont(JComponent component, Font value) {
-        component.setFont(value == null ? getDefault(component) : value);
+    public static void setFont(JComponent component, Object value) {
+        component.setFont(value == null ? getDefault(component) : (Font) value);
     }
 
     public static void setName(JComponent component, String value) {
