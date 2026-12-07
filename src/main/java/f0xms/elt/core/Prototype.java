@@ -27,12 +27,10 @@ public interface Prototype<T> {
 	}
 
 	default void accept(Constants key, Object value) {
-		if ( value != null ) {
-			BiConsumer<T, Object> handler = get(key);
+		BiConsumer<T, Object> handler = get(key);
 
-			if (handler != null) {
-				handler.accept(getRoot(), value);
-			}	
+		if (handler != null) {
+			handler.accept(getRoot(), value);
 		}
 	}
 
@@ -43,14 +41,10 @@ public interface Prototype<T> {
 
 				(key, value) -> {
 
-					if (get(key) != null) {
+					BiConsumer<T, Object> handler = get(key);
 
-						if (value != null)
-
-							get(key)
-
-								.accept(comp, value);
-
+					if (handler != null) {
+						handler.accept(comp, value);
 					}
 
 				}
