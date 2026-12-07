@@ -17,9 +17,6 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.Insets;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.BiConsumer;
 
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
@@ -30,8 +27,6 @@ import f0xms.elt.swing.core.Prototype;
 import f0xms.elt.swing.core.Toolset;
 
 public final class Styles extends Fluent<Styles> {
-
-	private static final Map<Constants, BiConsumer<Styles, Object>> map = new HashMap<>();
 
 	//@formatter:off
 	public static final Constants SET = STYLE,
@@ -45,42 +40,21 @@ public final class Styles extends Fluent<Styles> {
 		FONT_WEIGHT     = STYLE_FONT_WEIGHT,
 		FOREGROUND      = STYLE_FOREGROUND,
 		TEXT_ALIGNMENT  = STYLE_TEXT_ALIGNMENT;
-	static {
-		map.put(BACKGROUND,     ( style, value ) -> style.background    = (Color)   value);
-		map.put(BORDER,         ( style, value ) -> style.border        = (Border)  value);
-		map.put(CURSOR,         ( style, value ) -> style.cursor        = (Cursor)  value);
-		map.put(FONT,           ( style, value ) -> style.font          = (Font)    value);
-		map.put(FONT_NAME,      ( style, value ) -> style.fontName      = (String)  value);
-		map.put(FONT_SIZE,      ( style, value ) -> style.fontSize      = (Float)   value);
-		map.put(FONT_STYLE,     ( style, value ) -> style.fontStyle     = (Integer) value);
-		map.put(FONT_WEIGHT,    ( style, value ) -> style.fontWeight    = (Float)   value);
-		map.put(FOREGROUND,     ( style, value ) -> style.foreground    = (Color)   value);
-		map.put(TEXT_ALIGNMENT, ( style, value ) -> style.textAlignment = (Integer) value);
-	}
 	//@formatter:on
 
-	protected Color background;
-
-	protected Border border;
-
-	protected Cursor cursor;
-
-	protected Font font;
-
-	protected String fontName;
-
-	protected Float fontSize;
-
-	protected Integer fontStyle;
-
-	protected Float fontWeight;
-
-	protected Color foreground;
-
-	protected Integer textAlignment;
-
 	Styles(Prototype<?> prototype) {
-		super(map, prototype);
+		super(prototype,
+			BACKGROUND,
+			BORDER,
+			CURSOR,
+			FONT,
+			FONT_NAME,
+			FONT_SIZE,
+			FONT_STYLE,
+			FONT_WEIGHT,
+			FOREGROUND,
+			TEXT_ALIGNMENT
+		);
 	}
 
 	public Styles(Element element) {
@@ -96,7 +70,7 @@ public final class Styles extends Fluent<Styles> {
 	}
 
 	public Styles background(Color value) {
-		return setValueWithKey(BACKGROUND, value);
+		return setValue(BACKGROUND, value);
 	}
 
 	public Styles background(String value) {
@@ -104,7 +78,7 @@ public final class Styles extends Fluent<Styles> {
 	}
 
 	public Styles border(Border value) {
-		return setValueWithKey(BORDER, value);
+		return setValue(BORDER, value);
 	}
 
 	public Styles border(Insets value) {
@@ -124,7 +98,7 @@ public final class Styles extends Fluent<Styles> {
 	}
 
 	public Styles cursor(Cursor value) {
-		return setValueWithKey(CURSOR, value);
+		return setValue(CURSOR, value);
 	}
 
 	public Styles cursor(int value) {
@@ -132,15 +106,15 @@ public final class Styles extends Fluent<Styles> {
 	}
 
 	public Styles font(Font value) {
-		return setValueWithKey(FONT, value);
+		return setValue(FONT, value);
 	}
 
 	public Styles font_name(String value) {
-		return setValueWithKey(FONT_NAME, value);
+		return setValue(FONT_NAME, value);
 	}
 
 	public Styles font_size(int value) {
-		return setValueWithKey(FONT_SIZE, (float) value);
+		return setValue(FONT_SIZE, (float) value);
 	}
 
 	public Styles font_style(String value) {
@@ -148,15 +122,15 @@ public final class Styles extends Fluent<Styles> {
 	}
 
 	public Styles font_style(int value) {
-		return setValueWithKey(FONT_STYLE, value);
+		return setValue(FONT_STYLE, value);
 	}
 
 	public Styles font_weight(float value) {
-		return setValueWithKey(FONT_WEIGHT, value);
+		return setValue(FONT_WEIGHT, value);
 	}
 
 	public Styles foreground(Color value) {
-		return setValueWithKey(FOREGROUND, value);
+		return setValue(FOREGROUND, value);
 	}
 
 	public Styles foreground(String value) {
@@ -168,24 +142,7 @@ public final class Styles extends Fluent<Styles> {
 	}
 
 	public Styles text_alignment(Integer value) {
-		return setValueWithKey(TEXT_ALIGNMENT, value);
-	}
-
-	//@formatter:off
-	@Override
-	public Map<Constants, Object> getValues() {
-		Map<Constants, Object> map = new HashMap<>();
-		map.put(BACKGROUND,     background   );
-		map.put(BORDER,         border       );
-		map.put(CURSOR,         cursor       );
-		map.put(FONT,           font         );
-		map.put(FONT_NAME,      fontName     );
-		map.put(FONT_SIZE,      fontSize     );
-		map.put(FONT_STYLE,     fontStyle    );
-		map.put(FONT_WEIGHT,    fontWeight   );
-		map.put(FOREGROUND,     foreground   );
-		map.put(TEXT_ALIGNMENT, textAlignment);
-		return map;
+		return setValue(TEXT_ALIGNMENT, value);
 	}
 
 }
