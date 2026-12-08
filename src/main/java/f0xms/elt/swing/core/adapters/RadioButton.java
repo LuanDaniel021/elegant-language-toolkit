@@ -1,8 +1,8 @@
 
 package f0xms.elt.swing.core.adapters;
 
-import static f0xms.elt.swing.core.Constants.CONTENT_SELECTED;
-import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_SELECTED;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_TEXT;
 
 import java.util.HashMap;
 import java.util.Map;
