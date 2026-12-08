@@ -8,7 +8,10 @@ import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER;
 import static f0xms.elt.swing.core.Constants.LAYOUT_GAP;
 import static f0xms.elt.swing.core.Constants.LAYOUT_GRID_COLUMNS;
 import static f0xms.elt.swing.core.Constants.LAYOUT_MANAGER;
+import static f0xms.elt.swing.core.Constants.LAYOUT_LOCATION;
 import static f0xms.elt.swing.core.Constants.LAYOUT_SPACING;
+
+import java.awt.Point;
 
 import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Prototype;
@@ -23,7 +26,8 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 		ALIGNMENT_Y  = LAYOUT_ALIGNMENT_Y,
 		GAP          = LAYOUT_GAP,
 		GRID_COLUMNS = LAYOUT_GRID_COLUMNS,
-		SPACING      = LAYOUT_SPACING;
+		SPACING      = LAYOUT_SPACING,
+		LOCATION     = LAYOUT_LOCATION;
 	//@formatter:on
 
 	Layouts(Prototype<?> prototype) {
@@ -32,7 +36,8 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 			ALIGNMENT_Y,
 			GAP,
 			GRID_COLUMNS,
-			SPACING
+			SPACING,
+			LOCATION
 		);
 	}
 
@@ -54,6 +59,14 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 
 	public Layouts alignmentY(int value) {
 		return setValue(ALIGNMENT_Y, (float) value);
+	}
+
+	public Layouts location(Point value) {
+		return setValue(LOCATION, value);
+	}
+
+	public Layouts location(int x, int y) {
+		return location(new Point(x, y));
 	}
 
 	public Layouts gap(int value) {
