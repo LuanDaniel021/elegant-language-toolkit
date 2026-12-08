@@ -19,7 +19,7 @@ import javax.swing.SwingConstants;
 
 import org.junit.Test;
 
-import f0xms.elt.swing.core.Constants;
+import f0xms.elt.swing.core.constants.*;
 import f0xms.elt.swing.core.Fonts;
 import f0xms.elt.swing.core.SwingStyles;
 
@@ -31,9 +31,9 @@ public class AdapterResetTest {
         Element button = Factory.Button("Text");
         Element field = Factory.TextField("Text");
 
-        label.set(Constants.CONTENT_TEXT, null);
-        button.set(Constants.CONTENT_TEXT, null);
-        field.set(Constants.CONTENT_TEXT, null);
+        label.set(Content.CONTENT_TEXT, null);
+        button.set(Content.CONTENT_TEXT, null);
+        field.set(Content.CONTENT_TEXT, null);
 
         assertEquals("", ((JLabel) label.getRoot()).getText());
         assertEquals("", ((JButton) button.getRoot()).getText());
@@ -47,14 +47,14 @@ public class AdapterResetTest {
 
         label.setForeground(Color.RED);
         label.setBorder(javax.swing.BorderFactory.createEmptyBorder());
-        element.set(Constants.STYLE_FOREGROUND, null);
-        element.set(Constants.STYLE_BORDER, null);
+        element.set(Style.STYLE_FOREGROUND, null);
+        element.set(Style.STYLE_BORDER, null);
 
         assertEquals(SwingStyles.getDefaultForeground(label), label.getForeground());
         assertEquals(SwingStyles.getDefaultBorder(label), label.getBorder());
 
         label.setBackground(Color.RED);
-        element.set(Constants.STYLE_BACKGROUND, null);
+        element.set(Style.STYLE_BACKGROUND, null);
         assertEquals(SwingStyles.getDefaultBackground(label), label.getBackground());
     }
 
@@ -65,8 +65,8 @@ public class AdapterResetTest {
 
         button.setEnabled(false);
         button.setFocusable(false);
-        element.set(Constants.STATE_ENABLED, null);
-        element.set(Constants.STATE_FOCUSABLE, null);
+        element.set(State.STATE_ENABLED, null);
+        element.set(State.STATE_FOCUSABLE, null);
 
         assertTrue(button.isEnabled());
         assertTrue(button.isFocusable());
@@ -77,10 +77,10 @@ public class AdapterResetTest {
         Element label = Factory.Label("Aligned");
         JLabel rendered = (JLabel) label.getRoot();
 
-        rendered.setHorizontalAlignment(SwingConstants.RIGHT);
-        label.set(Constants.STYLE_TEXT_ALIGNMENT, null);
+        rendered.setHorizontalAlignment(Swingnull.RIGHT);
+        label.set(Style.STYLE_TEXT_ALIGNMENT, null);
 
-        assertEquals(SwingConstants.CENTER, rendered.getHorizontalAlignment());
+        assertEquals(Swingnull.CENTER, rendered.getHorizontalAlignment());
     }
 
     @Test
@@ -88,7 +88,7 @@ public class AdapterResetTest {
         Element element = Factory.ComboBox("A", "B");
         JComboBox<?> combo = (JComboBox<?>) element.getRoot();
 
-        element.set(Constants.CONTENT_ITEMS, null);
+        element.set(Content.CONTENT_ITEMS, null);
 
         assertEquals(0, combo.getItemCount());
         assertNull(combo.getSelectedItem());
@@ -99,9 +99,9 @@ public class AdapterResetTest {
         Element element = Factory.ProgressBar(0, 200);
         JProgressBar bar = (JProgressBar) element.getRoot();
 
-        element.set(Constants.CONTENT_MINIMUM, null);
-        element.set(Constants.CONTENT_MAXIMUM, null);
-        element.set(Constants.CONTENT_VALUE, null);
+        element.set(Content.CONTENT_MINIMUM, null);
+        element.set(Content.CONTENT_MAXIMUM, null);
+        element.set(Content.CONTENT_VALUE, null);
 
         assertEquals(0, bar.getMinimum());
         assertEquals(100, bar.getMaximum());
@@ -113,8 +113,8 @@ public class AdapterResetTest {
         Element element = Factory.Label("Size");
         JLabel label = (JLabel) element.getRoot();
 
-        element.set(Constants.DIMENSION_PREFERRED_SIZE, new Dimension(100, 40));
-        element.set(Constants.DIMENSION_PREFERRED_SIZE, null);
+        element.set(Dimension.DIMENSION_PREFERRED_SIZE, new Dimension(100, 40));
+        element.set(Dimension.DIMENSION_PREFERRED_SIZE, null);
 
         assertFalse(label.isPreferredSizeSet());
     }
@@ -124,22 +124,22 @@ public class AdapterResetTest {
         JLabel label = (JLabel) element.getRoot();
         Font defaults = Fonts.getDefault(label);
 
-        element.set(Constants.STYLE_FONT_SIZE, 24f);
+        element.set(Style.STYLE_FONT_SIZE, 24f);
         assertEquals(24f, label.getFont().getSize2D(), 0f);
-        element.set(Constants.STYLE_FONT_SIZE, null);
+        element.set(Style.STYLE_FONT_SIZE, null);
         assertEquals(defaults.getSize2D(), label.getFont().getSize2D(), 0f);
 
-        element.set(Constants.STYLE_FONT_NAME, "Monospaced");
+        element.set(Style.STYLE_FONT_NAME, "Monospaced");
         assertEquals("Monospaced", label.getFont().getName());
-        element.set(Constants.STYLE_FONT_NAME, null);
+        element.set(Style.STYLE_FONT_NAME, null);
         assertEquals(defaults.getName(), label.getFont().getName());
 
-        element.set(Constants.STYLE_FONT_STYLE, Font.BOLD);
+        element.set(Style.STYLE_FONT_STYLE, Font.BOLD);
         assertEquals(Font.BOLD, label.getFont().getStyle());
-        element.set(Constants.STYLE_FONT_STYLE, null);
+        element.set(Style.STYLE_FONT_STYLE, null);
         assertEquals(defaults.getStyle(), label.getFont().getStyle());
 
-        element.set(Constants.STYLE_FONT, null);
+        element.set(Style.STYLE_FONT, null);
         assertNotNull(label.getFont());
         assertEquals(defaults, label.getFont());
     }
@@ -149,8 +149,8 @@ public class AdapterResetTest {
         Element element = Factory.Label("Font");
         JLabel label = (JLabel) element.getRoot();
 
-        element.set(Constants.STYLE_FONT, null);
-        element.set(Constants.STYLE_FONT_SIZE, 19f);
+        element.set(Style.STYLE_FONT, null);
+        element.set(Style.STYLE_FONT_SIZE, 19f);
 
         assertNotNull(label.getFont());
         assertEquals(19f, label.getFont().getSize2D(), 0f);
