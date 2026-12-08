@@ -1,6 +1,6 @@
-
 package f0xms.elt.swing.core.adapters;
 
+import static f0xms.elt.swing.core.constants.Content.CONTENT_COLUMNS;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_TEXT;
 
 import java.util.HashMap;
@@ -18,17 +18,19 @@ public final class Password extends Prototype<JPasswordField> {
 
 	static {
 		Component.setup(new Prototype<JPasswordField>(null, HANDLERS));
-
-		//		PROTOTYPE.put(Style.TEXT_ALIGN, Input::jTextFieldSetTextAlign);
-
 		HANDLERS.put(CONTENT_TEXT, Password::setText);
+		HANDLERS.put(CONTENT_COLUMNS, Password::setColumns);
 	}
 
 	public Password(String value) {
 		super(new JPasswordField(value), HANDLERS);
 	}
 
-	private static void setText(JPasswordField jComponent, Object value) {
-		jComponent.setText(value == null ? "" : (String) value);
+	private static void setText(JPasswordField component, Object value) {
+		component.setText(value == null ? "" : (String) value);
+	}
+
+	private static void setColumns(JPasswordField component, Object value) {
+		component.setColumns(value == null ? 0 : ((Number) value).intValue());
 	}
 }
