@@ -1,10 +1,10 @@
 
 package f0xms.elt.swing.core;
 
-import static f0xms.elt.swing.core.Constants.DIMENSION;
-import static f0xms.elt.swing.core.Constants.LAYOUT;
-import static f0xms.elt.swing.core.Constants.STATE;
-import static f0xms.elt.swing.core.Constants.STYLE;
+import static f0xms.elt.swing.core.constants.Dimension.DIMENSION;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT;
+import static f0xms.elt.swing.core.constants.State.STATE;
+import static f0xms.elt.swing.core.constants.Style.STYLE;
 
 import java.util.Map;
 import java.util.function.BiConsumer;
