@@ -17,16 +17,7 @@ public class Window {
 	private int defaultCloseOperation = JFrame.EXIT_ON_CLOSE,
 		extendedState = JFrame.NORMAL;
 
-	private int locationX = 0,
-		locationY = 0,
-		width = 0,
-		height = 0,
-		maxWidth = 0,
-		maxHeight = 0,
-		minWidth = 0,
-		minHeight = 0,
-		prefWidth = 0,
-		prefHeight = 0;
+	private int locationX = 0, locationY = 0;
 
 	private float opacity = 1.0f;
 
@@ -100,62 +91,6 @@ public class Window {
 
 	public Window locationY(int y) {
 		return location(getLocationX(), y);
-	}
-
-	public Window size(int w, int h) {
-		setWidth(w);
-		setHeight(h);
-		return this;
-	}
-
-	public Window width(int w) {
-		return size(w, getHeight());
-	}
-
-	public Window height(int h) {
-		return size(getWidth(), h);
-	}
-
-	public Window maxSize(int w, int h) {
-		setMaxWidth(w);
-		setMaxHeight(h);
-		return this;
-	}
-
-	public Window maxWidth(int w) {
-		return maxSize(w, getMaxHeight());
-	}
-
-	public Window maxHeight(int h) {
-		return maxSize(getMaxWidth(), h);
-	}
-
-	public Window minSize(int w, int h) {
-		setMinWidth(w);
-		setMinHeight(h);
-		return this;
-	}
-
-	public Window minWidth(int w) {
-		return minSize(w, getMinHeight());
-	}
-
-	public Window minHeight(int h) {
-		return minSize(getMinWidth(), h);
-	}
-
-	public Window prefSize(int w, int h) {
-		setPrefWidth(w);
-		setPrefHeight(h);
-		return this;
-	}
-
-	public Window prefWidth(int w) {
-		return prefSize(w, getPrefHeight());
-	}
-
-	public Window prefHeight(int h) {
-		return prefSize(getPrefWidth(), h);
 	}
 
 	public Window opacity(float f) {
@@ -271,70 +206,6 @@ public class Window {
 
 	public void setLocationY(int locationY) {
 		this.locationY = locationY;
-	}
-
-	public int getWidth() {
-		return width;
-	}
-
-	public void setWidth(int width) {
-		this.width = width;
-	}
-
-	public int getHeight() {
-		return height;
-	}
-
-	public void setHeight(int height) {
-		this.height = height;
-	}
-
-	public int getMaxWidth() {
-		return maxWidth;
-	}
-
-	public void setMaxWidth(int maxWidth) {
-		this.maxWidth = maxWidth;
-	}
-
-	public int getMaxHeight() {
-		return maxHeight;
-	}
-
-	public void setMaxHeight(int maxHeight) {
-		this.maxHeight = maxHeight;
-	}
-
-	public int getMinWidth() {
-		return minWidth;
-	}
-
-	public void setMinWidth(int minWidth) {
-		this.minWidth = minWidth;
-	}
-
-	public int getMinHeight() {
-		return minHeight;
-	}
-
-	public void setMinHeight(int minHeight) {
-		this.minHeight = minHeight;
-	}
-
-	public int getPrefWidth() {
-		return prefWidth;
-	}
-
-	public void setPrefWidth(int prefWidth) {
-		this.prefWidth = prefWidth;
-	}
-
-	public int getPrefHeight() {
-		return prefHeight;
-	}
-
-	public void setPrefHeight(int prefHeight) {
-		this.prefHeight = prefHeight;
 	}
 
 	public float getOpacity() {

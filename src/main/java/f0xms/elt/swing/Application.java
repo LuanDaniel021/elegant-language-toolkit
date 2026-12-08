@@ -4,7 +4,6 @@ package f0xms.elt.swing;
 import static f0xms.elt.swing.Factory.Frame;
 
 import java.awt.Cursor;
-import java.awt.Dimension;
 import java.util.function.Function;
 
 import javax.swing.JFrame;
@@ -41,31 +40,6 @@ public interface Application {
 				jFrame.setName(window.getName());
 
 				jFrame.setIconImage(window.getIcon());
-
-				// Dimensões
-
-				jFrame.setSize(window.getWidth(), window.getHeight());
-
-				jFrame.setMinimumSize(
-					new Dimension(
-						window.getMinWidth(),
-						window.getMinHeight()
-					)
-				);
-
-				jFrame.setMaximumSize(
-					new Dimension(
-						window.getMaxWidth(),
-						window.getMaxHeight()
-					)
-				);
-
-				jFrame.setPreferredSize(
-					new Dimension(
-						window.getPrefWidth(),
-						window.getPrefHeight()
-					)
-				);
 
 				// Posição
 
@@ -105,7 +79,7 @@ public interface Application {
 				jFrame.setCursor(Cursor.getDefaultCursor());
 
 				// Renderização e exibição
-
+				
 				jFrame.pack();
 
 				jFrame.setLocationRelativeTo(
