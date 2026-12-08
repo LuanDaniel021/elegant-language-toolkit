@@ -77,10 +77,10 @@ public class AdapterResetTest {
         Element label = Factory.Label("Aligned");
         JLabel rendered = (JLabel) label.getRoot();
 
-        rendered.setHorizontalAlignment(Swingnull.RIGHT);
+        rendered.setHorizontalAlignment(SwingConstants.RIGHT);
         label.set(Style.STYLE_TEXT_ALIGNMENT, null);
 
-        assertEquals(Swingnull.CENTER, rendered.getHorizontalAlignment());
+        assertEquals(SwingConstants.CENTER, rendered.getHorizontalAlignment());
     }
 
     @Test
@@ -113,8 +113,8 @@ public class AdapterResetTest {
         Element element = Factory.Label("Size");
         JLabel label = (JLabel) element.getRoot();
 
-        element.set(Dimension.DIMENSION_PREFERRED_SIZE, new Dimension(100, 40));
-        element.set(Dimension.DIMENSION_PREFERRED_SIZE, null);
+        element.set(f0xms.elt.swing.core.constants.Dimension.DIMENSION_PREFERRED_SIZE, new Dimension(100, 40));
+        element.set(f0xms.elt.swing.core.constants.Dimension.DIMENSION_PREFERRED_SIZE, null);
 
         assertFalse(label.isPreferredSizeSet());
     }
