@@ -33,6 +33,7 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 
 	Layouts(Prototype<?> prototype) {
 		super(prototype,
+			MANAGER,
 			BORDER,
 			ALIGNMENT_X,
 			ALIGNMENT_Y,
@@ -53,6 +54,10 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 
 	public static Layouts to(Element element) {
 		return new Layouts(element.getPrototype());
+	}
+
+	public Layouts manager(java.awt.LayoutManager value) {
+		return setValue(MANAGER, value);
 	}
 
 	public Layouts border(String value) {
@@ -76,11 +81,19 @@ public class Layouts extends f0xms.elt.swing.core.Fluent<Layouts> {
 	}
 
 	public Layouts alignmentX(int value) {
-		return setValue(ALIGNMENT_X, (float) value);
+		return alignmentX((float) value);
+	}
+
+	public Layouts alignmentX(float value) {
+		return setValue(ALIGNMENT_X, value);
 	}
 
 	public Layouts alignmentY(int value) {
-		return setValue(ALIGNMENT_Y, (float) value);
+		return alignmentY((float) value);
+	}
+
+	public Layouts alignmentY(float value) {
+		return setValue(ALIGNMENT_Y, value);
 	}
 
 	public Layouts location(Point value) {
