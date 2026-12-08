@@ -18,7 +18,7 @@ import f0xms.elt.swing.core.Prototype;
 public final class Dimensions extends Fluent<Dimensions> {
 
 	//@formatter:off
-	public static Constants SET = DIMENSION,
+	public static final Constants SET = DIMENSION,
 		BOUNDS         = DIMENSION_BOUNDS,
 		MAXIMUM_SIZE   = DIMENSION_MAXIMUM_SIZE,
 		MINIMUM_SIZE   = DIMENSION_MINIMUM_SIZE,

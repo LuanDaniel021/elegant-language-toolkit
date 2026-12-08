@@ -1,3 +1,4 @@
+
 package f0xms.elt.swing.core.adapters;
 
 import java.util.HashMap;
@@ -11,13 +12,13 @@ import f0xms.elt.swing.core.Prototype;
 
 public final class Separator extends Prototype<JSeparator> {
 
-    public static final Map<Constants, BiConsumer<JSeparator, Object>> HANDLERS = new HashMap<>();
+	public static final Map<Constants, BiConsumer<JSeparator, Object>> HANDLERS = new HashMap<>();
 
-    static {
-        Component.setup(new Prototype<JSeparator>(null, HANDLERS));
-    }
+	static {
+		Component.setup(new Prototype<JSeparator>(null, HANDLERS));
+	}
 
-    public Separator() {
-        super(new JSeparator(), HANDLERS);
-    }
+	public Separator() {
+		super(new JSeparator(), HANDLERS);
+	}
 }

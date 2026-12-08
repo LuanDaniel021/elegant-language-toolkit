@@ -13,8 +13,7 @@ public interface Fluent<T> {
 	default T apply(Fluent<T> fluent) {
 		fluent.getValues()
 			.forEach(
-				(key, value) ->
-					setValue(key, value)
+				(key, value) -> setValue(key, value)
 			);
 		return (T) this;
 	}

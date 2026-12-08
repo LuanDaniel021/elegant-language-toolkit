@@ -7,8 +7,8 @@ import static f0xms.elt.swing.core.constants.Layout.LAYOUT_ALIGNMENT_Y;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_BORDER;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_GAP;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_GRID_COLUMNS;
-import static f0xms.elt.swing.core.constants.Layout.LAYOUT_MANAGER;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_LOCATION;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_MANAGER;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_SPACING;
 
 import java.awt.Point;

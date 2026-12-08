@@ -1,9 +1,10 @@
+
 package f0xms.elt.swing;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import java.awt.Color;
@@ -19,141 +20,143 @@ import javax.swing.SwingConstants;
 
 import org.junit.Test;
 
-import f0xms.elt.swing.core.constants.*;
 import f0xms.elt.swing.core.Fonts;
 import f0xms.elt.swing.core.SwingStyles;
+import f0xms.elt.swing.core.constants.Content;
+import f0xms.elt.swing.core.constants.State;
+import f0xms.elt.swing.core.constants.Style;
 
 public class AdapterResetTest {
 
-    @Test
-    public void nullTextClearsTextComponents() {
-        Element label = Factory.Label("Text");
-        Element button = Factory.Button("Text");
-        Element field = Factory.TextField("Text");
+	@Test
+	public void nullTextClearsTextComponents() {
+		Element label = Factory.Label("Text");
+		Element button = Factory.Button("Text");
+		Element field = Factory.TextField("Text");
 
-        label.set(Content.CONTENT_TEXT, null);
-        button.set(Content.CONTENT_TEXT, null);
-        field.set(Content.CONTENT_TEXT, null);
+		label.set(Content.CONTENT_TEXT, null);
+		button.set(Content.CONTENT_TEXT, null);
+		field.set(Content.CONTENT_TEXT, null);
 
-        assertEquals("", ((JLabel) label.getRoot()).getText());
-        assertEquals("", ((JButton) button.getRoot()).getText());
-        assertEquals("", ((JTextField) field.getRoot()).getText());
-    }
+		assertEquals("", ((JLabel) label.getRoot()).getText());
+		assertEquals("", ((JButton) button.getRoot()).getText());
+		assertEquals("", ((JTextField) field.getRoot()).getText());
+	}
 
-    @Test
-    public void nullStyleRestoresInheritedSwingValues() {
-        Element element = Factory.Label("Styled");
-        JLabel label = (JLabel) element.getRoot();
+	@Test
+	public void nullStyleRestoresInheritedSwingValues() {
+		Element element = Factory.Label("Styled");
+		JLabel label = (JLabel) element.getRoot();
 
-        label.setForeground(Color.RED);
-        label.setBorder(javax.swing.BorderFactory.createEmptyBorder());
-        element.set(Style.STYLE_FOREGROUND, null);
-        element.set(Style.STYLE_BORDER, null);
+		label.setForeground(Color.RED);
+		label.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+		element.set(Style.STYLE_FOREGROUND, null);
+		element.set(Style.STYLE_BORDER, null);
 
-        assertEquals(SwingStyles.getDefaultForeground(label), label.getForeground());
-        assertEquals(SwingStyles.getDefaultBorder(label), label.getBorder());
+		assertEquals(SwingStyles.getDefaultForeground(label), label.getForeground());
+		assertEquals(SwingStyles.getDefaultBorder(label), label.getBorder());
 
-        label.setBackground(Color.RED);
-        element.set(Style.STYLE_BACKGROUND, null);
-        assertEquals(SwingStyles.getDefaultBackground(label), label.getBackground());
-    }
+		label.setBackground(Color.RED);
+		element.set(Style.STYLE_BACKGROUND, null);
+		assertEquals(SwingStyles.getDefaultBackground(label), label.getBackground());
+	}
 
-    @Test
-    public void nullStateRestoresDefaultBooleanValues() {
-        Element element = Factory.Button("Enabled");
-        JButton button = (JButton) element.getRoot();
+	@Test
+	public void nullStateRestoresDefaultBooleanValues() {
+		Element element = Factory.Button("Enabled");
+		JButton button = (JButton) element.getRoot();
 
-        button.setEnabled(false);
-        button.setFocusable(false);
-        element.set(State.STATE_ENABLED, null);
-        element.set(State.STATE_FOCUSABLE, null);
+		button.setEnabled(false);
+		button.setFocusable(false);
+		element.set(State.STATE_ENABLED, null);
+		element.set(State.STATE_FOCUSABLE, null);
 
-        assertTrue(button.isEnabled());
-        assertTrue(button.isFocusable());
-    }
+		assertTrue(button.isEnabled());
+		assertTrue(button.isFocusable());
+	}
 
-    @Test
-    public void nullAlignmentRestoresComponentDefault() {
-        Element label = Factory.Label("Aligned");
-        JLabel rendered = (JLabel) label.getRoot();
+	@Test
+	public void nullAlignmentRestoresComponentDefault() {
+		Element label = Factory.Label("Aligned");
+		JLabel rendered = (JLabel) label.getRoot();
 
-        rendered.setHorizontalAlignment(SwingConstants.RIGHT);
-        label.set(Style.STYLE_TEXT_ALIGNMENT, null);
+		rendered.setHorizontalAlignment(SwingConstants.RIGHT);
+		label.set(Style.STYLE_TEXT_ALIGNMENT, null);
 
-        assertEquals(SwingConstants.CENTER, rendered.getHorizontalAlignment());
-    }
+		assertEquals(SwingConstants.CENTER, rendered.getHorizontalAlignment());
+	}
 
-    @Test
-    public void nullItemsClearsComboBox() {
-        Element element = Factory.ComboBox("A", "B");
-        JComboBox<?> combo = (JComboBox<?>) element.getRoot();
+	@Test
+	public void nullItemsClearsComboBox() {
+		Element element = Factory.ComboBox("A", "B");
+		JComboBox<?> combo = (JComboBox<?>) element.getRoot();
 
-        element.set(Content.CONTENT_ITEMS, null);
+		element.set(Content.CONTENT_ITEMS, null);
 
-        assertEquals(0, combo.getItemCount());
-        assertNull(combo.getSelectedItem());
-    }
+		assertEquals(0, combo.getItemCount());
+		assertNull(combo.getSelectedItem());
+	}
 
-    @Test
-    public void nullNumericValuesRestoreRangeDefaults() {
-        Element element = Factory.ProgressBar(0, 200);
-        JProgressBar bar = (JProgressBar) element.getRoot();
+	@Test
+	public void nullNumericValuesRestoreRangeDefaults() {
+		Element element = Factory.ProgressBar(0, 200);
+		JProgressBar bar = (JProgressBar) element.getRoot();
 
-        element.set(Content.CONTENT_MINIMUM, null);
-        element.set(Content.CONTENT_MAXIMUM, null);
-        element.set(Content.CONTENT_VALUE, null);
+		element.set(Content.CONTENT_MINIMUM, null);
+		element.set(Content.CONTENT_MAXIMUM, null);
+		element.set(Content.CONTENT_VALUE, null);
 
-        assertEquals(0, bar.getMinimum());
-        assertEquals(100, bar.getMaximum());
-        assertEquals(0, bar.getValue());
-    }
+		assertEquals(0, bar.getMinimum());
+		assertEquals(100, bar.getMaximum());
+		assertEquals(0, bar.getValue());
+	}
 
-    @Test
-    public void nullPreferredSizeClearsExplicitSize() {
-        Element element = Factory.Label("Size");
-        JLabel label = (JLabel) element.getRoot();
+	@Test
+	public void nullPreferredSizeClearsExplicitSize() {
+		Element element = Factory.Label("Size");
+		JLabel label = (JLabel) element.getRoot();
 
-        element.set(f0xms.elt.swing.core.constants.Dimension.DIMENSION_PREFERRED_SIZE, new Dimension(100, 40));
-        element.set(f0xms.elt.swing.core.constants.Dimension.DIMENSION_PREFERRED_SIZE, null);
+		element.set(f0xms.elt.swing.core.constants.Dimension.DIMENSION_PREFERRED_SIZE, new Dimension(100, 40));
+		element.set(f0xms.elt.swing.core.constants.Dimension.DIMENSION_PREFERRED_SIZE, null);
 
-        assertFalse(label.isPreferredSizeSet());
-    }
-    @Test
-    public void nullFontPropertiesRestoreSwingThemeDefaults() {
-        Element element = Factory.Label("Font");
-        JLabel label = (JLabel) element.getRoot();
-        Font defaults = Fonts.getDefault(label);
+		assertFalse(label.isPreferredSizeSet());
+	}
 
-        element.set(Style.STYLE_FONT_SIZE, 24f);
-        assertEquals(24f, label.getFont().getSize2D(), 0f);
-        element.set(Style.STYLE_FONT_SIZE, null);
-        assertEquals(defaults.getSize2D(), label.getFont().getSize2D(), 0f);
+	@Test
+	public void nullFontPropertiesRestoreSwingThemeDefaults() {
+		Element element = Factory.Label("Font");
+		JLabel label = (JLabel) element.getRoot();
+		Font defaults = Fonts.getDefault(label);
 
-        element.set(Style.STYLE_FONT_NAME, "Monospaced");
-        assertEquals("Monospaced", label.getFont().getName());
-        element.set(Style.STYLE_FONT_NAME, null);
-        assertEquals(defaults.getName(), label.getFont().getName());
+		element.set(Style.STYLE_FONT_SIZE, 24f);
+		assertEquals(24f, label.getFont().getSize2D(), 0f);
+		element.set(Style.STYLE_FONT_SIZE, null);
+		assertEquals(defaults.getSize2D(), label.getFont().getSize2D(), 0f);
 
-        element.set(Style.STYLE_FONT_STYLE, Font.BOLD);
-        assertEquals(Font.BOLD, label.getFont().getStyle());
-        element.set(Style.STYLE_FONT_STYLE, null);
-        assertEquals(defaults.getStyle(), label.getFont().getStyle());
+		element.set(Style.STYLE_FONT_NAME, "Monospaced");
+		assertEquals("Monospaced", label.getFont().getName());
+		element.set(Style.STYLE_FONT_NAME, null);
+		assertEquals(defaults.getName(), label.getFont().getName());
 
-        element.set(Style.STYLE_FONT, null);
-        assertNotNull(label.getFont());
-        assertEquals(defaults, label.getFont());
-    }
+		element.set(Style.STYLE_FONT_STYLE, Font.BOLD);
+		assertEquals(Font.BOLD, label.getFont().getStyle());
+		element.set(Style.STYLE_FONT_STYLE, null);
+		assertEquals(defaults.getStyle(), label.getFont().getStyle());
 
-    @Test
-    public void fontPropertiesCanBeAppliedAfterNullFont() {
-        Element element = Factory.Label("Font");
-        JLabel label = (JLabel) element.getRoot();
+		element.set(Style.STYLE_FONT, null);
+		assertNotNull(label.getFont());
+		assertEquals(defaults, label.getFont());
+	}
 
-        element.set(Style.STYLE_FONT, null);
-        element.set(Style.STYLE_FONT_SIZE, 19f);
+	@Test
+	public void fontPropertiesCanBeAppliedAfterNullFont() {
+		Element element = Factory.Label("Font");
+		JLabel label = (JLabel) element.getRoot();
 
-        assertNotNull(label.getFont());
-        assertEquals(19f, label.getFont().getSize2D(), 0f);
-    }
+		element.set(Style.STYLE_FONT, null);
+		element.set(Style.STYLE_FONT_SIZE, 19f);
+
+		assertNotNull(label.getFont());
+		assertEquals(19f, label.getFont().getSize2D(), 0f);
+	}
 }
-
