@@ -1,17 +1,17 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.core.Constants.STYLE;
-import static f0xms.elt.swing.core.Constants.STYLE_BACKGROUND;
-import static f0xms.elt.swing.core.Constants.STYLE_BORDER;
-import static f0xms.elt.swing.core.Constants.STYLE_CURSOR;
-import static f0xms.elt.swing.core.Constants.STYLE_FONT;
-import static f0xms.elt.swing.core.Constants.STYLE_FONT_NAME;
-import static f0xms.elt.swing.core.Constants.STYLE_FONT_SIZE;
-import static f0xms.elt.swing.core.Constants.STYLE_FONT_STYLE;
-import static f0xms.elt.swing.core.Constants.STYLE_FONT_WEIGHT;
-import static f0xms.elt.swing.core.Constants.STYLE_FOREGROUND;
-import static f0xms.elt.swing.core.Constants.STYLE_TEXT_ALIGNMENT;
+import static f0xms.elt.swing.core.constants.Style.STYLE;
+import static f0xms.elt.swing.core.constants.Style.STYLE_BACKGROUND;
+import static f0xms.elt.swing.core.constants.Style.STYLE_BORDER;
+import static f0xms.elt.swing.core.constants.Style.STYLE_CURSOR;
+import static f0xms.elt.swing.core.constants.Style.STYLE_FONT;
+import static f0xms.elt.swing.core.constants.Style.STYLE_FONT_NAME;
+import static f0xms.elt.swing.core.constants.Style.STYLE_FONT_SIZE;
+import static f0xms.elt.swing.core.constants.Style.STYLE_FONT_STYLE;
+import static f0xms.elt.swing.core.constants.Style.STYLE_FONT_WEIGHT;
+import static f0xms.elt.swing.core.constants.Style.STYLE_FOREGROUND;
+import static f0xms.elt.swing.core.constants.Style.STYLE_TEXT_ALIGNMENT;
 
 import java.awt.Color;
 import java.awt.Cursor;
