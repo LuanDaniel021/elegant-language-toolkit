@@ -1,10 +1,12 @@
 package f0xms.elt.swing;
 
 import static f0xms.elt.swing.core.constants.Content.CONTENT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_COLUMNS;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_ITEMS;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_MAXIMUM;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_MINIMUM;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_ROOT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_ROWS;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_SELECTED;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_SRC;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_TEXT;
@@ -18,10 +20,12 @@ public class Contents extends f0xms.elt.swing.core.Fluent<Contents> {
 
 	//@formatter:off
 	public static final Constants SET = CONTENT,
+		COLUMNS  = CONTENT_COLUMNS,
 		ITEMS    = CONTENT_ITEMS,
 		MAXIMUM  = CONTENT_MAXIMUM,
 		MINIMUM  = CONTENT_MINIMUM,
 		ROOT     = CONTENT_ROOT,
+		ROWS     = CONTENT_ROWS,
 		SELECTED = CONTENT_SELECTED,
 		SRC      = CONTENT_SRC,
 		TEXT     = CONTENT_TEXT,
@@ -30,7 +34,7 @@ public class Contents extends f0xms.elt.swing.core.Fluent<Contents> {
 	//@formatter:on
 
 	Contents(Prototype<?> prototype) {
-		super(prototype, ITEMS, MAXIMUM, MINIMUM, ROOT, SELECTED, SRC, TEXT, TOOLTIP, VALUE);
+		super(prototype, COLUMNS, ITEMS, MAXIMUM, MINIMUM, ROOT, ROWS, SELECTED, SRC, TEXT, TOOLTIP, VALUE);
 	}
 
 	public Contents(Element element) {
@@ -45,6 +49,10 @@ public class Contents extends f0xms.elt.swing.core.Fluent<Contents> {
 		return new Contents(element.getPrototype());
 	}
 
+	public Contents columns(int value) {
+		return setValue(COLUMNS, value);
+	}
+
 	public Contents items(Object[] value) {
 		return setValue(ITEMS, value);
 	}
@@ -55,6 +63,10 @@ public class Contents extends f0xms.elt.swing.core.Fluent<Contents> {
 
 	public Contents minimum(int value) {
 		return setValue(MINIMUM, value);
+	}
+
+	public Contents rows(int value) {
+		return setValue(ROWS, value);
 	}
 
 	public Contents selected(boolean value) {
