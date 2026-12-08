@@ -1,7 +1,7 @@
 
 package f0xms.elt.swing.core.adapters;
 
-import static f0xms.elt.swing.core.Constants.CONTENT_ROOT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_ROOT;
 
 import java.util.HashMap;
 import java.util.Map;
