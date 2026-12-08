@@ -4,13 +4,13 @@ import f0xms.elt.core.Constants;
 
 public enum Content implements Constants {
     CONTENT,
-    ROOT,
-    TEXT,
-    SRC,
-    SELECTED,
-    ITEMS,
-    VALUE,
-    MINIMUM,
-    MAXIMUM,
-    TOOLTIP_TEXT
+    CONTENT_ROOT,
+    CONTENT_TEXT,
+    CONTENT_SRC,
+    CONTENT_SELECTED,
+    CONTENT_ITEMS,
+    CONTENT_VALUE,
+    CONTENT_MINIMUM,
+    CONTENT_MAXIMUM,
+    CONTENT_TOOLTIP_TEXT
 }
