@@ -4,12 +4,12 @@ import f0xms.elt.core.Constants;
 
 public enum Layout implements Constants {
     LAYOUT,
-    MANAGER,
-    BORDER,
-    SPACING,
-    GRID_COLUMNS,
-    GAP,
-    ALIGNMENT_X,
-    ALIGNMENT_Y,
-    LOCATION
+    LAYOUT_MANAGER,
+    LAYOUT_BORDER,
+    LAYOUT_SPACING,
+    LAYOUT_GRID_COLUMNS,
+    LAYOUT_GAP,
+    LAYOUT_ALIGNMENT_X,
+    LAYOUT_ALIGNMENT_Y,
+    LAYOUT_LOCATION
 }
