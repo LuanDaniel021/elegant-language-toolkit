@@ -4,10 +4,10 @@ import f0xms.elt.core.Constants;
 
 public enum State implements Constants {
     STATE,
-    ENABLED,
-    VISIBLE,
-    FOCUSABLE,
-    OPAQUE,
-    DOUBLE_BUFFERED,
-    AUTOSCROLLS
+    STATE_ENABLED,
+    STATE_VISIBLE,
+    STATE_FOCUSABLE,
+    STATE_OPAQUE,
+    STATE_DOUBLE_BUFFERED,
+    STATE_AUTOSCROLLS
 }
