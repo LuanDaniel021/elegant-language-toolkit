@@ -1,14 +1,14 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.core.Constants.CONTENT;
-import static f0xms.elt.swing.core.Constants.CONTENT_ITEMS;
-import static f0xms.elt.swing.core.Constants.CONTENT_MAXIMUM;
-import static f0xms.elt.swing.core.Constants.CONTENT_MINIMUM;
-import static f0xms.elt.swing.core.Constants.CONTENT_ROOT;
-import static f0xms.elt.swing.core.Constants.CONTENT_SELECTED;
-import static f0xms.elt.swing.core.Constants.CONTENT_SRC;
-import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_ITEMS;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_MAXIMUM;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_MINIMUM;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_ROOT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_SELECTED;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_SRC;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_TEXT;
 
 import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Prototype;
