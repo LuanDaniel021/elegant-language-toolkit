@@ -1,13 +1,13 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.core.Constants.STATE;
-import static f0xms.elt.swing.core.Constants.STATE_AUTOSCROLLS;
-import static f0xms.elt.swing.core.Constants.STATE_DOUBLE_BUFFERED;
-import static f0xms.elt.swing.core.Constants.STATE_ENABLED;
-import static f0xms.elt.swing.core.Constants.STATE_FOCUSABLE;
-import static f0xms.elt.swing.core.Constants.STATE_OPAQUE;
-import static f0xms.elt.swing.core.Constants.STATE_VISIBLE;
+import static f0xms.elt.swing.core.constants.State.STATE;
+import static f0xms.elt.swing.core.constants.State.STATE_AUTOSCROLLS;
+import static f0xms.elt.swing.core.constants.State.STATE_DOUBLE_BUFFERED;
+import static f0xms.elt.swing.core.constants.State.STATE_ENABLED;
+import static f0xms.elt.swing.core.constants.State.STATE_FOCUSABLE;
+import static f0xms.elt.swing.core.constants.State.STATE_OPAQUE;
+import static f0xms.elt.swing.core.constants.State.STATE_VISIBLE;
 
 import f0xms.elt.core.Constants;
 import f0xms.elt.swing.core.Fluent;
