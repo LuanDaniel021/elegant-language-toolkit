@@ -1,4 +1,3 @@
-
 package f0xms.elt.swing.core.adapters;
 
 import static f0xms.elt.swing.core.constants.Content.CONTENT_TOOLTIP_TEXT;
@@ -10,6 +9,7 @@ import static f0xms.elt.swing.core.constants.Dimension.DIMENSION_SIZE;
 import static f0xms.elt.swing.core.constants.Element.ELEMENT_NAME;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_ALIGNMENT_X;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_ALIGNMENT_Y;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_BORDER;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_LOCATION;
 import static f0xms.elt.swing.core.constants.Layout.LAYOUT_MANAGER;
 import static f0xms.elt.swing.core.constants.State.STATE_AUTOSCROLLS;
@@ -51,7 +51,7 @@ public class Component {
 		prototype.put(STATE_DOUBLE_BUFFERED, Component::jComponentSetDoubleBuffered);
 		prototype.put(STATE_AUTOSCROLLS, Component::jComponentSetAutoscrolls);
 
-		prototype.put(STYLE_FOREGROUND, Component::jComponentSetFreground);
+		prototype.put(STYLE_FOREGROUND, Component::jComponentSetForeground);
 		prototype.put(STYLE_BACKGROUND, Component::jComponentSetBackground);
 		prototype.put(STYLE_FONT, Component::jComponentSetFont);
 		prototype.put(STYLE_FONT_WEIGHT, Component::jComponentSetFontWeight);
@@ -64,15 +64,16 @@ public class Component {
 		prototype.put(DIMENSION_BOUNDS, Component::jComponentSetBounds);
 		prototype.put(LAYOUT_LOCATION, Component::jComponentSetLocation);
 		prototype.put(DIMENSION_SIZE, Component::jComponentSetSize);
-		prototype.put(DIMENSION_PREFERRED_SIZE, Component::jComponentSetPreferedSize);
-		prototype.put(DIMENSION_MAXIMUM_SIZE, Component::jComponentSetMaximunSize);
-		prototype.put(DIMENSION_MINIMUM_SIZE, Component::jComponentSetMinimunSize);
+		prototype.put(DIMENSION_PREFERRED_SIZE, Component::jComponentSetPreferredSize);
+		prototype.put(DIMENSION_MAXIMUM_SIZE, Component::jComponentSetMaximumSize);
+		prototype.put(DIMENSION_MINIMUM_SIZE, Component::jComponentSetMinimumSize);
 
 		prototype.put(CONTENT_TOOLTIP_TEXT, Component::jComponentSetTooltipText);
 
 		prototype.put(LAYOUT_ALIGNMENT_X, Component::jComponentSetAlignmentX);
 		prototype.put(LAYOUT_ALIGNMENT_Y, Component::jComponentSetAlignmentY);
 		prototype.put(LAYOUT_MANAGER, Component::jComponentSetLayout);
+		prototype.put(LAYOUT_BORDER, Component::jComponentSetLayoutBorder);
 
 		return prototype;
 	}
@@ -105,7 +106,7 @@ public class Component {
 		component.setAutoscrolls(value != null && (Boolean) value);
 	}
 
-	public static void jComponentSetFreground(JComponent component, Object value) {
+	public static void jComponentSetForeground(JComponent component, Object value) {
 		SwingStyles.setForeground(component, value);
 	}
 
@@ -137,20 +138,24 @@ public class Component {
 		component.setSize(value == null ? new Dimension() : (Dimension) value);
 	}
 
-	public static void jComponentSetPreferedSize(JComponent component, Object value) {
+	public static void jComponentSetPreferredSize(JComponent component, Object value) {
 		component.setPreferredSize((Dimension) value);
 	}
 
-	public static void jComponentSetMaximunSize(JComponent component, Object value) {
+	public static void jComponentSetMaximumSize(JComponent component, Object value) {
 		component.setMaximumSize((Dimension) value);
 	}
 
-	public static void jComponentSetMinimunSize(JComponent component, Object value) {
+	public static void jComponentSetMinimumSize(JComponent component, Object value) {
 		component.setMinimumSize((Dimension) value);
 	}
 
 	public static void jComponentSetLayout(JComponent component, Object value) {
 		component.setLayout((LayoutManager) value);
+	}
+
+	public static void jComponentSetLayoutBorder(JComponent component, Object value) {
+		component.putClientProperty(LAYOUT_BORDER, value);
 	}
 
 	public static void jComponentSetTooltipText(JComponent component, Object value) {
