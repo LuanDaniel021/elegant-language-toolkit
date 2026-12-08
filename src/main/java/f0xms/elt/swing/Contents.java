@@ -8,6 +8,7 @@ import static f0xms.elt.swing.core.constants.Content.CONTENT_ROOT;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_SELECTED;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_SRC;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_TEXT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_TOOLTIP_TEXT;
 import static f0xms.elt.swing.core.constants.Content.CONTENT_VALUE;
 
 import f0xms.elt.core.Constants;
@@ -24,11 +25,12 @@ public class Contents extends f0xms.elt.swing.core.Fluent<Contents> {
 		SELECTED = CONTENT_SELECTED,
 		SRC      = CONTENT_SRC,
 		TEXT     = CONTENT_TEXT,
+		TOOLTIP  = CONTENT_TOOLTIP_TEXT,
 		VALUE    = CONTENT_VALUE;
 	//@formatter:on
 
 	Contents(Prototype<?> prototype) {
-		super(prototype, ITEMS, MAXIMUM, MINIMUM, SELECTED, SRC, TEXT, VALUE);
+		super(prototype, ITEMS, MAXIMUM, MINIMUM, ROOT, SELECTED, SRC, TEXT, TOOLTIP, VALUE);
 	}
 
 	public Contents(Element element) {
@@ -65,6 +67,10 @@ public class Contents extends f0xms.elt.swing.core.Fluent<Contents> {
 
 	public Contents text(String value) {
 		return setValue(TEXT, value);
+	}
+
+	public Contents tooltip_text(String value) {
+		return setValue(TOOLTIP, value);
 	}
 
 	public Contents value(Object value) {
