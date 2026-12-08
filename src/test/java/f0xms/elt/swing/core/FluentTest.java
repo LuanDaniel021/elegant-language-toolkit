@@ -10,11 +10,12 @@ import javax.swing.JLabel;
 import org.junit.Test;
 
 import f0xms.elt.core.Constants;
+import f0xms.elt.swing.core.constants.Style;
 import f0xms.elt.swing.core.adapters.Component;
 
 public class FluentTest {
 
-    private static final Constants KEY = f0xms.elt.swing.core.Constants.STYLE_FONT_SIZE;
+    private static final Constants KEY = Style.STYLE_FONT_SIZE;
 
     private static class TestFluent extends Fluent<TestFluent> {
 
