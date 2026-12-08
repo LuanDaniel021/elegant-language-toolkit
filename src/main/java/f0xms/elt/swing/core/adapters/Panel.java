@@ -1,7 +1,7 @@
 
 package f0xms.elt.swing.core.adapters;
 
-import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_BORDER;
 
 import java.awt.BorderLayout;
 import java.awt.Container;
