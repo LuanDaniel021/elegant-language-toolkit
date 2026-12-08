@@ -2,7 +2,6 @@ package f0xms.elt.swing.core.adapters;
 
 import static f0xms.elt.swing.core.Constants.CONTENT_TOOLTIP_TEXT;
 import static f0xms.elt.swing.core.Constants.DIMENSION_BOUNDS;
-import static f0xms.elt.swing.core.Constants.DIMENSION_LOCATION;
 import static f0xms.elt.swing.core.Constants.DIMENSION_MAXIMUM_SIZE;
 import static f0xms.elt.swing.core.Constants.DIMENSION_MINIMUM_SIZE;
 import static f0xms.elt.swing.core.Constants.DIMENSION_PREFERRED_SIZE;
@@ -11,6 +10,7 @@ import static f0xms.elt.swing.core.Constants.ELEMENT_NAME;
 import static f0xms.elt.swing.core.Constants.LAYOUT_ALIGNMENT_X;
 import static f0xms.elt.swing.core.Constants.LAYOUT_ALIGNMENT_Y;
 import static f0xms.elt.swing.core.Constants.LAYOUT_MANAGER;
+import static f0xms.elt.swing.core.Constants.LAYOUT_LOCATION;
 import static f0xms.elt.swing.core.Constants.STATE_AUTOSCROLLS;
 import static f0xms.elt.swing.core.Constants.STATE_DOUBLE_BUFFERED;
 import static f0xms.elt.swing.core.Constants.STATE_ENABLED;
@@ -29,7 +29,6 @@ import static f0xms.elt.swing.core.Constants.STYLE_FOREGROUND;
 
 import java.awt.Dimension;
 import java.awt.LayoutManager;
-import java.awt.Point;
 import java.awt.Rectangle;
 
 import javax.swing.JComponent;
@@ -61,7 +60,7 @@ public class Component {
         prototype.put(STYLE_CURSOR, Component::jComponentSetCursor);
 
         prototype.put(DIMENSION_BOUNDS, Component::jComponentSetBounds);
-        prototype.put(DIMENSION_LOCATION, Component::jComponentSetLocation);
+        prototype.put(LAYOUT_LOCATION, Component::jComponentSetLocation);
         prototype.put(DIMENSION_SIZE, Component::jComponentSetSize);
         prototype.put(DIMENSION_PREFERRED_SIZE, Component::jComponentSetPreferedSize);
         prototype.put(DIMENSION_MAXIMUM_SIZE, Component::jComponentSetMaximunSize);
