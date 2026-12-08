@@ -1,10 +1,10 @@
 
 package f0xms.elt.swing.core.adapters;
 
-import static f0xms.elt.swing.core.Constants.CONTENT_SRC;
-import static f0xms.elt.swing.core.Constants.CONTENT_TEXT;
-import static f0xms.elt.swing.core.Constants.STYLE_FONT_STYLE;
-import static f0xms.elt.swing.core.Constants.STYLE_TEXT_ALIGNMENT;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_SRC;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_TEXT;
+import static f0xms.elt.swing.core.constants.Style.STYLE_FONT_STYLE;
+import static f0xms.elt.swing.core.constants.Style.STYLE_TEXT_ALIGNMENT;
 
 import java.awt.Font;
 import java.util.HashMap;
