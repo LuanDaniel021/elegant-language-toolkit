@@ -1,15 +1,15 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.core.Constants.LAYOUT;
-import static f0xms.elt.swing.core.Constants.LAYOUT_ALIGNMENT_X;
-import static f0xms.elt.swing.core.Constants.LAYOUT_ALIGNMENT_Y;
-import static f0xms.elt.swing.core.Constants.LAYOUT_BORDER;
-import static f0xms.elt.swing.core.Constants.LAYOUT_GAP;
-import static f0xms.elt.swing.core.Constants.LAYOUT_GRID_COLUMNS;
-import static f0xms.elt.swing.core.Constants.LAYOUT_MANAGER;
-import static f0xms.elt.swing.core.Constants.LAYOUT_LOCATION;
-import static f0xms.elt.swing.core.Constants.LAYOUT_SPACING;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_ALIGNMENT_X;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_ALIGNMENT_Y;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_BORDER;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_GAP;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_GRID_COLUMNS;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_MANAGER;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_LOCATION;
+import static f0xms.elt.swing.core.constants.Layout.LAYOUT_SPACING;
 
 import java.awt.Point;
 
