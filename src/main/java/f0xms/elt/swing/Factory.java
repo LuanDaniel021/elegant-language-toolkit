@@ -209,6 +209,10 @@ public final class Factory {
 	public static Element Password(String value, Consumer<Element> setup) {
 		return Element(() -> new Password(value), setup);
 	}
+	
+	public static Element Password(Consumer<Element> setup) {
+		return Element(() -> new Password(""), setup);
+	}
 
 	public static Element Password(String value) {
 		return Password(value, null);
@@ -310,6 +314,10 @@ public final class Factory {
 
 	public static Element Top(Element element) {
 		return Top(null, element);
+	}
+
+	public static Element Top() {
+		return Panel();
 	}
 
 	public static Element Left(Consumer<Element> setup, Element element) {
