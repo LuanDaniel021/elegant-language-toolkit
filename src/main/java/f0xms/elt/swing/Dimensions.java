@@ -1,4 +1,3 @@
-
 package f0xms.elt.swing;
 
 import static f0xms.elt.swing.core.constants.Dimension.DIMENSION;
@@ -27,13 +26,7 @@ public final class Dimensions extends Fluent<Dimensions> {
 	//@formatter:on
 
 	Dimensions(Prototype<?> prototype) {
-		super(prototype,
-			BOUNDS,
-			MAXIMUM_SIZE,
-			MINIMUM_SIZE,
-			PREFERRED_SIZE,
-			SIZE
-		);
+		super(prototype, BOUNDS, MAXIMUM_SIZE, MINIMUM_SIZE, PREFERRED_SIZE, SIZE);
 	}
 
 	public Dimensions(Element element) {
@@ -44,44 +37,47 @@ public final class Dimensions extends Fluent<Dimensions> {
 		this((Prototype<?>) null);
 	}
 
-	public static Dimensions to(Element el) {
-		return new Dimensions(el.getPrototype());
+	public static Dimensions to(Element element) {
+		return new Dimensions(element.getPrototype());
 	}
 
 	public Dimensions bounds(Rectangle value) {
 		return setValue(BOUNDS, value);
 	}
 
+	public Dimensions bounds(int x, int y, int width, int height) {
+		return bounds(new Rectangle(x, y, width, height));
+	}
+
 	public Dimensions maximum_size(Dimension value) {
 		return setValue(MAXIMUM_SIZE, value);
 	}
 
-	public Dimensions maximum_size(int w, int h) {
-		return maximum_size(new Dimension(w, h));
+	public Dimensions maximum_size(int width, int height) {
+		return maximum_size(new Dimension(width, height));
 	}
 
 	public Dimensions minimum_size(Dimension value) {
 		return setValue(MINIMUM_SIZE, value);
 	}
 
-	public Dimensions minimum_size(int w, int h) {
-		return minimum_size(new Dimension(w, h));
+	public Dimensions minimum_size(int width, int height) {
+		return minimum_size(new Dimension(width, height));
 	}
 
 	public Dimensions preferred_size(Dimension value) {
 		return setValue(PREFERRED_SIZE, value);
 	}
 
-	public Dimensions preferred_size(int w, int h) {
-		return preferred_size(new Dimension(w, h));
+	public Dimensions preferred_size(int width, int height) {
+		return preferred_size(new Dimension(width, height));
 	}
 
 	public Dimensions size(Dimension value) {
 		return setValue(SIZE, value);
 	}
 
-	public Dimensions size(int w, int h) {
-		return size(new Dimension(w, h));
+	public Dimensions size(int width, int height) {
+		return size(new Dimension(width, height));
 	}
-
 }
