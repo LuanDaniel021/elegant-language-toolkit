@@ -1,12 +1,12 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.core.Constants.DIMENSION;
-import static f0xms.elt.swing.core.Constants.DIMENSION_BOUNDS;
-import static f0xms.elt.swing.core.Constants.DIMENSION_MAXIMUM_SIZE;
-import static f0xms.elt.swing.core.Constants.DIMENSION_MINIMUM_SIZE;
-import static f0xms.elt.swing.core.Constants.DIMENSION_PREFERRED_SIZE;
-import static f0xms.elt.swing.core.Constants.DIMENSION_SIZE;
+import static f0xms.elt.swing.core.constants.Dimension.DIMENSION;
+import static f0xms.elt.swing.core.constants.Dimension.DIMENSION_BOUNDS;
+import static f0xms.elt.swing.core.constants.Dimension.DIMENSION_MAXIMUM_SIZE;
+import static f0xms.elt.swing.core.constants.Dimension.DIMENSION_MINIMUM_SIZE;
+import static f0xms.elt.swing.core.constants.Dimension.DIMENSION_PREFERRED_SIZE;
+import static f0xms.elt.swing.core.constants.Dimension.DIMENSION_SIZE;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;
