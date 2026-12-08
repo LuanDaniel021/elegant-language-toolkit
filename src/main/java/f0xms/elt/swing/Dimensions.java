@@ -29,7 +29,6 @@ public final class Dimensions extends Fluent<Dimensions> {
 	Dimensions(Prototype<?> prototype) {
 		super(prototype,
 			BOUNDS,
-			LOCATION,
 			MAXIMUM_SIZE,
 			MINIMUM_SIZE,
 			PREFERRED_SIZE,
