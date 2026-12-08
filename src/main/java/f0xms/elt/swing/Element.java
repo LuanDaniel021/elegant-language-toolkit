@@ -1,7 +1,7 @@
 
 package f0xms.elt.swing;
 
-import static f0xms.elt.swing.core.Constants.ELEMENT_NAME;
+import static f0xms.elt.swing.core.constants.Element.ELEMENT_NAME;
 
 import java.util.function.Consumer;
 
