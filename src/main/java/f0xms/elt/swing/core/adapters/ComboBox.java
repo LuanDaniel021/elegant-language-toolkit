@@ -1,8 +1,8 @@
 
 package f0xms.elt.swing.core.adapters;
 
-import static f0xms.elt.swing.core.Constants.CONTENT_ITEMS;
-import static f0xms.elt.swing.core.Constants.CONTENT_VALUE;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_ITEMS;
+import static f0xms.elt.swing.core.constants.Content.CONTENT_VALUE;
 
 import java.util.HashMap;
 import java.util.Map;
