@@ -23,7 +23,6 @@ public enum Constants implements f0xms.elt.core.Constants {
 
     DIMENSION,
     DIMENSION_BOUNDS,
-    DIMENSION_LOCATION,
     DIMENSION_SIZE,
     DIMENSION_MINIMUM_SIZE,
     DIMENSION_PREFERRED_SIZE,
@@ -65,6 +64,7 @@ public enum Constants implements f0xms.elt.core.Constants {
     LAYOUT_GRID_COLUMNS,
     LAYOUT_GAP,
     LAYOUT_ALIGNMENT_X,
-    LAYOUT_ALIGNMENT_Y
+    LAYOUT_ALIGNMENT_Y,
+    LAYOUT_LOCATION
 
 }
